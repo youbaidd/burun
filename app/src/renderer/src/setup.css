@@ -553,3 +553,5 @@ button.settings-row:focus-visible { --arrow-offset:2px;background-color:var(--ro
 .meeting-reminder-setting .settings-select-wrap { min-width:0;max-width:100%; }
 .meeting-reminder-calendar { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-basis:100%; }
 .meeting-reminder-calendar .workspace-button { flex:none; }
+/* Settings → Models: the transcription model choice sits above the list of model files */
+.settings-speech-model { margin-bottom:12px; }

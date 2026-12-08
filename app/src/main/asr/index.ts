@@ -3,6 +3,7 @@ import { AUDIO_SPEAKER } from '../../shared/audioUpload'
 import { onCaptureStart, recordingFinished, recordingPaused, type TranscribeWarn, type Track } from '../capture'
 import { onMeetingStart, onMeetingStop } from '../meeting'
 import { isFake } from '../paths'
+import { onAppleSilicon } from '../hardware'
 import { feedRecording } from './backfill'
 import type { Meeting, Segment, Store } from '../store'
 import { createPipeline, type Pipeline } from './pipeline'
@@ -215,8 +216,8 @@ function serverFor(model: string, pidFile: string | undefined, make?: (model: st
   void have?.srv.stop()
   // Parakeet: Metal on a Mac; on Windows and Linux always the processor, where it was timed (never Vulkan, which nobody measured)
   const srv = make ? make(model, pidFile)
-    : slot === 'parakeet' ? createWhisperServer({ binary: parakeetServerPath(), engine: 'parakeet', model, pidFile, cpuOnly: process.platform !== 'darwin' })
-    : createWhisperServer({ binary: whisperServerPath(), model, pidFile, vadModel: vadModelPath(), gpuFallback: process.platform !== 'darwin' && !o.keepCpu, cpuOnly: o.cpuOnly || o.keepCpu, onGpuOff: () => gpuOffListener?.(), checkGpu: async (url) => { const clip = clipStart(); return !clip || hearsClip(url, clip) } })
+    : slot === 'parakeet' ? createWhisperServer({ binary: parakeetServerPath(), engine: 'parakeet', model, pidFile, cpuOnly: !onAppleSilicon() })
+    : createWhisperServer({ binary: whisperServerPath(), model, pidFile, vadModel: vadModelPath(), gpuFallback: !onAppleSilicon() && !o.keepCpu, cpuOnly: o.cpuOnly || o.keepCpu, onGpuOff: () => gpuOffListener?.(), checkGpu: async (url) => { const clip = clipStart(); return !clip || hearsClip(url, clip) } })
   servers.set(slot, { srv, key })
   return srv
 }
@@ -344,7 +345,7 @@ export function hookTranscription(p: {
         const pidBeside = (name: string) => (p.pidFile ? join(dirname(p.pidFile), name) : undefined)
         const pkSrv = pk && serverFor(pk.model, pidBeside('parakeet-server.pid'), p.server, { slot: 'parakeet' })
         // the small whisper, where the main one is a bigger model: on the processor on Windows and Linux (it is tiny, and the graphics card stays the main whisper's)
-        const lidSrv = pk && pk.lid !== model ? serverFor(pk.lid, pidBeside('whisper-server-lid.pid'), p.server, { slot: 'lid', keepCpu: process.platform !== 'darwin' }) : undefined
+        const lidSrv = pk && pk.lid !== model ? serverFor(pk.lid, pidBeside('whisper-server-lid.pid'), p.server, { slot: 'lid', keepCpu: !onAppleSilicon() }) : undefined
         pkSrv?.resetBudget(); lidSrv?.resetBudget()
         // which engine and why, for reports: the kill switch, Parakeet not there yet, or who reads what
         console.info('ASR', `${later ? 'a saved recording' : 'meeting start'}: ${!pk ? `whisper (${basename(model)}) reads every language: ${p.parakeetOff?.() ?? (parakeetTrouble && `parakeet-server failed earlier (${parakeetTrouble}); it is tried again when Yogurt is next started`) ?? 'Parakeet is not in use on this computer (not downloaded and checked yet, or too slow here)'}`

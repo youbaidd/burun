@@ -11,7 +11,7 @@ const app = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const source = join(app, 'native/yogurt-notifications/main.m')
 const output = join(app, 'resources/bin/yogurt-notifications.node')
 const stamp = join(app, 'native/.notification-headers/build.sha256')
-const hash = createHash('sha256').update(readFileSync(source)).update(readFileSync(fileURLToPath(import.meta.url))).digest('hex')
+const hash = createHash('sha256').update(readFileSync(source)).update(readFileSync(fileURLToPath(import.meta.url))).update(process.env.YOGURT_MAC_ARCH ?? process.arch).digest('hex')
 if (existsSync(output) && existsSync(stamp) && readFileSync(stamp, 'utf8') === hash) process.exit(0)
 const version = '24.15.0'
 let headers = join(homedir(), `Library/Caches/node-gyp/${version}/include/node`)
@@ -25,7 +25,9 @@ if (!existsSync(join(headers, 'node_api.h'))) {
   }
 }
 mkdirSync(dirname(output), { recursive: true })
-const result = spawnSync('xcrun', ['clang', '-O2', '-fobjc-arc', '-fblocks', '-DNAPI_VERSION=8', '-arch', 'arm64', '-mmacosx-version-min=14.4',
+// this Mac's processor, or YOGURT_MAC_ARCH (arm64 or x64), like native.sh
+const macArch = (process.env.YOGURT_MAC_ARCH ?? process.arch) === 'x64' ? 'x86_64' : 'arm64'
+const result = spawnSync('xcrun', ['clang', '-O2', '-fobjc-arc', '-fblocks', '-DNAPI_VERSION=8', '-arch', macArch, '-mmacosx-version-min=14.4',
   '-bundle', '-undefined', 'dynamic_lookup', '-I', headers, '-framework', 'Foundation', '-framework', 'UserNotifications', source, '-o', output], { stdio: 'inherit' })
 if (result.error) throw result.error
 if (result.status !== 0) process.exit(result.status ?? 1)

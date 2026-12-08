@@ -21,6 +21,7 @@ app/resources/dict/
 # whisper.cpp clone and build (scripts/native.sh)
 app/native/.whisper-build/
 app/native/.notification-headers/
+app/native/.mac-arch
 
 # local builds and profiles
 app/out-*/

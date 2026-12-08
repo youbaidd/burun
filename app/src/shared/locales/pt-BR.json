@@ -1061,5 +1061,15 @@
   "Previous page": "Página anterior",
   "Next page": "Próxima página",
   "Clear {filter}": "Limpar {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automático",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Para um modelo lento demais para acompanhar ao vivo: a gravação é transcrita quando a reunião termina.",
+  "Restart and switch": "Reiniciar e trocar",
+  "Stop recording first, then change the transcription model.": "Pare a gravação primeiro e depois troque o modelo de transcrição.",
+  "Transcribe after the meeting": "Transcrever depois da reunião",
+  "Transcribing with {file}": "Transcrevendo com {file}",
+  "Transcription model": "Modelo de transcrição",
+  "Yogurt couldn’t save that choice.": "O Yogurt não conseguiu salvar essa escolha.",
+  "Yogurt picks the best model that keeps up on this computer.": "O Yogurt escolhe o melhor modelo que consegue acompanhar neste computador.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "O Yogurt reinicia para trocar de modelo e baixa o novo se necessário."
 }

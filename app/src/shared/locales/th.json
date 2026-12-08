@@ -986,5 +986,15 @@
   "Previous page": "หน้าก่อนหน้า",
   "Next page": "หน้าถัดไป",
   "Clear {filter}": "ล้าง{filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "อัตโนมัติ",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "สำหรับโมเดลที่ช้าเกินกว่าจะถอดความแบบสด: ระบบจะถอดความจากการบันทึกเมื่อการประชุมจบลง",
+  "Restart and switch": "รีสตาร์ตและสลับ",
+  "Stop recording first, then change the transcription model.": "หยุดการบันทึกก่อน แล้วจึงเปลี่ยนโมเดลการถอดความ",
+  "Transcribe after the meeting": "ถอดความหลังการประชุม",
+  "Transcribing with {file}": "กำลังถอดความด้วย {file}",
+  "Transcription model": "โมเดลการถอดความ",
+  "Yogurt couldn’t save that choice.": "Yogurt บันทึกตัวเลือกนี้ไม่ได้",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt จะเลือกโมเดลที่ดีที่สุดที่ทำงานทันบนคอมพิวเตอร์เครื่องนี้",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt จะรีสตาร์ตเพื่อสลับโมเดล และดาวน์โหลดโมเดลใหม่หากจำเป็น"
 }

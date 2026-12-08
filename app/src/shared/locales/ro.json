@@ -1062,5 +1062,15 @@
   "Previous page": "Pagina anterioară",
   "Next page": "Pagina următoare",
   "Clear {filter}": "Șterge {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automat",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Pentru un model prea lent ca să țină pasul în direct: înregistrarea este transcrisă după ce se termină ședința.",
+  "Restart and switch": "Repornește și comută",
+  "Stop recording first, then change the transcription model.": "Oprește mai întâi înregistrarea, apoi schimbă modelul de transcriere.",
+  "Transcribe after the meeting": "Transcrie după ședință",
+  "Transcribing with {file}": "Se transcrie cu {file}",
+  "Transcription model": "Model de transcriere",
+  "Yogurt couldn’t save that choice.": "Yogurt nu a putut salva această alegere.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt alege cel mai bun model care ține pasul pe acest computer.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt repornește pentru a schimba modelul și descarcă noul model dacă e nevoie."
 }

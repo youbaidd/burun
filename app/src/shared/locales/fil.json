@@ -1034,5 +1034,15 @@
   "Previous page": "Nakaraang pahina",
   "Next page": "Susunod na pahina",
   "Clear {filter}": "I-clear ang {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Awtomatiko",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Para sa modelong masyadong mabagal para sumabay nang live: isasalin sa teksto ang recording kapag natapos ang meeting.",
+  "Restart and switch": "I-restart at palitan",
+  "Stop recording first, then change the transcription model.": "Ihinto muna ang pagre-record, saka palitan ang transcription model.",
+  "Transcribe after the meeting": "I-transcribe pagkatapos ng meeting",
+  "Transcribing with {file}": "Nagta-transcribe gamit ang {file}",
+  "Transcription model": "Transcription model",
+  "Yogurt couldn’t save that choice.": "Hindi ma-save ng Yogurt ang pinili mo.",
+  "Yogurt picks the best model that keeps up on this computer.": "Pinipili ng Yogurt ang pinakamahusay na modelong nakakasabay sa computer na ito.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Magre-restart ang Yogurt para magpalit ng modelo, at ida-download ang bago kung kailangan."
 }

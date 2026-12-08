@@ -1046,5 +1046,15 @@
   "Previous page": "Προηγούμενη σελίδα",
   "Next page": "Επόμενη σελίδα",
   "Clear {filter}": "Εκκαθάριση {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Αυτόματα",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Για μοντέλο πολύ αργό για ζωντανή μεταγραφή: η ηχογράφηση μεταγράφεται όταν τελειώσει η σύσκεψη.",
+  "Restart and switch": "Επανεκκίνηση και αλλαγή",
+  "Stop recording first, then change the transcription model.": "Σταματήστε πρώτα την ηχογράφηση και μετά αλλάξτε το μοντέλο μεταγραφής.",
+  "Transcribe after the meeting": "Μεταγραφή μετά τη σύσκεψη",
+  "Transcribing with {file}": "Μεταγραφή με {file}",
+  "Transcription model": "Μοντέλο μεταγραφής",
+  "Yogurt couldn’t save that choice.": "Το Yogurt δεν μπόρεσε να αποθηκεύσει αυτή την επιλογή.",
+  "Yogurt picks the best model that keeps up on this computer.": "Το Yogurt επιλέγει το καλύτερο μοντέλο που προλαβαίνει σε αυτόν τον υπολογιστή.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Το Yogurt κάνει επανεκκίνηση για να αλλάξει μοντέλο και κατεβάζει το νέο αν χρειάζεται."
 }

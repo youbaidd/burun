@@ -986,5 +986,15 @@
   "Previous page": "上一页",
   "Next page": "下一页",
   "Clear {filter}": "清除{filter}",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Automatic": "自动",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "适用于来不及实时转写的模型：会议结束后再转写录音。",
+  "Restart and switch": "重启并切换",
+  "Stop recording first, then change the transcription model.": "请先停止录制，再更换转写模型。",
+  "Transcribe after the meeting": "会议结束后转写",
+  "Transcribing with {file}": "正在使用 {file} 转写",
+  "Transcription model": "转写模型",
+  "Yogurt couldn’t save that choice.": "Yogurt 无法保存这个选择。",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt 会选择这台电脑上能跟得上的最佳模型。",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt 会重启以切换模型，并在需要时下载新模型。"
 }

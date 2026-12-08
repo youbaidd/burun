@@ -1043,5 +1043,15 @@
   "Previous page": "Vorige pagina",
   "Next page": "Volgende pagina",
   "Clear {filter}": "{filter} wissen",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automatisch",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Voor een model dat live niet bij kan houden: de opname wordt getranscribeerd zodra de vergadering voorbij is.",
+  "Restart and switch": "Opnieuw starten en wisselen",
+  "Stop recording first, then change the transcription model.": "Stop eerst de opname en wijzig daarna het transcriptiemodel.",
+  "Transcribe after the meeting": "Transcriberen na de vergadering",
+  "Transcribing with {file}": "Transcriberen met {file}",
+  "Transcription model": "Transcriptiemodel",
+  "Yogurt couldn’t save that choice.": "Yogurt kon die keuze niet opslaan.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt kiest het beste model dat op deze computer bij kan houden.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt start opnieuw om van model te wisselen en downloadt het nieuwe als dat nodig is."
 }

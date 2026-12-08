@@ -1028,5 +1028,15 @@
   "Previous page": "पिछला पृष्ठ",
   "Next page": "अगला पृष्ठ",
   "Clear {filter}": "{filter} साफ़ करें",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "स्वचालित",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "ऐसे मॉडल के लिए जो लाइव साथ नहीं चल पाता: मीटिंग खत्म होने पर रिकॉर्डिंग का ट्रांसक्रिप्ट बनाया जाता है।",
+  "Restart and switch": "रीस्टार्ट करें और बदलें",
+  "Stop recording first, then change the transcription model.": "पहले रिकॉर्डिंग रोकें, फिर ट्रांसक्रिप्शन मॉडल बदलें।",
+  "Transcribe after the meeting": "मीटिंग के बाद ट्रांसक्राइब करें",
+  "Transcribing with {file}": "{file} से ट्रांसक्राइब हो रहा है",
+  "Transcription model": "ट्रांसक्रिप्शन मॉडल",
+  "Yogurt couldn’t save that choice.": "Yogurt यह विकल्प सेव नहीं कर सका।",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt इस कंप्यूटर पर साथ चल सकने वाला सबसे अच्छा मॉडल चुनता है।",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "मॉडल बदलने के लिए Yogurt रीस्टार्ट होता है, और ज़रूरत हो तो नया मॉडल डाउनलोड करता है।"
 }

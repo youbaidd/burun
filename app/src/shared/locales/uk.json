@@ -1081,5 +1081,15 @@
   "Previous page": "Попередня сторінка",
   "Next page": "Наступна сторінка",
   "Clear {filter}": "Очистити {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Автоматично",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Для моделі, яка не встигає в реальному часі: запис розшифровується після завершення зустрічі.",
+  "Restart and switch": "Перезапустити й перемкнути",
+  "Stop recording first, then change the transcription model.": "Спочатку зупиніть запис, а потім змініть модель розшифрування.",
+  "Transcribe after the meeting": "Розшифровувати після зустрічі",
+  "Transcribing with {file}": "Розшифрування за допомогою {file}",
+  "Transcription model": "Модель розшифрування",
+  "Yogurt couldn’t save that choice.": "Yogurt не вдалося зберегти цей вибір.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt обирає найкращу модель, яка встигає на цьому комп’ютері.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt перезапускається, щоб змінити модель, і за потреби завантажує нову."
 }

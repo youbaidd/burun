@@ -25,6 +25,8 @@ const api: YogurtApi = {
   models: {
     list: () => ipcRenderer.invoke('models:list'),
     remove: id => ipcRenderer.invoke('models:remove', id),
+    speech: () => ipcRenderer.invoke('speech:get'),
+    setSpeech: choice => ipcRenderer.invoke('speech:set', choice),
   },
   setup: {
     state: () => ipcRenderer.invoke('setup:state'),

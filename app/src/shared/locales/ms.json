@@ -986,5 +986,15 @@
   "Previous page": "Halaman sebelumnya",
   "Next page": "Halaman seterusnya",
   "Clear {filter}": "Kosongkan {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automatik",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Untuk model yang terlalu perlahan untuk mengikuti secara langsung: rakaman ditranskripsikan selepas mesyuarat tamat.",
+  "Restart and switch": "Mulakan semula dan tukar",
+  "Stop recording first, then change the transcription model.": "Hentikan rakaman dahulu, kemudian tukar model transkripsi.",
+  "Transcribe after the meeting": "Transkripsi selepas mesyuarat",
+  "Transcribing with {file}": "Mentranskripsi dengan {file}",
+  "Transcription model": "Model transkripsi",
+  "Yogurt couldn’t save that choice.": "Yogurt tidak dapat menyimpan pilihan itu.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt memilih model terbaik yang dapat mengikuti pada komputer ini.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt dimulakan semula untuk menukar model, dan memuat turun model baharu jika perlu."
 }

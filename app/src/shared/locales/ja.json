@@ -986,5 +986,15 @@
   "Previous page": "前のページ",
   "Next page": "次のページ",
   "Clear {filter}": "{filter}をクリア",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Automatic": "自動",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "リアルタイムでは追いつかないモデル向け：会議の終了後に録音を文字起こしします。",
+  "Restart and switch": "再起動して切り替え",
+  "Stop recording first, then change the transcription model.": "先に録音を停止してから、文字起こしモデルを変更してください。",
+  "Transcribe after the meeting": "会議の後で文字起こし",
+  "Transcribing with {file}": "{file} で文字起こし中",
+  "Transcription model": "文字起こしモデル",
+  "Yogurt couldn’t save that choice.": "Yogurt はこの選択を保存できませんでした。",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt はこのコンピュータで追いつける最適なモデルを選びます。",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt はモデルを切り替えるために再起動し、必要なら新しいモデルをダウンロードします。"
 }

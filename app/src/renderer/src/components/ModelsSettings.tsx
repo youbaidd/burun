@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { language, t } from '../../../shared/i18n'
-import type { LocalModel, ModelBlock, ModelInventory } from '../../../shared/models'
+import type { LocalModel, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
 import { notesPercent } from '../notesSetup'
 import { LoadingContent } from './LoadingContent'
 import { Modal, ModalClose } from './Modal'
 import { InlineError } from './InlineError'
+import { ChevronDown } from './Icons'
+import { SettingsToggle } from './SettingsToggle'
 
 export function modelSize(bytes: number) {
   const unit = bytes >= 1e9 ? 'gigabyte' : bytes >= 1e6 ? 'megabyte' : bytes >= 1e3 ? 'kilobyte' : 'byte'
@@ -42,6 +44,7 @@ export function ModelsSettings() {
       <h2 id="models-heading" className="settings-section-heading">{t('Models')}</h2>
       {inventory && <span className="settings-description settings-model-size">{t('{size} on disk', { size: modelSize(inventory.bytes) })}</span>}
     </div>
+    <SpeechModelSetting />
     {failed && <p role="alert" className="settings-description">{t('Yogurt couldn’t read the model files.')}</p>}
     <LoadingContent pending={!inventory && !failed} skeleton={<div className="settings-group"><div className="settings-row"><div className="settings-row-copy"><p className="settings-label">{t('Models')}</p><p className="settings-description">{t('Writes summaries and answers questions.')}</p></div></div></div>}>
       {inventory && <div className="settings-group">
@@ -95,4 +98,66 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
       <ModalClose data-dialog-cancel className="workspace-button" disabled={busy}>{model.blocked ? t('Close') : t('Cancel')}</ModalClose>
     </div>
   </Modal>
+}
+
+/**
+ * Which speech model transcribes: Automatic (setup's pick for this computer) or one picked by hand. A whisper model
+ * picked by hand can read meetings after they end instead of live, for a model this computer can't keep up with.
+ * Saving restarts Yogurt, which downloads the model if it isn't here yet.
+ */
+function SpeechModelSetting() {
+  const id = useId()
+  const [speech, setSpeech] = useState<SpeechModels>()
+  const [draft, setDraft] = useState<SpeechChoice>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string>()
+  useEffect(() => { void window.yogurt.models.speech().then(s => { setSpeech(s); setDraft(s.choice) }).catch(() => setError(t('Yogurt couldn’t read the model files.'))) }, [])
+  if (!speech || !draft) return error ? <p role="alert" className="settings-description">{error}</p> : null
+  const option = speech.options.find(o => o.id === draft.model)
+  // Parakeet only ever reads live: "after the meeting" is for whisper models
+  const whisper = option?.engine === 'whisper'
+  const changed = draft.model !== speech.choice.model || (whisper && draft.afterMeeting !== speech.choice.afterMeeting)
+  const save = async () => {
+    setBusy(true); setError(undefined)
+    try {
+      const result = await window.yogurt.models.setSpeech({ model: draft.model, afterMeeting: whisper && draft.afterMeeting })
+      if (result === 'recording') setError(t('Stop recording first, then change the transcription model.'))
+      else if (result === 'invalid') setError(t('Yogurt couldn’t save that choice.'))
+      // saved: Yogurt restarts in a moment
+    } catch { setError(t('Yogurt couldn’t save that choice.')) }
+    finally { setBusy(false) }
+  }
+  return <div className="settings-group settings-speech-model" data-testid="speech-model-setting">
+    <div className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor={id} className="settings-label">{t('Transcription model')}</label>
+        <p id={`${id}-description`} className="settings-description">{option
+          ? `${t(option.purpose)} ${modelSize(option.bytes)}`
+          : t('Yogurt picks the best model that keeps up on this computer.')}</p>
+        {speech.active && <p className="settings-description settings-model-size">{t('Transcribing with {file}', { file: speech.active })}</p>}
+      </div>
+      <span className="settings-select-wrap">
+        <select id={id} data-testid="speech-model" aria-describedby={`${id}-description`} value={draft.model} disabled={busy}
+          onChange={event => setDraft({ ...draft, model: event.target.value })} className="settings-select">
+          <option value="auto">{t('Automatic')}</option>
+          {speech.options.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
+        </select><ChevronDown size={14} aria-hidden="true" />
+      </span>
+    </div>
+    {whisper && <div className="settings-row">
+      <div className="settings-row-copy">
+        <p className="settings-label">{t('Transcribe after the meeting')}</p>
+        <p className="settings-description">{t('For a model too slow to keep up live: the recording is transcribed once the meeting ends.')}</p>
+      </div>
+      <SettingsToggle type="button" data-testid="speech-after-meeting" role="switch" aria-checked={draft.afterMeeting} aria-label={t('Transcribe after the meeting')}
+        className="settings-toggle" disabled={busy} onClick={() => setDraft({ ...draft, afterMeeting: !draft.afterMeeting })}>
+        <span className="settings-toggle-knob" />
+      </SettingsToggle>
+    </div>}
+    {(changed || error) && <div className="settings-row">
+      {error ? <InlineError testId="speech-model-error"><span>{error}</span></InlineError>
+        : <p className="settings-description">{t('Yogurt restarts to switch models, and downloads the new one if needed.')}</p>}
+      {changed && <button className="workspace-button settings-action" disabled={busy} onClick={() => void save()}>{busy ? t('Saving…') : t('Restart and switch')}</button>}
+    </div>}
+  </div>
 }

@@ -1,4 +1,5 @@
-import { asrCandidates, parakeetKeepsUp, pick, pickAsr, pickBySpeed, speedKey, type Catalog, type CatalogAsr, type Choice, type Hardware } from '@yogurt/picker'
+import { appleSilicon, asrCandidates, parakeetKeepsUp, pick, pickAsr, pickBySpeed, speedKey, type Catalog, type CatalogAsr, type Choice, type Hardware } from '@yogurt/picker'
+import type { SpeechChoice } from '../shared/models'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -42,6 +43,8 @@ export type SetupDeps = {
   speed?: SpeedDeps
   /** Parakeet for the languages it covers (asr/parakeet.ts); left out: whisper only, as before it existed */
   parakeet?: ParakeetDeps
+  /** Settings → Models: a speech model picked by hand (speechChoice.ts); left out or 'auto': setup picks */
+  speechChoice?: () => SpeechChoice | undefined
 }
 
 export type ParakeetDeps = {
@@ -320,14 +323,21 @@ export class SetupController {
 
       // Speech first: ready (recording works) once it is in. The notes models come after.
       let asr = pickAsr(hw, catalog)
+      // Settings → Models: a whisper picked by hand is used for every language, with no Parakeet and no speed check;
+      // Parakeet picked by hand is used without its speed judgement
+      const chosen = this.deps.speechChoice?.()
+      const chosenWhisper = chosen ? catalog.asr.find((a) => a.id === chosen.model) : undefined
+      const chosenParakeet = !!chosen && !!catalog.parakeet && chosen.model === catalog.parakeet.id
+      if (chosenWhisper) { asr = { model: chosenWhisper }; console.info('ASR', `${chosenWhisper.id} was picked in Settings`) }
+      if (chosenParakeet) console.info('ASR', `${catalog.parakeet!.id} was picked in Settings`)
       const asrItem = (m: CatalogAsr): Item => ({ url: m.url, sha256: m.sha256, bytes: m.bytes, dir: dirs.asr, fileName: fileNameFor(m.url) })
       const here = (i: Item) => isVerified(i.dir, i.fileName, this.sha(i))
       const pathOf = (i: Item) => join(i.dir, i.fileName)
       // Parakeet for the languages it covers, with the small whisper that hears which language a track is in
       const lidModel = catalog.parakeet && catalog.asr.find((a) => a.id === catalog.parakeet!.languageId)
-      const off = !this.deps.parakeet ? 'off' : !catalog.parakeet || !lidModel ? 'it is not in this catalog' : this.deps.parakeet.off()
+      const off = chosenWhisper ? 'a whisper model was picked in Settings' : !this.deps.parakeet ? 'off' : !catalog.parakeet || !lidModel ? 'it is not in this catalog' : this.deps.parakeet.off()
       if (this.deps.parakeet && off) console.info('ASR', `Parakeet is not used, whisper reads every language: ${off}`)
-      const pk = off || !catalog.parakeet || !lidModel ? undefined : { deps: this.deps.parakeet!, item: asrItem(catalog.parakeet), lid: asrItem(lidModel), lidId: lidModel.id }
+      const pk = off || !catalog.parakeet || !lidModel ? undefined : { deps: chosenParakeet ? { ...this.deps.parakeet!, measure: undefined } : this.deps.parakeet!, item: asrItem(catalog.parakeet), lid: asrItem(lidModel), lidId: lidModel.id }
       this.whisperLater = undefined
       this.whisperAsked = false
       // whisper-server is built into the app (catalog.whisperServer.bundled), so only the speech model is downloaded for it.
@@ -341,7 +351,7 @@ export class SetupController {
       const embedItem: Item = { url: e.url, sha256: e.sha256, bytes: e.bytes, dir: dirs.embed, fileName: fileNameFor(e.url) }
 
       // Windows and Linux: the speed check's stored pick for this computer, or the models it will time, best first
-      const speed = hw.os === 'darwin' ? undefined : this.deps.speed
+      const speed = appleSilicon(hw) || chosenWhisper ? undefined : this.deps.speed
       const key = speedKey(hw)
       const saved = speed && !this.recheck ? speed.load() : undefined
       this.recheck = false
@@ -446,6 +456,9 @@ export class SetupController {
           asr = pickAsr(hw, catalog, { exclude: tried })
         }
       }
+      // picked by hand: whisper on the processor off Apple silicon, and read after the meeting when asked
+      if (chosenWhisper) how = !appleSilicon(hw) ? { asrCpu: true } : {}
+      if (chosenWhisper && chosen?.afterMeeting) how = { ...how, asrAfterMeeting: true }
       // never downloaded for this: only what is already there (a model the speed check or an earlier pick left)
       const picked = catalog.asr.findIndex((a) => join(dirs.asr, fileNameFor(a.url)) === asrPath)
       const smallerAsr = picked < 0 ? [] : catalog.asr.slice(picked + 1).map(asrItem).filter((i) => isVerified(i.dir, i.fileName, this.sha(i))).map((i) => join(i.dir, i.fileName))

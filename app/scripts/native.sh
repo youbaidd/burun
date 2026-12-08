@@ -6,6 +6,16 @@
 set -e
 [ "$(uname)" = "Darwin" ] || exit 0
 cd "$(dirname "$0")/.."
+# The processor the helpers are for: this Mac's own, or YOGURT_MAC_ARCH (arm64 or x64) to build for the other kind.
+# An Intel Mac's whisper-server and parakeet-server are built without Metal: they run on the processor (src/main/hardware.ts)
+case "${YOGURT_MAC_ARCH:-$(uname -m)}" in
+  arm64) ARCH=arm64; METAL=ON ;;
+  x64|x86_64) ARCH=x86_64; METAL=OFF ;;
+  *) echo "YOGURT_MAC_ARCH must be arm64 or x64" >&2; exit 1 ;;
+esac
+# a helper built for the other processor is built again
+stamp=native/.mac-arch
+[ -f "$stamp" ] && [ "$(cat "$stamp")" = "$ARCH" ] || rm -f resources/bin/yogurt-mac resources/bin/yogurt-audio resources/bin/yogurt-mcp resources/bin/whisper-server resources/bin/parakeet-server
 mkdir -p resources/bin
 for name in yogurt-mac yogurt-audio yogurt-mcp; do
   src=native/$name/main.swift
@@ -16,7 +26,7 @@ for name in yogurt-mac yogurt-audio yogurt-mcp; do
   if [ -f "$out" ] && [ "$out" -nt "$src" ] && [ "$out" -nt "$plist" ] && [ "$out" -nt "${2:-$src}" ]; then continue; fi
   # the plist is embedded so the system's Calendar, Microphone and audio recording prompts have Yogurt's words.
   # 14.4: Core Audio process taps arrived in 14.2, their permission prompt in 14.4
-  xcrun swiftc -O -target arm64-apple-macos14.4 "$@" -o "$out" -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$plist"
+  xcrun swiftc -O -target "$ARCH-apple-macos14.4" "$@" -o "$out" -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$plist"
   echo "built $out"
 done
 
@@ -44,13 +54,14 @@ if [ ! -f "$out" ] || [ ! -f "$pk" ] || [ "$0" -nt "$out" ] || [ native/whisper-
   rm -rf "$dir/examples/parakeet-server" && cp -R native/parakeet-server "$dir/examples/parakeet-server"
   echo 'add_subdirectory(parakeet-server)' >> "$dir/examples/CMakeLists.txt"
   "$CMAKE" -S "$dir" -B "$dir/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
-    -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DWHISPER_BUILD_TESTS=OFF \
-    -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=14.4 >/dev/null
+    -DGGML_METAL=$METAL -DGGML_METAL_EMBED_LIBRARY=$METAL -DWHISPER_BUILD_TESTS=OFF \
+    -DCMAKE_OSX_ARCHITECTURES=$ARCH -DCMAKE_OSX_DEPLOYMENT_TARGET=14.4 >/dev/null
   "$CMAKE" --build "$dir/build" --config Release --target whisper-server parakeet-server -j "$(sysctl -n hw.ncpu)" >/dev/null
   cp "$dir/build/bin/whisper-server" "$out"
   cp "$dir/build/bin/parakeet-server" "$pk"
   echo "built $out and $pk"
 fi
+echo "$ARCH" > "$stamp"
 
 # Silero VAD for whisper-server (MIT, ggml-org/whisper-vad at a pinned commit): whisper only reads the stretches with
 # speech in them, so a click or a notification on a quiet track is never turned into words. Checked against its sha256.

@@ -1019,5 +1019,15 @@
   "Previous page": "Előző oldal",
   "Next page": "Következő oldal",
   "Clear {filter}": "{filter} törlése",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automatikus",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Élőben lépést tartani túl lassú modellhez: a felvétel átirata a megbeszélés végén készül el.",
+  "Restart and switch": "Újraindítás és váltás",
+  "Stop recording first, then change the transcription model.": "Előbb állítsd le a felvételt, aztán válts átírási modellt.",
+  "Transcribe after the meeting": "Átírás a megbeszélés után",
+  "Transcribing with {file}": "Átírás ezzel: {file}",
+  "Transcription model": "Átírási modell",
+  "Yogurt couldn’t save that choice.": "A Yogurt nem tudta menteni ezt a választást.",
+  "Yogurt picks the best model that keeps up on this computer.": "A Yogurt a legjobb olyan modellt választja, amely lépést tart ezen a számítógépen.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "A Yogurt újraindul a modellváltáshoz, és szükség esetén letölti az újat."
 }

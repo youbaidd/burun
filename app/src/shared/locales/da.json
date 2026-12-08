@@ -1043,5 +1043,15 @@
   "Previous page": "Forrige side",
   "Next page": "Næste side",
   "Clear {filter}": "Ryd {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automatisk",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Til en model, der er for langsom til at følge med live: optagelsen transskriberes, når mødet slutter.",
+  "Restart and switch": "Genstart og skift",
+  "Stop recording first, then change the transcription model.": "Stop optagelsen først, og skift derefter transskriptionsmodel.",
+  "Transcribe after the meeting": "Transskribér efter mødet",
+  "Transcribing with {file}": "Transskriberer med {file}",
+  "Transcription model": "Transskriptionsmodel",
+  "Yogurt couldn’t save that choice.": "Yogurt kunne ikke gemme det valg.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt vælger den bedste model, der kan følge med på denne computer.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt genstarter for at skifte model og downloader den nye, hvis det er nødvendigt."
 }

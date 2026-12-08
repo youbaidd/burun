@@ -1084,5 +1084,15 @@
   "Previous page": "Předchozí stránka",
   "Next page": "Další stránka",
   "Clear {filter}": "Vymazat {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automaticky",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Pro model, který nestíhá přepisovat živě: nahrávka se přepíše po skončení schůzky.",
+  "Restart and switch": "Restartovat a přepnout",
+  "Stop recording first, then change the transcription model.": "Nejdřív zastavte nahrávání, pak změňte model přepisu.",
+  "Transcribe after the meeting": "Přepsat po schůzce",
+  "Transcribing with {file}": "Přepisuje se pomocí {file}",
+  "Transcription model": "Model přepisu",
+  "Yogurt couldn’t save that choice.": "Yogurt nemohl tuto volbu uložit.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt vybere nejlepší model, který na tomto počítači stíhá.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt se pro přepnutí modelů restartuje a v případě potřeby stáhne nový."
 }

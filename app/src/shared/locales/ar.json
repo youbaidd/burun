@@ -1098,5 +1098,15 @@
   "Previous page": "الصفحة السابقة",
   "Next page": "الصفحة التالية",
   "Clear {filter}": "مسح {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "تلقائي",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "لنموذج أبطأ من أن يواكب مباشرة: يُفرَّغ التسجيل نصيًا بعد انتهاء الاجتماع.",
+  "Restart and switch": "إعادة التشغيل والتبديل",
+  "Stop recording first, then change the transcription model.": "أوقف التسجيل أولًا، ثم غيّر نموذج التفريغ النصي.",
+  "Transcribe after the meeting": "التفريغ النصي بعد الاجتماع",
+  "Transcribing with {file}": "التفريغ النصي باستخدام {file}",
+  "Transcription model": "نموذج التفريغ النصي",
+  "Yogurt couldn’t save that choice.": "تعذّر على Yogurt حفظ هذا الاختيار.",
+  "Yogurt picks the best model that keeps up on this computer.": "يختار Yogurt أفضل نموذج يواكب على هذا الكمبيوتر.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "يُعاد تشغيل Yogurt لتبديل النماذج، ويُنزّل النموذج الجديد عند الحاجة."
 }

@@ -1,5 +1,5 @@
 import type { MeetingReminders, PreCallState } from './preCall'
-import type { ModelInventory, RemoveModelResult } from './models'
+import type { ModelInventory, RemoveModelResult, SetSpeechResult, SpeechChoice, SpeechModels } from './models'
 export type TranscriptionTiming = 'live' | 'after-call' | 'manual'
 export type SummaryTiming = 'after-call' | 'manual'
 import type { CompanionStatus } from './companion'
@@ -49,6 +49,10 @@ export type YogurtApi = {
   models: {
     list(): Promise<ModelInventory>
     remove(id: string): Promise<RemoveModelResult>
+    /** Settings → Models: the speech model picked, the ones there are, and the one transcribing now */
+    speech(): Promise<SpeechModels>
+    /** saves the pick and restarts Yogurt to use it */
+    setSpeech(choice: SpeechChoice): Promise<SetSpeechResult>
   }
   setup: {
     state(): Promise<SetupState>

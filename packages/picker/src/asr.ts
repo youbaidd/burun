@@ -1,4 +1,4 @@
-import type { AsrChoice, Catalog, CatalogAsr, Hardware } from './types'
+import { appleSilicon, type AsrChoice, type Catalog, type CatalogAsr, type Hardware } from './types'
 
 /**
  * The speech model for this Mac: the best one whose memory need fits (turbo on every Mac with 8 GB or more,
@@ -10,7 +10,7 @@ export function pickAsr(hw: Hardware, c: Catalog, opts: { exclude?: string[] } =
   const usable = all.filter((a) => !opts.exclude?.includes(a.id))
   const list = usable.length ? usable : all
   // Windows and Linux without graphics: whisper runs on the processor, where only the small model keeps up (a Mac always has them)
-  const cpuOnly = hw.os !== 'darwin' && hw.gpu.kind === 'none'
+  const cpuOnly = !appleSilicon(hw) && hw.gpu.kind === 'none'
   const fits = list.filter((a) => a.minMemGB <= hw.totalRamGB).sort((a, b) => (cpuOnly ? a.minMemGB - b.minMemGB : 0))
   const model = fits[0] ?? [...list].sort((a, b) => a.minMemGB - b.minMemGB)[0]
   const fallback = list.find((a) => a !== model && a.minMemGB <= model.minMemGB)
@@ -48,7 +48,7 @@ export const AFTER_MEETING_RTF = 2
  * processor alone turbo is left out: measured on 2 cores it took 4 to 9 times the clip's length.
  */
 export function asrCandidates(hw: Hardware, c: Catalog, opts: { exclude?: string[] } = {}): CatalogAsr[] {
-  if (hw.os === 'darwin') return []
+  if (appleSilicon(hw)) return []
   const cpuOnly = hw.gpu.kind === 'none'
   return c.asr.filter((a) => a.minMemGB <= hw.totalRamGB && !(cpuOnly && a.gpuOnly) && !opts.exclude?.includes(a.id))
 }

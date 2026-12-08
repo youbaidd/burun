@@ -1,5 +1,11 @@
 export type OS = 'darwin' | 'win32' | 'linux'
 
+/**
+ * A Mac with Apple silicon: graphics sharing its memory, Metal, never timed. An Intel Mac is not one: it is treated
+ * like Windows and Linux (its graphics are probed or left out, and the speed check picks a speech model that keeps up).
+ */
+export const appleSilicon = (hw: { os: string; arch: string }): boolean => hw.os === 'darwin' && hw.arch === 'arm64'
+
 export interface Hardware {
   os: OS
   arch: string

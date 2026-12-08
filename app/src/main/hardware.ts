@@ -1,5 +1,5 @@
 import os from 'node:os'
-import type { Hardware, OS } from '@yogurt/picker'
+import { appleSilicon, type Hardware, type OS } from '@yogurt/picker'
 import { realDeps } from './downloader'
 
 export type SysInfo = { platform: string; arch: string; cpuModel: string; totalRamBytes: number; freeDiskGB: number; cores?: number }
@@ -24,13 +24,16 @@ export const integratedGpu = (name: string): boolean =>
  * check failed or crashed: then the processor alone).
  */
 export function toHardware(sys: SysInfo, probe?: GpuProbe | null): Hardware {
-  const mac = sys.platform === 'darwin'
+  // Apple silicon only: an Intel Mac runs whisper and the notes model on its processor (built without Metal), so it
+  // is a computer without usable graphics, timed by the speed check like Windows and Linux
+  const mac = appleSilicon({ os: sys.platform, arch: sys.arch })
+  const intelMac = sys.platform === 'darwin' && !mac
   // A card next to graphics built into the processor: node-llama-cpp adds the card's memory to the shared memory, but
   // llama.cpp runs on the card, so it's a card with what's left once the shared part is taken out (#37)
   const ownGB = probe ? probe.vramTotalGB - probe.unifiedGB : 0
   // names that are all built-in graphics are never called a card, whatever the memory says (#165)
   const builtIn = !!probe?.gpuNames.length && probe.gpuNames.every(integratedGpu)
-  const kind = mac ? 'unified' : !probe?.gpuType ? 'none' : builtIn || (probe.unifiedGB > 0 && ownGB < 2) ? 'unified' : 'discrete'
+  const kind = mac ? 'unified' : intelMac || !probe?.gpuType ? 'none' : builtIn || (probe.unifiedGB > 0 && ownGB < 2) ? 'unified' : 'discrete'
   return {
     os: sys.platform as OS,
     arch: sys.arch,
@@ -43,6 +46,13 @@ export function toHardware(sys: SysInfo, probe?: GpuProbe | null): Hardware {
     ...(!mac && sys.cores ? { cores: sys.cores } : {}),
   }
 }
+
+/**
+ * This process runs on a Mac with Apple silicon (fake mode stands in for one). An Intel Mac's whisper-server and
+ * parakeet-server are built without Metal, so they run on the processor like on Windows and Linux.
+ */
+export const onAppleSilicon = (platform: string = process.platform, arch: string = process.arch, fake = false): boolean =>
+  platform === 'darwin' && (fake || arch === 'arm64')
 
 export async function readSysInfo(diskDir: string): Promise<SysInfo> {
   return {

@@ -1055,5 +1055,15 @@
   "Previous page": "העמוד הקודם",
   "Next page": "העמוד הבא",
   "Clear {filter}": "ניקוי {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "אוטומטי",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "למודל איטי מדי לתמלול בזמן אמת: ההקלטה מתומללת לאחר סיום הפגישה.",
+  "Restart and switch": "הפעלה מחדש והחלפה",
+  "Stop recording first, then change the transcription model.": "יש לעצור קודם את ההקלטה ואז להחליף את מודל התמלול.",
+  "Transcribe after the meeting": "תמלול אחרי הפגישה",
+  "Transcribing with {file}": "מתמלל באמצעות {file}",
+  "Transcription model": "מודל תמלול",
+  "Yogurt couldn’t save that choice.": "Yogurt לא הצליח לשמור את הבחירה.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt בוחר את המודל הטוב ביותר שעומד בקצב במחשב הזה.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt מופעל מחדש כדי להחליף מודל, ומוריד את החדש אם צריך."
 }

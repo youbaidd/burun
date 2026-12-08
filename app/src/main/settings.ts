@@ -26,6 +26,10 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   notesUpgradeSkipped?: boolean
   /** no screen sets this: "whisper" turns Parakeet off and transcribes as before it existed (also YOGURT_ASR=whisper) */
   asr?: string
+  /** Settings → Models: the speech model picked by hand (a catalog id), or 'auto' / left out for setup's own pick (speechChoice.ts) */
+  speechModel?: string
+  /** with speechModel: meetings are transcribed from their recording after they end, not live */
+  speechAfterMeeting?: boolean
   /** a meeting was in a language Parakeet doesn't cover: the bigger whisper for this computer is kept (and fetched where it is missing) */
   asrWhisperWanted?: boolean
   /** meetings the small whisper read while the bigger one was still downloading: read again from their recordings once it is in (asr/reread.ts) */

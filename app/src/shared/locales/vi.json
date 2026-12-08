@@ -986,5 +986,15 @@
   "Previous page": "Trang trước",
   "Next page": "Trang sau",
   "Clear {filter}": "Xóa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Tự động",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Dành cho mô hình quá chậm để theo kịp trực tiếp: bản ghi âm được chép lời sau khi cuộc họp kết thúc.",
+  "Restart and switch": "Khởi động lại và chuyển",
+  "Stop recording first, then change the transcription model.": "Hãy dừng ghi âm trước, rồi đổi mô hình chép lời.",
+  "Transcribe after the meeting": "Chép lời sau cuộc họp",
+  "Transcribing with {file}": "Đang chép lời bằng {file}",
+  "Transcription model": "Mô hình chép lời",
+  "Yogurt couldn’t save that choice.": "Yogurt không thể lưu lựa chọn đó.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt chọn mô hình tốt nhất theo kịp trên máy tính này.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt khởi động lại để chuyển mô hình và tải mô hình mới về nếu cần."
 }

@@ -1019,5 +1019,15 @@
   "Previous page": "আগের পৃষ্ঠা",
   "Next page": "পরের পৃষ্ঠা",
   "Clear {filter}": "{filter} মুছুন",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "স্বয়ংক্রিয়",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "যে মডেল লাইভ তাল মেলাতে পারে না তার জন্য: মিটিং শেষ হলে রেকর্ডিং লিখিত রূপে আনা হয়।",
+  "Restart and switch": "রিস্টার্ট করে বদলান",
+  "Stop recording first, then change the transcription model.": "আগে রেকর্ডিং বন্ধ করুন, তারপর ট্রান্সক্রিপশন মডেল বদলান।",
+  "Transcribe after the meeting": "মিটিংয়ের পরে ট্রান্সক্রাইব করুন",
+  "Transcribing with {file}": "{file} দিয়ে ট্রান্সক্রাইব করা হচ্ছে",
+  "Transcription model": "ট্রান্সক্রিপশন মডেল",
+  "Yogurt couldn’t save that choice.": "Yogurt এই পছন্দটি সংরক্ষণ করতে পারেনি।",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt এই কম্পিউটারে তাল মেলাতে পারে এমন সেরা মডেলটি বেছে নেয়।",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "মডেল বদলাতে Yogurt রিস্টার্ট হয়, এবং দরকার হলে নতুনটি ডাউনলোড করে।"
 }

@@ -43,7 +43,8 @@ import { onLanguage, setLanguage, t } from '../shared/i18n'
 import bundledCatalog from '../../../catalog/catalog.json'
 import licenses from '../../../catalog/licenses.json'
 import { loadCatalog } from './catalog'
-import { readSysInfo, toHardware, type GpuProbe } from './hardware'
+import { onAppleSilicon, readSysInfo, toHardware, type GpuProbe } from './hardware'
+import { readSpeechChoice, speechOptions, validSpeechChoice } from './speechChoice'
 import { downloadDeps } from './downloader'
 import { proxyAwareFetch, proxySwitches } from './proxyFetch'
 import { wavOf } from './fakeCapture'
@@ -279,15 +280,17 @@ function createSetup(): SetupController {
     getHardware: isFake() ? () => fakeHardware(platform) : async () => toHardware(await readSysInfo(userDataDir()), process.platform === 'darwin' ? undefined : await probeGpu()),
     // the one in this build: new models come with app updates
     getCatalog: async () => loadCatalog({ bundled: bundledCatalog, licenses }),
+    // Settings → Models: the speech model picked by hand, if any
+    speechChoice: () => readSpeechChoice(loadSettings(join(userDataDir(), 'settings.json')), loadCatalog({ bundled: bundledCatalog, licenses })),
     download: isFake() ? fakeDownloadDeps({ stepMs: Number(process.env.YOGURT_FAKE_STEP_MS ?? 5), notesMs: Number(process.env.YOGURT_FAKE_NOTES_MODEL_MS ?? 0), notesFailOnce: process.env.YOGURT_FAKE_NOTES_MODEL_FAIL_ONCE === '1' }) : modelDownloads(),
     ...(isFake() ? { sha256Override: 'FAKE' } : {}),
     // Windows and Linux: speech models timed on this computer (asr/speedCheck.ts); a Mac never is
-    ...(platform === 'darwin' ? {} : { speed: { ...speedStore(speedFile()), measure: isFake() ? fakeMeasure() : (model: string, o?: { cpu?: boolean }) => measureSpeed(model, { binary: whisperServerPath(), vadModel: vadModelPath(), clip: speedClipPath() ?? '', cpu: o?.cpu, pidFile: timingPid() }) } }),
+    ...(onAppleSilicon(platform, process.arch, isFake()) ? {} : { speed: { ...speedStore(speedFile()), measure: isFake() ? fakeMeasure() : (model: string, o?: { cpu?: boolean }) => measureSpeed(model, { binary: whisperServerPath(), vadModel: vadModelPath(), clip: speedClipPath() ?? '', cpu: o?.cpu, pidFile: timingPid() }) } }),
     // Parakeet for the languages it covers, tried on the bundled clip before it is used, the way meetings run it:
     // Windows and Linux time it on the processor, like the whisper models; a Mac runs it once on its graphics (Metal)
     parakeet: {
       off: parakeetOff,
-      measure: isFake() ? (platform === 'darwin' ? fakeParakeetTry() : fakeParakeetMeasure()) : (model: string) => measureParakeet(model, { binary: parakeetServerPath(), clip: speedClipPath() ?? '', cpu: process.platform !== 'darwin', pidFile: timingPid() }),
+      measure: isFake() ? (platform === 'darwin' ? fakeParakeetTry() : fakeParakeetMeasure()) : (model: string) => measureParakeet(model, { binary: parakeetServerPath(), clip: speedClipPath() ?? '', cpu: !onAppleSilicon(), pidFile: timingPid() }),
       wantsWhisper,
       quiet: () => !transcribing(),
     },
@@ -970,6 +973,23 @@ app.whenReady().then(() => {
   })
   ipcMain.handle('models:list', () => modelStorage.list())
   ipcMain.handle('models:remove', (event, id: unknown) => event.sender === win?.webContents ? modelStorage.remove(id) : 'failed')
+  // Settings → Models: which speech model transcribes. A change restarts Yogurt, so setup fetches and checks the model
+  // and the transcriber starts with it; never while a meeting is being recorded.
+  ipcMain.handle('speech:get', () => {
+    const catalog = loadCatalog({ bundled: bundledCatalog, licenses }), i = setup.installed()
+    const active = i ? asrNow()?.path ?? i.asr : undefined
+    return { choice: readSpeechChoice(loadSettings(settingsFile), catalog), options: speechOptions(catalog), ...(i?.parakeet ? { active: basename(i.parakeet) } : active ? { active: basename(active) } : {}) }
+  })
+  ipcMain.handle('speech:set', (event, v: unknown) => {
+    if (event.sender !== win?.webContents) return 'invalid'
+    const choice = validSpeechChoice(v, loadCatalog({ bundled: bundledCatalog, licenses }))
+    if (!choice) return 'invalid'
+    if (activeMeeting()) return 'recording'
+    updateSettings(settingsFile, { speechModel: choice.model, speechAfterMeeting: choice.afterMeeting })
+    console.info('ASR', `speech model set to ${choice.model}${choice.afterMeeting ? ', after the meeting' : ''} in Settings: restarting`)
+    setTimeout(() => { app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit() }, 300)
+    return 'saved'
+  })
   ipcMain.handle('setup:remove-upgrade', () => setup.removeUpgrade(remove => queue.enqueue(async () => {
     await model.unload()
     remove()

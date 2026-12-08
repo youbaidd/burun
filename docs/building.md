@@ -45,6 +45,8 @@ pnpm -C app build
 pnpm -C app exec electron-builder --mac   # or --win, --linux, on that platform
 ```
 
+For an Intel Mac, see [Yogurt on an Intel Mac](intel-mac.md).
+
 Installers land in `app/dist/`. They're unsigned unless signing is set up; see `app/scripts/release-mac.sh` for the Mac.
 
 ## Release

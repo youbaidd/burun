@@ -986,5 +986,15 @@
   "Previous page": "이전 페이지",
   "Next page": "다음 페이지",
   "Clear {filter}": "{filter} 지우기",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "자동",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "실시간으로 따라가기에는 너무 느린 모델용: 회의가 끝나면 녹음을 텍스트로 변환합니다.",
+  "Restart and switch": "다시 시작하고 전환",
+  "Stop recording first, then change the transcription model.": "먼저 녹음을 중지한 다음 전사 모델을 변경하세요.",
+  "Transcribe after the meeting": "회의 후 전사",
+  "Transcribing with {file}": "{file}(으)로 전사 중",
+  "Transcription model": "전사 모델",
+  "Yogurt couldn’t save that choice.": "Yogurt가 이 선택을 저장하지 못했습니다.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt는 이 컴퓨터에서 따라갈 수 있는 가장 좋은 모델을 고릅니다.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt가 모델을 전환하려고 다시 시작하며, 필요하면 새 모델을 다운로드합니다."
 }

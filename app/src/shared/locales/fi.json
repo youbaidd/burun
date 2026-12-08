@@ -1049,5 +1049,15 @@
   "Previous page": "Edellinen sivu",
   "Next page": "Seuraava sivu",
   "Clear {filter}": "Tyhjennä {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Automatic": "Automaattinen",
+  "For a model too slow to keep up live: the recording is transcribed once the meeting ends.": "Mallille, joka on liian hidas pysymään mukana reaaliajassa: tallenne litteroidaan kokouksen päätyttyä.",
+  "Restart and switch": "Käynnistä uudelleen ja vaihda",
+  "Stop recording first, then change the transcription model.": "Lopeta tallennus ensin ja vaihda sitten litterointimalli.",
+  "Transcribe after the meeting": "Litteroi kokouksen jälkeen",
+  "Transcribing with {file}": "Litteroidaan mallilla {file}",
+  "Transcription model": "Litterointimalli",
+  "Yogurt couldn’t save that choice.": "Yogurt ei voinut tallentaa valintaa.",
+  "Yogurt picks the best model that keeps up on this computer.": "Yogurt valitsee parhaan mallin, joka pysyy mukana tällä tietokoneella.",
+  "Yogurt restarts to switch models, and downloads the new one if needed.": "Yogurt käynnistyy uudelleen vaihtaakseen mallin ja lataa uuden tarvittaessa."
 }
