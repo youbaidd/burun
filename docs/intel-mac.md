@@ -36,13 +36,14 @@ and `speechAfterMeeting`.
 
 ## Build it on the iMac
 
-You need the Xcode Command Line Tools, [Homebrew](https://brew.sh), Node.js 24 and pnpm 10.7.0.
+You need the Xcode Command Line Tools, CMake, Node.js 24 and pnpm 10.7.0. Homebrew no longer supports Intel Macs (it
+builds everything from source), so use the official installers instead:
 
-```sh
-xcode-select --install
-brew install cmake node@24
-npm install -g pnpm@10.7.0
-```
+- **Xcode Command Line Tools:** `xcode-select --install`
+- **CMake:** if `cmake --version` prints nothing, install the macOS .dmg from [cmake.org](https://cmake.org/download/)
+  (it runs on Intel), then run `sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install` to put `cmake` on your path.
+- **Node.js 24:** the macOS x64 .pkg installer from [nodejs.org](https://nodejs.org/en/download) (choose v24 LTS).
+- **pnpm:** `npm install -g pnpm@10.7.0` (with `sudo` in front if it says permission denied).
 
 Then build from your fork:
 
