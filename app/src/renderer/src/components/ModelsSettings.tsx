@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { language, t } from '../../../shared/i18n'
-import type { ClaudeCheck, ClaudeSettings, LocalModel, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
+import type { LocalModel, NotesProviderCheck, NotesProviderSettings, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
 import { notesPercent } from '../notesSetup'
+import { PROVIDERS, providerOf } from '../../../shared/providers'
 import { LoadingContent } from './LoadingContent'
 import { Modal, ModalClose } from './Modal'
 import { InlineError } from './InlineError'
@@ -163,86 +164,113 @@ function SpeechModelSetting() {
   </div>
 }
 
-const checkCopy = (c: ClaudeCheck) => ({
-  ok: t('The key works.'),
-  key: t('Claude didn’t accept this key.'),
-  network: t('Yogurt couldn’t reach Claude. Check your internet connection.'),
+const checkCopy = (c: NotesProviderCheck['result']) => ({
+  ok: t('Connected. Pick a model from the list.'),
+  key: t('The provider didn’t accept this key.'),
+  network: t('Yogurt couldn’t reach the provider. Check the address and your internet connection.'),
   other: t('Something went wrong. Try again.'),
 })[c]
 
 /**
- * Who writes notes and answers: the notes model on this computer, or Claude through the Claude API (main/claudeNotes.ts).
- * The key is sealed in the keychain and never shown again. Turning Claude on or off restarts Yogurt; the model applies at once.
+ * Who writes notes and answers: the notes model on this computer, or an AI provider picked here (main/cloudNotes.ts):
+ * Anthropic, OpenRouter, OpenAI, Groq, Gemini, a server on this computer (Ollama, LM Studio) or any OpenAI-style one.
+ * Keys are sealed in the keychain and never shown again. Turning the provider on or off, or picking another, restarts
+ * Yogurt; the model, address and key apply at once.
  */
 function NotesEngineSetting() {
   const id = useId()
-  const [claude, setClaude] = useState<ClaudeSettings>()
+  const [current, setCurrent] = useState<NotesProviderSettings>()
   const [on, setOn] = useState(false)
+  const [providerId, setProviderId] = useState('')
   const [model, setModel] = useState('')
+  const [url, setUrl] = useState('')
   const [key, setKey] = useState('')
+  const [listed, setListed] = useState<Record<string, string[]>>({})
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ text: string; error?: boolean }>()
-  const refresh = () => window.yogurt.models.claude().then(c => { setClaude(c); setOn(c.on); setModel(c.model) })
+  const pick = (c: NotesProviderSettings, p: string) => { setProviderId(p); setModel(c.saved[p]?.model ?? ''); setUrl(c.saved[p]?.baseUrl ?? ''); setKey(''); setNote(undefined) }
+  const refresh = () => window.yogurt.models.notesProvider().then(c => { setCurrent(c); setOn(c.on); pick(c, c.provider) })
   useEffect(() => { void refresh().catch(() => {}) }, [])
-  if (!claude) return null
-  const restart = on !== claude.running
-  const changed = on !== claude.on || model !== claude.model || !!key.trim()
-  const needsKey = on && !claude.hasKey && !key.trim()
+  if (!current) return null
+  const provider = providerOf(providerId)
+  const saved = current.saved[provider.id]
+  const restart = on !== current.running.on || (on && provider.id !== current.running.provider)
+  const changed = on !== current.on || (on && (provider.id !== current.provider || model.trim() !== (saved?.model ?? '') || (provider.editableUrl && url.trim() !== (saved?.baseUrl ?? '')) || !!key.trim()))
+  const needsKey = on && provider.needsKey && !saved?.hasKey && !key.trim()
+  const needsUrl = on && provider.editableUrl && !url.trim()
+  const needsModel = on && !model.trim()
+  const blocked = needsKey || needsUrl || needsModel
+  const models = listed[provider.id] ?? provider.suggested?.map(m => m.id) ?? []
+  const suggestion = provider.suggested?.find(m => m.id === model.trim())
   const run = async (work: () => Promise<void>) => { setBusy(true); setNote(undefined); try { await work() } catch { setNote({ text: t('Something went wrong. Try again.'), error: true }) } finally { setBusy(false) } }
+  const typed = () => ({ provider: provider.id, ...(provider.editableUrl && url.trim() ? { baseUrl: url.trim() } : {}), ...(key.trim() ? { apiKey: key.trim() } : {}) })
   const save = () => run(async () => {
-    const r = await window.yogurt.models.setClaude({ on, model, ...(key.trim() ? { apiKey: key.trim() } : {}) })
+    const r = await window.yogurt.models.setNotesProvider({ on, model: model.trim(), ...typed() })
     if (r === 'recording') setNote({ text: t('Stop recording first.'), error: true })
     else if (r === 'invalid') setNote({ text: t('Something went wrong. Try again.'), error: true })
-    else if (r === 'saved') { setKey(''); setNote({ text: t('Saved') }); await refresh() }
+    else if (r === 'saved') { await refresh(); setNote({ text: t('Saved') }) }
   })
   const test = () => run(async () => {
-    const r = await window.yogurt.models.testClaude({ model, ...(key.trim() ? { apiKey: key.trim() } : {}) })
-    setNote({ text: checkCopy(r), error: r !== 'ok' })
+    const r = await window.yogurt.models.testNotesProvider(typed())
+    if (r.models?.length) setListed(l => ({ ...l, [provider.id]: r.models! }))
+    const missing = r.result === 'ok' && !!model.trim() && !!r.models?.length && !r.models.includes(model.trim())
+    setNote(missing ? { text: t('This provider has no model by that name.'), error: true } : { text: checkCopy(r.result), error: r.result !== 'ok' })
   })
-  const picked = claude.models.find(m => m.id === model)
+  const keyHint = provider.keyUrl ? t('Create one at {site}. The provider bills it for each note and answer.', { site: provider.keyUrl })
+    : provider.needsKey ? '' : t('Optional. Only if your server asks for one.')
   return <div className="settings-group settings-speech-model" data-testid="notes-engine-setting">
     <div className="settings-row">
       <div className="settings-row-copy">
         <label htmlFor={id} className="settings-label">{t('Notes and answers')}</label>
         <p className="settings-description">{on
-          ? t('Transcripts and notes are sent to Anthropic to write notes and answer questions. Audio stays on this computer.')
+          ? t('Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.')
           : t('Written by the notes model on this computer. Nothing leaves it.')}</p>
       </div>
       <span className="settings-select-wrap">
-        <select id={id} data-testid="notes-engine" value={on ? 'claude' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'claude'); setNote(undefined) }} className="settings-select">
+        <select id={id} data-testid="notes-engine" value={on ? 'cloud' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'cloud'); setNote(undefined) }} className="settings-select">
           <option value="local">{t('On this computer')}</option>
-          <option value="claude">{t('Claude (cloud)')}</option>
+          <option value="cloud">{t('AI provider')}</option>
         </select><ChevronDown size={14} aria-hidden="true" />
       </span>
     </div>
     {on && <div className="settings-row">
-      <div className="settings-row-copy">
-        <label htmlFor={`${id}-model`} className="settings-label">{t('Claude model')}</label>
-        {picked && <p className="settings-description">{t(picked.note)}</p>}
-      </div>
+      <div className="settings-row-copy"><label htmlFor={`${id}-provider`} className="settings-label">{t('Provider')}</label></div>
       <span className="settings-select-wrap">
-        <select id={`${id}-model`} data-testid="claude-model" value={model} disabled={busy} onChange={e => setModel(e.target.value)} className="settings-select">
-          {claude.models.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+        <select id={`${id}-provider`} data-testid="notes-provider" value={provider.id} disabled={busy} onChange={e => pick(current, e.target.value)} className="settings-select">
+          {PROVIDERS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select><ChevronDown size={14} aria-hidden="true" />
       </span>
     </div>}
-    {on && <form className="settings-row" onSubmit={e => { e.preventDefault(); if (changed && !needsKey) void save() }}>
+    {on && provider.editableUrl && <div className="settings-row">
+      <div className="settings-row-copy"><label htmlFor={`${id}-url`} className="settings-label">{t('Address')}</label></div>
+      <input id={`${id}-url`} data-testid="provider-url" className="settings-name-field settings-claude-key" value={url} onChange={e => setUrl(e.target.value)} disabled={busy}
+        autoComplete="off" spellCheck={false} placeholder={provider.baseUrl ?? 'https://…/v1'} />
+    </div>}
+    {on && <form className="settings-row" onSubmit={e => { e.preventDefault(); void test() }}>
       <div className="settings-row-copy">
         <label htmlFor={`${id}-key`} className="settings-label">{t('API key')}</label>
-        <p className="settings-description">{t('Create one at console.anthropic.com. Claude bills it for each note and answer.')}</p>
+        {keyHint && <p className="settings-description">{keyHint}</p>}
       </div>
       <div className="settings-backup-actions">
-        <input id={`${id}-key`} type="password" data-testid="claude-key" className="settings-name-field settings-claude-key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy}
-          placeholder={claude.hasKey ? t('Saved in your keychain') : 'sk-ant-…'} />
-        <button type="button" className="ghost-btn" data-testid="claude-test" disabled={busy || (!claude.hasKey && !key.trim())} onClick={() => void test()}>{t('Test')}</button>
-        {claude.hasKey && !key.trim() && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })}
-          onClick={() => void run(async () => { await window.yogurt.models.forgetClaudeKey(); await refresh() })}>{t('Remove')}</button>}
+        <input id={`${id}-key`} type="password" data-testid="provider-key" className="settings-name-field settings-claude-key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy}
+          placeholder={saved?.hasKey ? t('Saved in your keychain') : ''} />
+        <button type="submit" className="ghost-btn" data-testid="provider-test" disabled={busy || (provider.needsKey && !saved?.hasKey && !key.trim() && provider.id !== 'anthropic') || needsUrl}>{t('Test')}</button>
+        {saved?.hasKey && !key.trim() && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })}
+          onClick={() => void run(async () => { await window.yogurt.models.forgetProviderKey(provider.id); await refresh(); pick({ ...current, saved: { ...current.saved, [provider.id]: { ...saved, hasKey: false } } }, provider.id) })}>{t('Remove')}</button>}
       </div>
     </form>}
+    {on && <div className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor={`${id}-model`} className="settings-label">{t('Model')}</label>
+        <p className="settings-description">{suggestion ? t(suggestion.note) : t('Press Test to list the models this provider offers.')}</p>
+      </div>
+      <input id={`${id}-model`} data-testid="provider-model" list={`${id}-models`} className="settings-name-field settings-claude-key" value={model} onChange={e => setModel(e.target.value)} disabled={busy} autoComplete="off" spellCheck={false} />
+      <datalist id={`${id}-models`}>{models.map(m => <option key={m} value={m} />)}</datalist>
+    </div>}
     {(changed || note) && <div className="settings-row">
-      {note ? (note.error ? <InlineError testId="claude-error"><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
-        : <p className="settings-description">{needsKey ? t('Add your API key to use Claude.') : restart ? t('Yogurt restarts to switch.') : ''}</p>}
-      {changed && <button className="workspace-button settings-action" data-testid="claude-save" disabled={busy || needsKey} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
+      {note ? (note.error ? <InlineError testId="provider-error"><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
+        : <p className="settings-description">{needsKey ? t('Add your API key to use this provider.') : needsUrl ? t('Add the address of your server.') : needsModel ? t('Pick a model to use this provider.') : restart ? t('Yogurt restarts to switch.') : ''}</p>}
+      {changed && <button className="workspace-button settings-action" data-testid="provider-save" disabled={busy || blocked} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
     </div>}
   </div>
 }

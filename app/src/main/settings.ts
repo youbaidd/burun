@@ -17,11 +17,21 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   granolaPromptHidden?: boolean
   /** Ciphertext from Electron safeStorage. Never returned to the renderer. */
   granolaKey?: string
-  /** Settings → Models: who writes notes and answers, the notes model on this computer (left out) or Claude (claudeNotes.ts) */
-  notesEngine?: 'local' | 'claude'
-  /** the Claude model for notes (a CLAUDE_MODELS id) */
+  /**
+   * Settings → Models: who writes notes and answers, the notes model on this computer (left out) or the AI provider
+   * picked (cloudNotes.ts). "claude" is what builds before providers saved: the Anthropic provider.
+   */
+  notesEngine?: 'local' | 'cloud' | 'claude'
+  /** the provider picked (a PROVIDERS id) */
+  notesProvider?: string
+  /** each provider's model, by provider id, so switching back finds it */
+  providerModels?: Record<string, string>
+  /** each provider's address, where it can be changed (Ollama, LM Studio, Custom) */
+  providerUrls?: Record<string, string>
+  /** each provider's API key, sealed like granolaKey. Never returned to the renderer. */
+  providerKeys?: Record<string, string>
+  /** older builds: the Claude model and key, read as the Anthropic provider's */
   claudeModel?: string
-  /** the Claude API key, sealed like granolaKey. Never returned to the renderer. */
   claudeKey?: string
   granolaConnection?: string
   /** An unfinished connected import. Zero means it can resume immediately. */

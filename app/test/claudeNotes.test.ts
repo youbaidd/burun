@@ -1,7 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { describe, expect, it, vi } from 'vitest'
-import { checkClaude, claudeChat, ClaudeEngine, ClaudeNotesError, claudeModelOf, DEFAULT_CLAUDE_MODEL, explain, toClaudeMessages, type ClaudeDeps } from '../src/main/claudeNotes'
-import type { Engine } from '../src/main/engine'
+import { describe, expect, it } from 'vitest'
+import { claudeChat, explain, toClaudeMessages, type ClaudeDeps } from '../src/main/claudeNotes'
 
 /** a client whose stream sends these words, then a final message, recording what it was asked */
 function fakeClient(words: string[], final: { stop_reason?: string; model?: string } = {}, fail?: Error) {
@@ -71,30 +70,5 @@ describe('a request to Claude', () => {
     ac.abort(reason)
     const { client } = fakeClient([], {}, new Anthropic.APIUserAbortError())
     await expect(claudeChat(deps(client), { messages: [{ role: 'user', content: 'U' }] }, () => {}, ac.signal)).rejects.toBe(reason)
-  })
-})
-
-describe('the Claude engine', () => {
-  it('loads nothing, counts high, reads nothing ahead, and keeps meaning search on this computer', async () => {
-    const local = { embed: vi.fn(async () => [[1, 2]]), unloadEmbed: vi.fn(async () => {}), onExit: vi.fn(), dispose: vi.fn() } as unknown as Engine
-    const e = new ClaudeEngine(local, deps(fakeClient(['ok']).client))
-    expect((await e.load()).contextSize).toBeGreaterThan(100_000)
-    expect(await e.count(['abcdef'])).toEqual([2])
-    expect(await e.preload()).toBe(0)
-    expect(await e.embed('/models/embed.gguf', ['hi'])).toEqual([[1, 2]])
-    expect(local.embed).toHaveBeenCalledWith('/models/embed.gguf', ['hi'])
-    expect(await e.chat({ messages: [{ role: 'user', content: 'U' }] }, () => {})).toBe('ok')
-  })
-  it('falls back to Opus 5.5 for a model name it does not know', () => {
-    expect(claudeModelOf('claude-haiku-5-5')).toBe('claude-haiku-5-5')
-    expect(claudeModelOf('gpt-something')).toBe(DEFAULT_CLAUDE_MODEL)
-    expect(claudeModelOf(undefined)).toBe(DEFAULT_CLAUDE_MODEL)
-  })
-  it('Test checks the key with a model lookup, which uses no tokens', async () => {
-    const ok = { models: { retrieve: vi.fn(async () => ({ id: 'claude-opus-5-5' })) } } as unknown as Anthropic
-    expect(await checkClaude(ok, 'claude-opus-5-5')).toBe('ok')
-    const bad = { models: { retrieve: async () => { throw new Anthropic.AuthenticationError(401, undefined, 'invalid', new Headers()) } } } as unknown as Anthropic
-    expect(await checkClaude(bad, 'claude-opus-5-5')).toBe('key')
-    expect(new ClaudeNotesError('x', 'key')).toBeInstanceOf(Error)
   })
 })

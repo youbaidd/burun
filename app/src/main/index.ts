@@ -45,8 +45,8 @@ import licenses from '../../../catalog/licenses.json'
 import { loadCatalog } from './catalog'
 import { onAppleSilicon, readSysInfo, toHardware, type GpuProbe } from './hardware'
 import { readSpeechChoice, speechOptions, validSpeechChoice } from './speechChoice'
-import Anthropic from '@anthropic-ai/sdk'
-import { checkClaude, ClaudeEngine, ClaudeNotesError, CLAUDE_MODELS, claudeModelOf } from './claudeNotes'
+import { checkCloud, CloudEngine, readCloudChoice, type CloudConfig } from './cloudNotes'
+import { PROVIDERS, providerOf, validBaseUrl } from '../shared/providers'
 import { downloadDeps } from './downloader'
 import { proxyAwareFetch, proxySwitches } from './proxyFetch'
 import { wavOf } from './fakeCapture'
@@ -956,47 +956,61 @@ app.whenReady().then(() => {
   // fake mode: the fixed Mac (a bigger one) unless a test asks for a 16 GB one
   const smallMac = isFake() ? process.env.YOGURT_FAKE_SMALL_MAC === '1' : isSmallMac(os.totalmem())
   const memory = notesMemory(smallMac)
-  // Settings → Models: Claude writes notes and answers instead of the notes model on this computer (a change restarts
-  // Yogurt). The embedding model for meaning search stays here. The key is sealed with the keychain; with none saved,
-  // the SDK's own sign-in (ANTHROPIC_API_KEY or an `ant auth login` profile) is tried.
-  const claudeOn = !isFake() && saved.notesEngine === 'claude'
-  const claudeClient = (key?: string) => {
-    const sealed = key === undefined ? loadSettings(settingsFile).claudeKey : undefined
-    const apiKey = key ?? (sealed ? openSecret(sealed) : undefined)
-    try { return apiKey ? new Anthropic({ apiKey }) : new Anthropic() } catch { throw new ClaudeNotesError('Add your Claude API key in Settings → Storage & backup.', 'key') }
+  // Settings → Models: an AI provider (Anthropic, OpenRouter, Ollama, …) writes notes and answers instead of the notes
+  // model on this computer. Turning it on or off, or picking another provider, restarts Yogurt; the model, address and
+  // key apply at once. The embedding model for meaning search stays here. Keys are sealed with the keychain.
+  const startChoice = readCloudChoice(saved)
+  const cloudOn = !isFake() && startChoice.on
+  const cloudConfig = (providerId = startChoice.provider.id, key?: string, url?: string): CloudConfig => {
+    const c = readCloudChoice(loadSettings(settingsFile), providerId)
+    return { provider: c.provider, model: c.model, baseUrl: (c.provider.editableUrl ? validBaseUrl(url) : undefined) ?? c.baseUrl, apiKey: key ?? (c.sealedKey ? openSecret(c.sealedKey) : undefined) }
   }
-  const claudeModel = () => claudeModelOf(loadSettings(settingsFile).claudeModel)
-  if (claudeOn) console.info('NOTES', `Claude writes notes and answers (${claudeModel()}); meaning search stays on this computer`)
-  const notesReady = () => claudeOn || !!setup.notesPath()
-  const model = claudeOn
-    ? createNotesModel({ engine: new ClaudeEngine(engine, { client: () => claudeClient(), model: claudeModel }), modelPath: () => 'claude' })
+  if (cloudOn) console.info('NOTES', `${startChoice.provider.name} writes notes and answers (${startChoice.model || 'no model picked'}); meaning search stays on this computer`)
+  const notesReady = () => cloudOn || !!setup.notesPath()
+  const model = cloudOn
+    ? createNotesModel({ engine: new CloudEngine(engine, { config: () => cloudConfig() }), modelPath: () => startChoice.provider.id })
     : createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
-  ipcMain.handle('claude:get', () => {
-    const s = loadSettings(settingsFile)
-    return { on: s.notesEngine === 'claude', running: claudeOn, model: claudeModelOf(s.claudeModel), hasKey: !!s.claudeKey, models: CLAUDE_MODELS.map(m => ({ ...m })) }
+  ipcMain.handle('provider:get', () => {
+    const s = loadSettings(settingsFile), c = readCloudChoice(s)
+    return {
+      on: c.on, provider: c.provider.id, running: { on: cloudOn, provider: startChoice.provider.id },
+      saved: Object.fromEntries(PROVIDERS.map(p => { const x = readCloudChoice(s, p.id); return [p.id, { model: x.model, ...(x.baseUrl ? { baseUrl: x.baseUrl } : {}), hasKey: !!x.sealedKey }] })),
+    }
   })
-  // saves the choice (and a new key, sealed); turning Claude on or off restarts Yogurt, a different model applies at once
-  ipcMain.handle('claude:set', (event, v: unknown) => {
+  // saves the choice, and a new key sealed; cloud on or off, or another provider, restarts Yogurt
+  ipcMain.handle('provider:set', (event, v: unknown) => {
     if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'invalid'
-    const { on, model: m, apiKey } = v as Record<string, unknown>
-    if (typeof on !== 'boolean' || typeof m !== 'string' || !CLAUDE_MODELS.some(x => x.id === m) || (apiKey !== undefined && typeof apiKey !== 'string')) return 'invalid'
-    if (on !== claudeOn && activeMeeting()) return 'recording'
-    const key = typeof apiKey === 'string' ? apiKey.trim() : undefined
-    updateSettings(settingsFile, { notesEngine: on ? 'claude' : undefined, claudeModel: m, ...(key ? { claudeKey: sealSecret(key) } : {}) })
-    if (on === claudeOn) return 'saved'
-    console.info('NOTES', `notes now written ${on ? 'by Claude' : 'on this computer'}: restarting`)
+    const { on, provider: id, model: m, baseUrl, apiKey } = v as Record<string, unknown>
+    const p = PROVIDERS.find(x => x.id === id)
+    if (typeof on !== 'boolean' || !p || typeof m !== 'string' || m.length > 200 || (apiKey !== undefined && typeof apiKey !== 'string')) return 'invalid'
+    const url = baseUrl === undefined || baseUrl === '' ? undefined : validBaseUrl(baseUrl)
+    if (baseUrl && (!p.editableUrl || !url)) return 'invalid'
+    const restart = on !== cloudOn || (on && p.id !== startChoice.provider.id)
+    if (restart && activeMeeting()) return 'recording'
+    const s = loadSettings(settingsFile), key = typeof apiKey === 'string' ? apiKey.trim() : ''
+    updateSettings(settingsFile, {
+      notesEngine: on ? 'cloud' : undefined, notesProvider: p.id,
+      providerModels: { ...s.providerModels, [p.id]: m.trim() },
+      ...(p.editableUrl ? { providerUrls: { ...s.providerUrls, ...(url ? { [p.id]: url } : {}) } } : {}),
+      ...(key ? { providerKeys: { ...s.providerKeys, [p.id]: sealSecret(key) } } : {}),
+    })
+    if (!restart) return 'saved'
+    console.info('NOTES', `notes now written ${on ? `by ${p.name}` : 'on this computer'}: restarting`)
     setTimeout(() => { app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit() }, 300)
     return 'restarting'
   })
-  ipcMain.handle('claude:forget-key', (event) => {
-    if (event.sender !== win?.webContents) return
-    updateSettings(settingsFile, { claudeKey: undefined })
+  ipcMain.handle('provider:forget-key', (event, id: unknown) => {
+    if (event.sender !== win?.webContents || typeof id !== 'string') return
+    const s = loadSettings(settingsFile), keys = { ...s.providerKeys }
+    delete keys[id]
+    updateSettings(settingsFile, { providerKeys: keys, ...(id === 'anthropic' ? { claudeKey: undefined } : {}) })
   })
-  // Test: the key typed in (or the saved one) against the model picked; no tokens are used
-  ipcMain.handle('claude:test', async (event, v: unknown) => {
-    if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'other'
-    const { model: m, apiKey } = v as Record<string, unknown>
-    try { return await checkClaude(claudeClient(typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined), claudeModelOf(m)) } catch { return 'key' }
+  // Test: the key typed in (or the saved one) at the address typed in; lists the models, which uses no tokens
+  ipcMain.handle('provider:test', async (event, v: unknown) => {
+    if (event.sender !== win?.webContents || !v || typeof v !== 'object') return { result: 'other' }
+    const { provider: id, baseUrl, apiKey } = v as Record<string, unknown>
+    if (!PROVIDERS.some(x => x.id === id)) return { result: 'other' }
+    return checkCloud(cloudConfig(providerOf(id).id, typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined, typeof baseUrl === 'string' ? baseUrl : undefined))
   })
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model
@@ -1228,9 +1242,8 @@ app.whenReady().then(() => {
     betaEnabled: () => true,
     locale: () => localeTag(app.getSystemLocale()),
     // test mode's stand-in model makes no tool calls: it answers the one-shot way
-    // Ask's agent mode speaks the local engine's tool format: with Claude, Ask searches and then answers
-    // Claude for notes answers the one-shot way: the tool calls are the local model's format
-    agentEnabled: () => !isFake() && agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id) && !claudeOn,
+    // Ask's agent mode speaks the local engine's tool format: with a provider, Ask searches and then answers
+    agentEnabled: () => !isFake() && agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id) && !cloudOn,
     store, library, indexer, embedder, queue, model, onProcessor: () => 'onProcessor' in engine && engine.onProcessor(),
     send: (v) => {
       win?.webContents.send('conversations:changed', v)

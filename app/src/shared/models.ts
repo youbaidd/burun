@@ -22,7 +22,15 @@ export type SpeechModels = { choice: SpeechChoice; options: SpeechModelOption[];
 /** saved: Yogurt restarts to use it; recording: not while a meeting is recorded; invalid: not a model in this build */
 export type SetSpeechResult = 'saved' | 'recording' | 'invalid'
 
-/** Settings → Models: Claude writing notes and answers (main/claudeNotes.ts). The key itself never comes back. */
-export type ClaudeSettings = { on: boolean; /** what this run of Yogurt uses: a change of on applies after the restart */ running: boolean; model: string; hasKey: boolean; models: { id: string; name: string; note: string }[] }
-export type SetClaudeResult = 'saved' | 'restarting' | 'recording' | 'invalid'
-export type ClaudeCheck = 'ok' | 'key' | 'network' | 'other'
+/** Settings → Models: an AI provider writing notes and answers (main/cloudNotes.ts). Keys themselves never come back. */
+export type NotesProviderSettings = {
+  on: boolean
+  /** what this run of Yogurt uses: turning cloud on or off, or another provider, applies after the restart */
+  running: { on: boolean; provider: string }
+  provider: string
+  /** each provider's saved model and address, and whether a key is saved for it */
+  saved: Record<string, { model: string; baseUrl?: string; hasKey: boolean }>
+}
+export type SetNotesProvider = { on: boolean; provider: string; model: string; baseUrl?: string; apiKey?: string }
+export type SetNotesProviderResult = 'saved' | 'restarting' | 'recording' | 'invalid'
+export type NotesProviderCheck = { result: 'ok' | 'key' | 'network' | 'other'; models?: string[] }

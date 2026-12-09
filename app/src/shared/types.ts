@@ -1,5 +1,5 @@
 import type { MeetingReminders, PreCallState } from './preCall'
-import type { ClaudeCheck, ClaudeSettings, ModelInventory, RemoveModelResult, SetClaudeResult, SetSpeechResult, SpeechChoice, SpeechModels } from './models'
+import type { ModelInventory, NotesProviderCheck, NotesProviderSettings, RemoveModelResult, SetNotesProvider, SetNotesProviderResult, SetSpeechResult, SpeechChoice, SpeechModels } from './models'
 export type TranscriptionTiming = 'live' | 'after-call' | 'manual'
 export type SummaryTiming = 'after-call' | 'manual'
 import type { CompanionStatus } from './companion'
@@ -53,13 +53,13 @@ export type YogurtApi = {
     speech(): Promise<SpeechModels>
     /** saves the pick and restarts Yogurt to use it */
     setSpeech(choice: SpeechChoice): Promise<SetSpeechResult>
-    /** Claude for notes and answers */
-    claude(): Promise<ClaudeSettings>
-    /** apiKey: a new key to save (sealed); left out keeps the saved one */
-    setClaude(v: { on: boolean; model: string; apiKey?: string }): Promise<SetClaudeResult>
-    forgetClaudeKey(): Promise<void>
-    /** whether the key typed in (or the saved one) works with that model; uses no tokens */
-    testClaude(v: { model: string; apiKey?: string }): Promise<ClaudeCheck>
+    /** the AI provider for notes and answers */
+    notesProvider(): Promise<NotesProviderSettings>
+    /** saves it; turning cloud on or off, or another provider, restarts Yogurt */
+    setNotesProvider(v: SetNotesProvider): Promise<SetNotesProviderResult>
+    forgetProviderKey(provider: string): Promise<void>
+    /** whether the provider answers with this key (or the saved one), and the models it offers */
+    testNotesProvider(v: Omit<SetNotesProvider, 'on' | 'model'>): Promise<NotesProviderCheck>
   }
   setup: {
     state(): Promise<SetupState>

@@ -46,6 +46,8 @@ Yogurt connects to the internet to download models from Hugging Face, to get App
 
 If you [connect an AI app](#connect-an-ai-app), it may send what it reads to its own online model.
 
+If you pick an [AI provider](ai-providers.md) for notes and answers, transcripts and notes are sent to that provider to write them. Audio stays on your computer. The choice is off unless you turn it on.
+
 ## Your data
 
 Meetings, recordings, settings and downloaded models live here:
