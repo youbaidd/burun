@@ -1,5 +1,5 @@
 import type { MeetingReminders, PreCallState } from './preCall'
-import type { ModelInventory, RemoveModelResult, SetSpeechResult, SpeechChoice, SpeechModels } from './models'
+import type { ClaudeCheck, ClaudeSettings, ModelInventory, RemoveModelResult, SetClaudeResult, SetSpeechResult, SpeechChoice, SpeechModels } from './models'
 export type TranscriptionTiming = 'live' | 'after-call' | 'manual'
 export type SummaryTiming = 'after-call' | 'manual'
 import type { CompanionStatus } from './companion'
@@ -53,6 +53,13 @@ export type YogurtApi = {
     speech(): Promise<SpeechModels>
     /** saves the pick and restarts Yogurt to use it */
     setSpeech(choice: SpeechChoice): Promise<SetSpeechResult>
+    /** Claude for notes and answers */
+    claude(): Promise<ClaudeSettings>
+    /** apiKey: a new key to save (sealed); left out keeps the saved one */
+    setClaude(v: { on: boolean; model: string; apiKey?: string }): Promise<SetClaudeResult>
+    forgetClaudeKey(): Promise<void>
+    /** whether the key typed in (or the saved one) works with that model; uses no tokens */
+    testClaude(v: { model: string; apiKey?: string }): Promise<ClaudeCheck>
   }
   setup: {
     state(): Promise<SetupState>

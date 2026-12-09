@@ -45,6 +45,8 @@ import licenses from '../../../catalog/licenses.json'
 import { loadCatalog } from './catalog'
 import { onAppleSilicon, readSysInfo, toHardware, type GpuProbe } from './hardware'
 import { readSpeechChoice, speechOptions, validSpeechChoice } from './speechChoice'
+import Anthropic from '@anthropic-ai/sdk'
+import { checkClaude, ClaudeEngine, ClaudeNotesError, CLAUDE_MODELS, claudeModelOf } from './claudeNotes'
 import { downloadDeps } from './downloader'
 import { proxyAwareFetch, proxySwitches } from './proxyFetch'
 import { wavOf } from './fakeCapture'
@@ -954,11 +956,52 @@ app.whenReady().then(() => {
   // fake mode: the fixed Mac (a bigger one) unless a test asks for a 16 GB one
   const smallMac = isFake() ? process.env.YOGURT_FAKE_SMALL_MAC === '1' : isSmallMac(os.totalmem())
   const memory = notesMemory(smallMac)
-  const model = createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
+  // Settings → Models: Claude writes notes and answers instead of the notes model on this computer (a change restarts
+  // Yogurt). The embedding model for meaning search stays here. The key is sealed with the keychain; with none saved,
+  // the SDK's own sign-in (ANTHROPIC_API_KEY or an `ant auth login` profile) is tried.
+  const claudeOn = !isFake() && saved.notesEngine === 'claude'
+  const claudeClient = (key?: string) => {
+    const sealed = key === undefined ? loadSettings(settingsFile).claudeKey : undefined
+    const apiKey = key ?? (sealed ? openSecret(sealed) : undefined)
+    try { return apiKey ? new Anthropic({ apiKey }) : new Anthropic() } catch { throw new ClaudeNotesError('Add your Claude API key in Settings → Storage & backup.', 'key') }
+  }
+  const claudeModel = () => claudeModelOf(loadSettings(settingsFile).claudeModel)
+  if (claudeOn) console.info('NOTES', `Claude writes notes and answers (${claudeModel()}); meaning search stays on this computer`)
+  const notesReady = () => claudeOn || !!setup.notesPath()
+  const model = claudeOn
+    ? createNotesModel({ engine: new ClaudeEngine(engine, { client: () => claudeClient(), model: claudeModel }), modelPath: () => 'claude' })
+    : createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
+  ipcMain.handle('claude:get', () => {
+    const s = loadSettings(settingsFile)
+    return { on: s.notesEngine === 'claude', running: claudeOn, model: claudeModelOf(s.claudeModel), hasKey: !!s.claudeKey, models: CLAUDE_MODELS.map(m => ({ ...m })) }
+  })
+  // saves the choice (and a new key, sealed); turning Claude on or off restarts Yogurt, a different model applies at once
+  ipcMain.handle('claude:set', (event, v: unknown) => {
+    if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'invalid'
+    const { on, model: m, apiKey } = v as Record<string, unknown>
+    if (typeof on !== 'boolean' || typeof m !== 'string' || !CLAUDE_MODELS.some(x => x.id === m) || (apiKey !== undefined && typeof apiKey !== 'string')) return 'invalid'
+    if (on !== claudeOn && activeMeeting()) return 'recording'
+    const key = typeof apiKey === 'string' ? apiKey.trim() : undefined
+    updateSettings(settingsFile, { notesEngine: on ? 'claude' : undefined, claudeModel: m, ...(key ? { claudeKey: sealSecret(key) } : {}) })
+    if (on === claudeOn) return 'saved'
+    console.info('NOTES', `notes now written ${on ? 'by Claude' : 'on this computer'}: restarting`)
+    setTimeout(() => { app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit() }, 300)
+    return 'restarting'
+  })
+  ipcMain.handle('claude:forget-key', (event) => {
+    if (event.sender !== win?.webContents) return
+    updateSettings(settingsFile, { claudeKey: undefined })
+  })
+  // Test: the key typed in (or the saved one) against the model picked; no tokens are used
+  ipcMain.handle('claude:test', async (event, v: unknown) => {
+    if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'other'
+    const { model: m, apiKey } = v as Record<string, unknown>
+    try { return await checkClaude(claudeClient(typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined), claudeModelOf(m)) } catch { return 'key' }
+  })
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model
   const embedder = createEmbedder({ engine, modelPath: () => setup.installed()?.embed, id: bundledCatalog.embedding.id, dims: bundledCatalog.embedding.dims })
-  const queue = createQueue({ recording: () => !!activeMeeting(), smallMac, idleMs: memory.idleMs, backlogMs: transcriptionBacklogMs, onIdle: async () => { await Promise.all([model.unload().catch(e => console.error('letting the notes model go failed', e)), embedder.unload()]) }, modelReady: () => !!setup.notesPath(), dictating: () => dictating })
+  const queue = createQueue({ recording: () => !!activeMeeting(), smallMac, idleMs: memory.idleMs, backlogMs: transcriptionBacklogMs, onIdle: async () => { await Promise.all([model.unload().catch(e => console.error('letting the notes model go failed', e)), embedder.unload()]) }, modelReady: notesReady, dictating: () => dictating })
   onDictation = () => queue.dictationChanged()
   // set once the voice model exists, further down
   let voiceActivity: (() => { file: string; inUse: boolean; fraction?: number } | undefined) | undefined
@@ -1185,13 +1228,15 @@ app.whenReady().then(() => {
     betaEnabled: () => true,
     locale: () => localeTag(app.getSystemLocale()),
     // test mode's stand-in model makes no tool calls: it answers the one-shot way
-    agentEnabled: () => !isFake() && agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id),
+    // Ask's agent mode speaks the local engine's tool format: with Claude, Ask searches and then answers
+    // Claude for notes answers the one-shot way: the tool calls are the local model's format
+    agentEnabled: () => !isFake() && agentEnabled(true, bundledCatalog.models.find(m => m.builds.some(b => basename(setup.notesPath() ?? '') === b.url.split('/').pop()))?.id) && !claudeOn,
     store, library, indexer, embedder, queue, model, onProcessor: () => 'onProcessor' in engine && engine.onProcessor(),
     send: (v) => {
       win?.webContents.send('conversations:changed', v)
       if (v.chips.length === 1 && v.chips[0].kind === 'meeting') win?.webContents.send('chat:changed', { ...v, meetingId: v.chips[0].id })
     }, sendList: (l) => win?.webContents.send('conversations:list', l),
-    waitsForMeeting, waitsForModel: () => !setup.notesPath(),
+    waitsForMeeting, waitsForModel: () => !notesReady(),
     // a meeting read in ahead during a recording only where reading ahead is allowed (32 GB and up; the fake Mac is big)
     warmAllowed: () => !activeMeeting() || (isFake() ? !smallMac : readAheadAllowed(os.totalmem())),
   })
@@ -1293,7 +1338,7 @@ app.whenReady().then(() => {
     setMyNotes: (id, md) => noteSaved(id, notes.replace(id, 'mine', md)),
     setSummary: (id, md) => noteSaved(id, notes.replace(id, 'enhanced', md)),
     rewriteSummary: (id, instruction) => (['waiting', 'writing'].includes(notes.view(id).status) || !writeAgain(id, instruction) ? 'busy' : 'queued'),
-    notesReady: () => !!setup.notesPath(),
+    notesReady,
     startRecording: (o) => recordingControls?.start(o) ?? Promise.resolve({ error: 'failed' as const }),
     pauseRecording: (id, paused) => recordingControls?.pause(id, paused) ?? false,
     stopRecording: (id) => { if (activeMeeting()?.id !== id) return false; stopMeeting(id, 'ai-app'); return true },

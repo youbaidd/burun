@@ -21,3 +21,8 @@ export type SpeechModelOption = { id: string; name: string; purpose: string; byt
 export type SpeechModels = { choice: SpeechChoice; options: SpeechModelOption[]; /** the speech model file transcribing now, by file name */ active?: string }
 /** saved: Yogurt restarts to use it; recording: not while a meeting is recorded; invalid: not a model in this build */
 export type SetSpeechResult = 'saved' | 'recording' | 'invalid'
+
+/** Settings → Models: Claude writing notes and answers (main/claudeNotes.ts). The key itself never comes back. */
+export type ClaudeSettings = { on: boolean; /** what this run of Yogurt uses: a change of on applies after the restart */ running: boolean; model: string; hasKey: boolean; models: { id: string; name: string; note: string }[] }
+export type SetClaudeResult = 'saved' | 'restarting' | 'recording' | 'invalid'
+export type ClaudeCheck = 'ok' | 'key' | 'network' | 'other'

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { language, t } from '../../../shared/i18n'
-import type { LocalModel, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
+import type { ClaudeCheck, ClaudeSettings, LocalModel, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
 import { notesPercent } from '../notesSetup'
 import { LoadingContent } from './LoadingContent'
 import { Modal, ModalClose } from './Modal'
@@ -45,6 +45,7 @@ export function ModelsSettings() {
       {inventory && <span className="settings-description settings-model-size">{t('{size} on disk', { size: modelSize(inventory.bytes) })}</span>}
     </div>
     <SpeechModelSetting />
+    <NotesEngineSetting />
     {failed && <p role="alert" className="settings-description">{t('Yogurt couldn’t read the model files.')}</p>}
     <LoadingContent pending={!inventory && !failed} skeleton={<div className="settings-group"><div className="settings-row"><div className="settings-row-copy"><p className="settings-label">{t('Models')}</p><p className="settings-description">{t('Writes summaries and answers questions.')}</p></div></div></div>}>
       {inventory && <div className="settings-group">
@@ -158,6 +159,90 @@ function SpeechModelSetting() {
       {error ? <InlineError testId="speech-model-error"><span>{error}</span></InlineError>
         : <p className="settings-description">{t('Yogurt restarts to switch models, and downloads the new one if needed.')}</p>}
       {changed && <button className="workspace-button settings-action" disabled={busy} onClick={() => void save()}>{busy ? t('Saving…') : t('Restart and switch')}</button>}
+    </div>}
+  </div>
+}
+
+const checkCopy = (c: ClaudeCheck) => ({
+  ok: t('The key works.'),
+  key: t('Claude didn’t accept this key.'),
+  network: t('Yogurt couldn’t reach Claude. Check your internet connection.'),
+  other: t('Something went wrong. Try again.'),
+})[c]
+
+/**
+ * Who writes notes and answers: the notes model on this computer, or Claude through the Claude API (main/claudeNotes.ts).
+ * The key is sealed in the keychain and never shown again. Turning Claude on or off restarts Yogurt; the model applies at once.
+ */
+function NotesEngineSetting() {
+  const id = useId()
+  const [claude, setClaude] = useState<ClaudeSettings>()
+  const [on, setOn] = useState(false)
+  const [model, setModel] = useState('')
+  const [key, setKey] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState<{ text: string; error?: boolean }>()
+  const refresh = () => window.yogurt.models.claude().then(c => { setClaude(c); setOn(c.on); setModel(c.model) })
+  useEffect(() => { void refresh().catch(() => {}) }, [])
+  if (!claude) return null
+  const restart = on !== claude.running
+  const changed = on !== claude.on || model !== claude.model || !!key.trim()
+  const needsKey = on && !claude.hasKey && !key.trim()
+  const run = async (work: () => Promise<void>) => { setBusy(true); setNote(undefined); try { await work() } catch { setNote({ text: t('Something went wrong. Try again.'), error: true }) } finally { setBusy(false) } }
+  const save = () => run(async () => {
+    const r = await window.yogurt.models.setClaude({ on, model, ...(key.trim() ? { apiKey: key.trim() } : {}) })
+    if (r === 'recording') setNote({ text: t('Stop recording first.'), error: true })
+    else if (r === 'invalid') setNote({ text: t('Something went wrong. Try again.'), error: true })
+    else if (r === 'saved') { setKey(''); setNote({ text: t('Saved') }); await refresh() }
+  })
+  const test = () => run(async () => {
+    const r = await window.yogurt.models.testClaude({ model, ...(key.trim() ? { apiKey: key.trim() } : {}) })
+    setNote({ text: checkCopy(r), error: r !== 'ok' })
+  })
+  const picked = claude.models.find(m => m.id === model)
+  return <div className="settings-group settings-speech-model" data-testid="notes-engine-setting">
+    <div className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor={id} className="settings-label">{t('Notes and answers')}</label>
+        <p className="settings-description">{on
+          ? t('Transcripts and notes are sent to Anthropic to write notes and answer questions. Audio stays on this computer.')
+          : t('Written by the notes model on this computer. Nothing leaves it.')}</p>
+      </div>
+      <span className="settings-select-wrap">
+        <select id={id} data-testid="notes-engine" value={on ? 'claude' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'claude'); setNote(undefined) }} className="settings-select">
+          <option value="local">{t('On this computer')}</option>
+          <option value="claude">{t('Claude (cloud)')}</option>
+        </select><ChevronDown size={14} aria-hidden="true" />
+      </span>
+    </div>
+    {on && <div className="settings-row">
+      <div className="settings-row-copy">
+        <label htmlFor={`${id}-model`} className="settings-label">{t('Claude model')}</label>
+        {picked && <p className="settings-description">{t(picked.note)}</p>}
+      </div>
+      <span className="settings-select-wrap">
+        <select id={`${id}-model`} data-testid="claude-model" value={model} disabled={busy} onChange={e => setModel(e.target.value)} className="settings-select">
+          {claude.models.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+        </select><ChevronDown size={14} aria-hidden="true" />
+      </span>
+    </div>}
+    {on && <form className="settings-row" onSubmit={e => { e.preventDefault(); if (changed && !needsKey) void save() }}>
+      <div className="settings-row-copy">
+        <label htmlFor={`${id}-key`} className="settings-label">{t('API key')}</label>
+        <p className="settings-description">{t('Create one at console.anthropic.com. Claude bills it for each note and answer.')}</p>
+      </div>
+      <div className="settings-backup-actions">
+        <input id={`${id}-key`} type="password" data-testid="claude-key" className="settings-name-field settings-claude-key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy}
+          placeholder={claude.hasKey ? t('Saved in your keychain') : 'sk-ant-…'} />
+        <button type="button" className="ghost-btn" data-testid="claude-test" disabled={busy || (!claude.hasKey && !key.trim())} onClick={() => void test()}>{t('Test')}</button>
+        {claude.hasKey && !key.trim() && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })}
+          onClick={() => void run(async () => { await window.yogurt.models.forgetClaudeKey(); await refresh() })}>{t('Remove')}</button>}
+      </div>
+    </form>}
+    {(changed || note) && <div className="settings-row">
+      {note ? (note.error ? <InlineError testId="claude-error"><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
+        : <p className="settings-description">{needsKey ? t('Add your API key to use Claude.') : restart ? t('Yogurt restarts to switch.') : ''}</p>}
+      {changed && <button className="workspace-button settings-action" data-testid="claude-save" disabled={busy || needsKey} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
     </div>}
   </div>
 }

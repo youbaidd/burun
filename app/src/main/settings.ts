@@ -17,6 +17,12 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   granolaPromptHidden?: boolean
   /** Ciphertext from Electron safeStorage. Never returned to the renderer. */
   granolaKey?: string
+  /** Settings → Models: who writes notes and answers, the notes model on this computer (left out) or Claude (claudeNotes.ts) */
+  notesEngine?: 'local' | 'claude'
+  /** the Claude model for notes (a CLAUDE_MODELS id) */
+  claudeModel?: string
+  /** the Claude API key, sealed like granolaKey. Never returned to the renderer. */
+  claudeKey?: string
   granolaConnection?: string
   /** An unfinished connected import. Zero means it can resume immediately. */
   granolaResumeAt?: number

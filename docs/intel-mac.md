@@ -34,6 +34,28 @@ model first if it isn't there yet. You can't switch while recording.
 The choice is stored in `~/Library/Application Support/Yogurt/settings.json` as `speechModel` (`auto` or a model id)
 and `speechAfterMeeting`.
 
+## Notes and answers with Claude
+
+Writing notes, summaries, titles and Ask answers with the local model is the slow part on an Intel processor.
+**Settings → Storage & backup → Models → Notes and answers → Claude (cloud)** has Claude write them instead.
+Transcription and meaning search stay on the iMac; transcripts and notes are sent to Anthropic, and audio never is.
+
+1. Create an API key at [console.anthropic.com](https://console.anthropic.com). This is a Claude Console account,
+   billed per note and answer. A claude.ai Pro or Max subscription doesn't cover it.
+2. Pick **Claude (cloud)**, paste the key, and press **Test**.
+3. Press **Restart and switch**. You can't switch while recording.
+
+| Model | Notes |
+|---|---|
+| Claude Opus 5.5 | The default: the best notes and answers. |
+| Claude Sonnet 5.5 | Faster and about half the price. |
+| Claude Haiku 5.5 | The fastest and cheapest. |
+
+Changing the model or the key later takes effect without a restart. The key is sealed in the macOS keychain
+(`claudeKey` in `settings.json`), or Yogurt uses `ANTHROPIC_API_KEY` if no key is saved. With Claude on, Ask
+answers from the notes it finds instead of searching step by step with tools. If Claude declines a request,
+Anthropic's server-side fallback retries it on another model before the note shows an error.
+
 ## Build it on the iMac
 
 You need the Xcode Command Line Tools, CMake, Node.js 24 and pnpm 10.7.0. Homebrew no longer supports Intel Macs (it
