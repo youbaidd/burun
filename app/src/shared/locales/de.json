@@ -1084,5 +1084,9 @@
   "Applies from the next meeting.": "Gilt ab dem nächsten Meeting.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Der Ton des Meetings wird in Abschnitten von wenigen Sekunden an den gewählten Anbieter gesendet und dort transkribiert.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Das Transkriptionsmodell unten läuft auf diesem Computer. Der Ton verlässt ihn nie.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Erstelle einen auf {site}. Der Anbieter berechnet jede Minute Audio."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Erstelle einen auf {site}. Der Anbieter berechnet jede Minute Audio.",
+  "In use: {provider}, {model}.": "Aktiv: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Nicht aktiv: Der API-Schlüssel fehlt.",
+  "Not in use: the server’s address is missing.": "Nicht aktiv: Die Adresse des Servers fehlt.",
+  "Not in use: no model is picked.": "Nicht aktiv: Es ist kein Modell gewählt."
 }

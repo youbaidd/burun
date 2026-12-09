@@ -107,3 +107,16 @@ describe('the transcription provider for a meeting', () => {
     expect(speechConfig(s, open)).toMatchObject({ apiKey: 'g', model: 'whisper-large-v3-turbo' })
   })
 })
+
+describe('a transcription provider that is on but can’t be used', () => {
+  const open = (sealed: string) => (sealed === 'sealed:bad' ? undefined : sealed.replace('sealed:', ''))
+  it('says what is missing instead of falling back unseen', async () => {
+    const { speechStatus } = await import('../src/main/cloudNotes')
+    expect(speechStatus({}, open)).toEqual({})
+    expect(speechStatus({ speechEngine: 'cloud', speechProvider: 'openrouter' }, open)).toEqual({ problem: 'key' })
+    expect(speechStatus({ speechEngine: 'cloud', speechProvider: 'openrouter', providerKeys: { openrouter: 'sealed:bad' } }, open)).toEqual({ problem: 'key' })
+    expect(speechStatus({ speechEngine: 'cloud', speechProvider: 'custom' }, open)).toEqual({ problem: 'url' })
+    expect(speechStatus({ speechEngine: 'cloud', speechProvider: 'groq', providerKeys: { groq: 'sealed:g' }, speechProviderModels: { groq: '' } }, open)).toEqual({ problem: 'model' })
+    expect(speechStatus({ speechEngine: 'cloud', speechProvider: 'groq', providerKeys: { groq: 'sealed:g' } }, open).config).toMatchObject({ name: 'Groq' })
+  })
+})

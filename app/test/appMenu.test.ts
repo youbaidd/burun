@@ -104,3 +104,12 @@ describe('Windows and Linux', () => {
     expect(state.templates.at(-1)!.map(item => item.label)).toEqual(['File', 'Edit', 'View', 'Window'])
   })
 })
+
+it('the Mac menu has Settings… under the app’s name, where Mac apps keep it', async () => {
+  const { appMenuTemplate } = await import('../src/main/appMenu')
+  const open = vi.fn()
+  const item = (appMenuTemplate('Yogurt', undefined, undefined, 'darwin', open)[0].submenu as Electron.MenuItemConstructorOptions[]).find(i => i.id === 'settings')!
+  expect(item).toMatchObject({ accelerator: 'Command+,' })
+  ;(item.click as () => void)()
+  expect(open).toHaveBeenCalledOnce()
+})

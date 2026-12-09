@@ -1096,5 +1096,9 @@
   "Applies from the next meeting.": "יחול מהפגישה הבאה.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "שמע הפגישה נשלח לספק שתבחרו, כמה שניות בכל פעם, לתמלול.",
   "The transcription model below runs on this computer. Audio never leaves it.": "מודל התמלול שלמטה פועל במחשב הזה. השמע אף פעם לא יוצא ממנו.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "צרו מפתח ב-{site}. הספק מחייב על כל דקת שמע."
+  "Create one at {site}. The provider bills it for each minute of audio.": "צרו מפתח ב-{site}. הספק מחייב על כל דקת שמע.",
+  "In use: {provider}, {model}.": "בשימוש: {provider}, {model}.",
+  "Not in use: the API key is missing.": "לא בשימוש: חסר מפתח API.",
+  "Not in use: the server’s address is missing.": "לא בשימוש: חסרה כתובת השרת.",
+  "Not in use: no model is picked.": "לא בשימוש: לא נבחר מודל."
 }

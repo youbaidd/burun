@@ -45,7 +45,7 @@ import licenses from '../../../catalog/licenses.json'
 import { loadCatalog } from './catalog'
 import { onAppleSilicon, readSysInfo, toHardware, type GpuProbe } from './hardware'
 import { readSpeechChoice, speechOptions, validSpeechChoice } from './speechChoice'
-import { checkCloud, CloudEngine, readCloudChoice, speechConfig, type CloudConfig } from './cloudNotes'
+import { checkCloud, choiceProblem, CloudEngine, readCloudChoice, speechStatus, type CloudConfig } from './cloudNotes'
 import { providerOf, providersFor, validBaseUrl, type ProviderRole } from '../shared/providers'
 import { downloadDeps } from './downloader'
 import { proxyAwareFetch, proxySwitches } from './proxyFetch'
@@ -757,7 +757,7 @@ app.whenReady().then(() => {
   // the theme picked in Settings; the system's when none
   nativeTheme.themeSource = settings.theme ?? 'system'
   setLanguage(localeOf(settings, systemLocale()))
-  updateMainMenu = installAppMenu(() => win, showMain, process.platform)
+  updateMainMenu = installAppMenu(() => win, showMain, process.platform, () => goTo('/settings'))
   // the interface language's generic titles, so one Yogurt gave in that language is known as generic
   const generic = () => setGenericTitles({ meeting: t('Meeting'), appCall: t('{app} call', { app: '\u0000' }) })
   generic()
@@ -777,6 +777,9 @@ app.whenReady().then(() => {
   const sealSecret = (plain: string) => (safeStorage.isEncryptionAvailable() ? `k:${safeStorage.encryptString(plain).toString('base64')}` : `b:${Buffer.from(plain).toString('base64')}`)
   const openSecret = (sealed: string) => (sealed.startsWith('k:') ? safeStorage.decryptString(Buffer.from(sealed.slice(2), 'base64'))
     : sealed.startsWith('b:') ? Buffer.from(sealed.slice(2), 'base64').toString() : sealed.replace(/^p:/, ''))
+  /** a provider key from settings, or none when the keychain can't open it (another computer's, a reset keychain) */
+  const openSealed = (sealed: string): string | undefined => { try { return openSecret(sealed) || undefined } catch { return undefined } }
+  const problemWords = { key: 'has no API key', url: 'has no address', model: 'has no model picked' } as const
   const calendarLinks = caps.calendar ? createCalendarLinks({
     file: join(userDataDir(), 'settings.json'), get: getCalendar, seal: sealSecret, open: openSecret,
   }) : null
@@ -870,7 +873,11 @@ app.whenReady().then(() => {
   onMeetingStart(() => queue.recordingChanged())
   hookTranscription({ store, modelPath: () => asrNow()?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
     // Settings → Transcription: an AI provider reads the meeting instead (cloudNotes.ts speechConfig), from the next meeting on
-    cloudSpeech: () => (isFake() ? undefined : speechConfig(loadSettings(settingsFile), (sealed) => { try { return openSecret(sealed) } catch { return undefined } })),
+    cloudSpeech: () => {
+      const s = loadSettings(settingsFile), st = speechStatus(s, openSealed)
+      if (st.problem) console.warn('ASR', `transcription by ${readCloudChoice(s, undefined, 'speech').provider.name} is turned on but ${problemWords[st.problem]}: whisper on this computer reads this meeting`)
+      return st.config
+    },
     beforeLoad: () => queue.beforeSpeech(),
     // Parakeet for the languages it covers, once it is downloaded and checked (whisper reads everything until then, and with the kill switch)
     parakeet: () => { const i = setup.installed(); return i?.parakeet && i.lid && !parakeetOff() ? { model: i.parakeet, lid: i.lid } : undefined },
@@ -979,6 +986,10 @@ app.whenReady().then(() => {
       on: c.on, provider: c.provider.id,
       // transcription is set up at each meeting's start: nothing waits for a restart
       running: role === 'speech' ? { on: c.on, provider: c.provider.id } : { on: cloudOn, provider: startChoice.provider.id },
+      // what reads meetings or writes notes right now, and why a provider that is turned on is not used
+      ...(role === 'speech'
+        ? (() => { const st = speechStatus(s, openSealed); return { ...(st.config ? { inUse: { provider: st.config.name, model: st.config.model } } : {}), ...(st.problem ? { problem: st.problem } : {}) } })()
+        : { ...(cloudOn ? { inUse: { provider: startChoice.provider.name, model: c.model } } : {}), ...(c.on ? (() => { const pr = choiceProblem(c, openSealed); return pr ? { problem: pr } : {} })() : {}) }),
       saved: Object.fromEntries(providersFor(role).map(p => { const x = readCloudChoice(s, p.id, role); return [p.id, { model: x.model, ...(x.baseUrl ? { baseUrl: x.baseUrl } : {}), hasKey: !!x.sealedKey }] })),
     }
   })

@@ -1075,5 +1075,9 @@
   "Applies from the next meeting.": "Magsisimula sa susunod na meeting.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Ipinapadala ang audio ng meeting sa provider na pinili mo, ilang segundo bawat beses, para ma-transcribe.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Tumatakbo sa computer na ito ang transcription model sa ibaba. Hindi kailanman lumalabas ang audio.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Gumawa ng isa sa {site}. Sinisingil ng provider ang bawat minuto ng audio."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Gumawa ng isa sa {site}. Sinisingil ng provider ang bawat minuto ng audio.",
+  "In use: {provider}, {model}.": "Ginagamit: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Hindi ginagamit: wala ang API key.",
+  "Not in use: the server’s address is missing.": "Hindi ginagamit: wala ang address ng server.",
+  "Not in use: no model is picked.": "Hindi ginagamit: walang napiling model."
 }

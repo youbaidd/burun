@@ -1103,5 +1103,9 @@
   "Applies from the next meeting.": "Se aplică de la următoarea întâlnire.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Sunetul întâlnirii este trimis furnizorului ales, câteva secunde odată, pentru a fi transcris.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Modelul de transcriere de mai jos rulează pe acest computer. Sunetul nu îl părăsește niciodată.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Creează una pe {site}. Furnizorul taxează fiecare minut de sunet."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Creează una pe {site}. Furnizorul taxează fiecare minut de sunet.",
+  "In use: {provider}, {model}.": "În uz: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Nefolosit: lipsește cheia API.",
+  "Not in use: the server’s address is missing.": "Nefolosit: lipsește adresa serverului.",
+  "Not in use: no model is picked.": "Nefolosit: nu e ales niciun model."
 }

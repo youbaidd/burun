@@ -1084,5 +1084,9 @@
   "Applies from the next meeting.": "Gjelder fra neste møte.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Lyden fra møtet sendes til leverandøren du velger, noen sekunder om gangen, for å transkriberes.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Transkripsjonsmodellen nedenfor kjører på denne datamaskinen. Lyden forlater den aldri.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Opprett en på {site}. Leverandøren tar betalt for hvert minutt lyd."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Opprett en på {site}. Leverandøren tar betalt for hvert minutt lyd.",
+  "In use: {provider}, {model}.": "I bruk: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Ikke i bruk: API-nøkkelen mangler.",
+  "Not in use: the server’s address is missing.": "Ikke i bruk: Adressen til serveren mangler.",
+  "Not in use: no model is picked.": "Ikke i bruk: Ingen modell er valgt."
 }

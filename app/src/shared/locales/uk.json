@@ -1122,5 +1122,9 @@
   "Applies from the next meeting.": "Діє з наступної зустрічі.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Звук зустрічі по кілька секунд надсилається вибраному провайдеру для транскрипції.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Модель транскрипції нижче працює на цьому комп’ютері. Звук ніколи його не залишає.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Створіть ключ на {site}. Провайдер бере плату за кожну хвилину звуку."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Створіть ключ на {site}. Провайдер бере плату за кожну хвилину звуку.",
+  "In use: {provider}, {model}.": "Використовується: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Не використовується: немає ключа API.",
+  "Not in use: the server’s address is missing.": "Не використовується: немає адреси сервера.",
+  "Not in use: no model is picked.": "Не використовується: модель не вибрано."
 }

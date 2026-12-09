@@ -1060,5 +1060,9 @@
   "Applies from the next meeting.": "A következő megbeszéléstől érvényes.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "A megbeszélés hangja néhány másodpercenként a választott szolgáltatóhoz kerül átírásra.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Az alábbi átíró modell ezen a számítógépen fut. A hang sosem hagyja el.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Hozz létre egyet itt: {site}. A szolgáltató a hang minden perce után díjat számol fel."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Hozz létre egyet itt: {site}. A szolgáltató a hang minden perce után díjat számol fel.",
+  "In use: {provider}, {model}.": "Használatban: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Nincs használatban: hiányzik az API-kulcs.",
+  "Not in use: the server’s address is missing.": "Nincs használatban: hiányzik a szerver címe.",
+  "Not in use: no model is picked.": "Nincs használatban: nincs kiválasztott modell."
 }

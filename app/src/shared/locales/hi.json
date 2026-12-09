@@ -1069,5 +1069,9 @@
   "Applies from the next meeting.": "अगली मीटिंग से लागू होगा।",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "मीटिंग का ऑडियो कुछ-कुछ सेकंड करके आपके चुने हुए प्रदाता को ट्रांसक्राइब करने के लिए भेजा जाता है।",
   "The transcription model below runs on this computer. Audio never leaves it.": "नीचे दिया गया ट्रांसक्रिप्शन मॉडल इसी कंप्यूटर पर चलता है। ऑडियो कभी बाहर नहीं जाता।",
-  "Create one at {site}. The provider bills it for each minute of audio.": "{site} पर एक बनाएँ। प्रदाता हर मिनट के ऑडियो के लिए शुल्क लेता है।"
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} पर एक बनाएँ। प्रदाता हर मिनट के ऑडियो के लिए शुल्क लेता है।",
+  "In use: {provider}, {model}.": "उपयोग में: {provider}, {model}।",
+  "Not in use: the API key is missing.": "उपयोग में नहीं: API कुंजी नहीं है।",
+  "Not in use: the server’s address is missing.": "उपयोग में नहीं: सर्वर का पता नहीं है।",
+  "Not in use: no model is picked.": "उपयोग में नहीं: कोई मॉडल नहीं चुना गया।"
 }

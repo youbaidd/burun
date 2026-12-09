@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "มีผลตั้งแต่การประชุมครั้งถัดไป",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "เสียงการประชุมจะถูกส่งไปยังผู้ให้บริการที่คุณเลือกทีละไม่กี่วินาทีเพื่อถอดเสียง",
   "The transcription model below runs on this computer. Audio never leaves it.": "โมเดลถอดเสียงด้านล่างทำงานบนคอมพิวเตอร์เครื่องนี้ เสียงไม่เคยออกไปจากเครื่อง",
-  "Create one at {site}. The provider bills it for each minute of audio.": "สร้างได้ที่ {site} ผู้ให้บริการคิดเงินตามนาทีของเสียง"
+  "Create one at {site}. The provider bills it for each minute of audio.": "สร้างได้ที่ {site} ผู้ให้บริการคิดเงินตามนาทีของเสียง",
+  "In use: {provider}, {model}.": "กำลังใช้: {provider}, {model}",
+  "Not in use: the API key is missing.": "ไม่ได้ใช้: ไม่มีคีย์ API",
+  "Not in use: the server’s address is missing.": "ไม่ได้ใช้: ไม่มีที่อยู่เซิร์ฟเวอร์",
+  "Not in use: no model is picked.": "ไม่ได้ใช้: ยังไม่ได้เลือกโมเดล"
 }

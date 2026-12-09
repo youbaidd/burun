@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "Áp dụng từ cuộc họp tiếp theo.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Âm thanh cuộc họp được gửi tới nhà cung cấp bạn chọn, mỗi lần vài giây, để chép lời.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Mô hình chép lời bên dưới chạy trên máy tính này. Âm thanh không bao giờ rời khỏi máy.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Tạo khóa tại {site}. Nhà cung cấp tính phí cho mỗi phút âm thanh."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Tạo khóa tại {site}. Nhà cung cấp tính phí cho mỗi phút âm thanh.",
+  "In use: {provider}, {model}.": "Đang dùng: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Không dùng: thiếu khóa API.",
+  "Not in use: the server’s address is missing.": "Không dùng: thiếu địa chỉ máy chủ.",
+  "Not in use: no model is picked.": "Không dùng: chưa chọn mô hình."
 }

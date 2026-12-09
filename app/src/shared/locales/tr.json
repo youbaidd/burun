@@ -1060,5 +1060,9 @@
   "Applies from the next meeting.": "Bir sonraki toplantıdan itibaren geçerli.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Toplantı sesi, transkripsiyon için birkaç saniyelik parçalar halinde seçtiğiniz sağlayıcıya gönderilir.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Aşağıdaki transkripsiyon modeli bu bilgisayarda çalışır. Ses bilgisayardan asla çıkmaz.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "{site} adresinde bir tane oluşturun. Sağlayıcı her dakikalık ses için ücret alır."
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} adresinde bir tane oluşturun. Sağlayıcı her dakikalık ses için ücret alır.",
+  "In use: {provider}, {model}.": "Kullanımda: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Kullanılmıyor: API anahtarı eksik.",
+  "Not in use: the server’s address is missing.": "Kullanılmıyor: Sunucu adresi eksik.",
+  "Not in use: no model is picked.": "Kullanılmıyor: Model seçilmedi."
 }

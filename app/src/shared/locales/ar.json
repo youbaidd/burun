@@ -1139,5 +1139,9 @@
   "Applies from the next meeting.": "يُطبَّق من الاجتماع التالي.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "يُرسل صوت الاجتماع إلى المزوّد الذي تختاره، بضع ثوانٍ في كل مرة، لتفريغه نصيًا.",
   "The transcription model below runs on this computer. Audio never leaves it.": "يعمل نموذج التفريغ أدناه على هذا الكمبيوتر. لا يغادر الصوت أبدًا.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "أنشئ مفتاحًا على {site}. يحتسب المزوّد تكلفة كل دقيقة صوت."
+  "Create one at {site}. The provider bills it for each minute of audio.": "أنشئ مفتاحًا على {site}. يحتسب المزوّد تكلفة كل دقيقة صوت.",
+  "In use: {provider}, {model}.": "قيد الاستخدام: {provider}، {model}.",
+  "Not in use: the API key is missing.": "غير مستخدَم: مفتاح API مفقود.",
+  "Not in use: the server’s address is missing.": "غير مستخدَم: عنوان الخادم مفقود.",
+  "Not in use: no model is picked.": "غير مستخدَم: لم يُختر نموذج."
 }

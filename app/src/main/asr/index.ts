@@ -331,12 +331,13 @@ export function hookTranscription(p: {
       if (locked && s.speech && speechDisagrees(s.speech, lang)) speechOff(s, `whisper heard ${lang}, not ${s.speech}`)
     }
     const promptOf = () => { const m = p.store.meeting?.(id); return m ? whisperPrompt(meetingWords(m)) : '' }
+    // asked once per meeting: the provider picked in Settings, when it is usable (the log says why when it is not)
+    const cloud = p.transcriber || isFake() ? undefined : p.cloudSpeech?.()
     if (p.transcriber) { const f = p.transcriber; transcribe = async (c, o) => f(c, (l, n, locked) => hear(l, n, locked), o) }
     // fake mode's stand-in is loaded only in fake mode, so it stays out of what real runs load
     // (the fixtures are in English, so with Parakeet there it reads them in either mode)
     else if (isFake()) transcribe = async (c, o) => (await import('./fake')).fakeTranscribe(c, o, promptOf(), whisperLanguage(spokenNow()), engineFor({ parakeet: !!p.parakeet?.(), language: 'en' }).engine)
-    else if (p.cloudSpeech?.()) {
-      const cloud = p.cloudSpeech()!
+    else if (cloud) {
       console.info('ASR', `${later ? 'a saved recording' : 'meeting start'}: ${cloud.name} (${cloud.model}) reads both tracks; their audio is sent to it`)
       const read = createTranscriber({ cloud, url: async () => cloud.baseUrl, onLanguage: (_t, lang, chars, locked) => hear(lang, chars, locked), prompt: promptOf,
         language: () => options?.language ?? whisperLanguage(spokenNow()), signal: options?.signal })

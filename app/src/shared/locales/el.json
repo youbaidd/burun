@@ -1087,5 +1087,9 @@
   "Applies from the next meeting.": "Ισχύει από την επόμενη σύσκεψη.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Ο ήχος της σύσκεψης στέλνεται στον πάροχο που επιλέγετε, λίγα δευτερόλεπτα κάθε φορά, για απομαγνητοφώνηση.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Το μοντέλο απομαγνητοφώνησης παρακάτω εκτελείται σε αυτόν τον υπολογιστή. Ο ήχος δεν φεύγει ποτέ από αυτόν.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Δημιουργήστε ένα στο {site}. Ο πάροχος χρεώνει κάθε λεπτό ήχου."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Δημιουργήστε ένα στο {site}. Ο πάροχος χρεώνει κάθε λεπτό ήχου.",
+  "In use: {provider}, {model}.": "Σε χρήση: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Εκτός χρήσης: λείπει το κλειδί API.",
+  "Not in use: the server’s address is missing.": "Εκτός χρήσης: λείπει η διεύθυνση του διακομιστή.",
+  "Not in use: no model is picked.": "Εκτός χρήσης: δεν έχει επιλεγεί μοντέλο."
 }

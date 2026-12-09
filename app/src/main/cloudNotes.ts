@@ -184,11 +184,25 @@ export async function checkCloud(c: CloudConfig, clients: CloudDeps['clients'] =
   return { result: 'ok', models: ids.sort((a, b) => a.localeCompare(b)) }
 }
 
-/** the transcription provider for a meeting starting now, or none when whisper on this computer reads it */
-export function speechConfig(s: Settings, open: (sealed: string) => string | undefined): CloudSpeech | undefined {
-  const c = readCloudChoice(s, undefined, 'speech')
-  if (!c.on || !c.provider.speech || !c.baseUrl || !c.model) return undefined
-  const apiKey = c.sealedKey ? open(c.sealedKey) : undefined
-  if (c.provider.needsKey && !apiKey) return undefined
-  return { name: c.provider.name, baseUrl: c.baseUrl, model: c.model, style: c.provider.speech.style, ...(apiKey ? { apiKey } : {}) }
+/**
+ * Why a provider turned on in Settings can't be used yet: no key (or one the keychain can't open), no address, or no
+ * model. Settings shows it, and the log says it at each meeting it applies to, so nothing falls back unseen.
+ */
+export type ProviderProblem = 'key' | 'url' | 'model'
+export function choiceProblem(c: CloudChoice, open: (sealed: string) => string | undefined): ProviderProblem | undefined {
+  if (!c.baseUrl && c.provider.kind !== 'anthropic') return 'url'
+  if (c.provider.needsKey && c.provider.kind !== 'anthropic' && !(c.sealedKey && open(c.sealedKey))) return 'key'
+  if (!c.model) return 'model'
+  return undefined
 }
+
+/** the transcription provider for a meeting starting now; problem: turned on but not usable, so whisper reads it */
+export function speechStatus(s: Settings, open: (sealed: string) => string | undefined): { config?: CloudSpeech; problem?: ProviderProblem } {
+  const c = readCloudChoice(s, undefined, 'speech')
+  if (!c.on || !c.provider.speech) return {}
+  const problem = choiceProblem(c, open)
+  if (problem) return { problem }
+  const apiKey = c.sealedKey ? open(c.sealedKey) : undefined
+  return { config: { name: c.provider.name, baseUrl: c.baseUrl!, model: c.model, style: c.provider.speech.style, ...(apiKey ? { apiKey } : {}) } }
+}
+export const speechConfig = (s: Settings, open: (sealed: string) => string | undefined): CloudSpeech | undefined => speechStatus(s, open).config

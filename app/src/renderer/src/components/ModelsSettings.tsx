@@ -229,6 +229,9 @@ function ProviderSetting({ role }: { role: ProviderRole }) {
           ? (on ? t('Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.') : t('The transcription model below runs on this computer. Audio never leaves it.'))
           : on ? t('Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.')
           : t('Written by the notes model on this computer. Nothing leaves it.')}</p>
+        {current.problem
+          ? <InlineError testId={`${tid}provider-problem`}><span>{({ key: t('Not in use: the API key is missing.'), url: t('Not in use: the server’s address is missing.'), model: t('Not in use: no model is picked.') })[current.problem]}</span></InlineError>
+          : current.inUse && <p className="settings-description settings-model-size" role="status" data-testid={`${tid}provider-status`}>{t('In use: {provider}, {model}.', current.inUse)}</p>}
       </div>
       <span className="settings-select-wrap">
         <select id={id} data-testid={`${speech ? 'speech' : 'notes'}-engine`} value={on ? 'cloud' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'cloud'); setNote(undefined) }} className="settings-select">

@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "次の会議から適用されます。",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "会議の音声は数秒ずつ、選んだプロバイダに送信されて文字起こしされます。",
   "The transcription model below runs on this computer. Audio never leaves it.": "下の文字起こしモデルはこのコンピュータで動作します。音声が外に出ることはありません。",
-  "Create one at {site}. The provider bills it for each minute of audio.": "{site} で作成できます。音声 1 分ごとにプロバイダから課金されます。"
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} で作成できます。音声 1 分ごとにプロバイダから課金されます。",
+  "In use: {provider}, {model}.": "使用中: {provider}、{model}。",
+  "Not in use: the API key is missing.": "未使用: API キーがありません。",
+  "Not in use: the server’s address is missing.": "未使用: サーバーのアドレスがありません。",
+  "Not in use: no model is picked.": "未使用: モデルが選ばれていません。"
 }

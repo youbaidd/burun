@@ -1125,5 +1125,9 @@
   "Applies from the next meeting.": "Platí od další schůzky.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Zvuk schůzky se po několika sekundách odesílá zvolenému poskytovateli k přepisu.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Model přepisu níže běží v tomto počítači. Zvuk ho nikdy neopustí.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Vytvořte si ho na {site}. Poskytovatel účtuje každou minutu zvuku."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Vytvořte si ho na {site}. Poskytovatel účtuje každou minutu zvuku.",
+  "In use: {provider}, {model}.": "Používá se: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Nepoužívá se: chybí klíč API.",
+  "Not in use: the server’s address is missing.": "Nepoužívá se: chybí adresa serveru.",
+  "Not in use: no model is picked.": "Nepoužívá se: není vybrán žádný model."
 }

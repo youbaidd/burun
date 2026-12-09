@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "从下次会议起生效。",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "会议音频会每次几秒地发送给你选择的服务商进行转写。",
   "The transcription model below runs on this computer. Audio never leaves it.": "下方的转写模型在这台电脑上运行。音频不会离开这台电脑。",
-  "Create one at {site}. The provider bills it for each minute of audio.": "在 {site} 创建一个。服务商按每分钟音频收费。"
+  "Create one at {site}. The provider bills it for each minute of audio.": "在 {site} 创建一个。服务商按每分钟音频收费。",
+  "In use: {provider}, {model}.": "正在使用：{provider}，{model}。",
+  "Not in use: the API key is missing.": "未使用：缺少 API 密钥。",
+  "Not in use: the server’s address is missing.": "未使用：缺少服务器地址。",
+  "Not in use: no model is picked.": "未使用：未选择模型。"
 }

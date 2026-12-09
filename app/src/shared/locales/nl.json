@@ -1084,5 +1084,9 @@
   "Applies from the next meeting.": "Geldt vanaf de volgende vergadering.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "De audio van de vergadering gaat een paar seconden tegelijk naar de aanbieder die je kiest om te worden getranscribeerd.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Het transcriptiemodel hieronder draait op deze computer. Audio verlaat hem nooit.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Maak er een aan op {site}. De aanbieder rekent per minuut audio."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Maak er een aan op {site}. De aanbieder rekent per minuut audio.",
+  "In use: {provider}, {model}.": "In gebruik: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Niet in gebruik: de API-sleutel ontbreekt.",
+  "Not in use: the server’s address is missing.": "Niet in gebruik: het adres van de server ontbreekt.",
+  "Not in use: no model is picked.": "Niet in gebruik: er is geen model gekozen."
 }

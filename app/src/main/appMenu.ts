@@ -7,12 +7,14 @@ import { quitByUser } from './quitByUser'
  * (Electron's are English only). The roles keep what each item does and its shortcut. Quit is the person's own,
  * so an AI app won't start Yogurt again until they open it (#147).
  */
-export function appMenuTemplate(name = app.name, sidebar?: { open: boolean | null; toggle(): void }, reopen?: () => void, os = 'darwin'): MenuItemConstructorOptions[] {
+export function appMenuTemplate(name = app.name, sidebar?: { open: boolean | null; toggle(): void }, reopen?: () => void, os = 'darwin', settings?: () => void): MenuItemConstructorOptions[] {
   if (os !== 'darwin') return pcMenuTemplate(sidebar)
   return [
     { label: name, submenu: [
       { role: 'about', label: t('About {app}', { app: name }) },
       { type: 'separator' },
+      // where a Mac app's settings are looked for first (the tray menu and ⌘, open them too)
+      ...(settings ? [{ id: 'settings', label: t('Settings…'), accelerator: 'Command+,', click: () => settings() }, { type: 'separator' as const }] : []),
       { role: 'services', label: t('Services') },
       { type: 'separator' },
       { role: 'hide', label: t('Hide {app}', { app: name }) },
@@ -100,13 +102,13 @@ function pcMenuTemplate(sidebar?: { open: boolean | null; toggle(): void }): Men
 }
 
 /** Sets the menu, and sets it again when the interface language changes */
-export function installAppMenu(mainWindow: () => BrowserWindow | undefined, reopen?: () => void, os = 'darwin') {
+export function installAppMenu(mainWindow: () => BrowserWindow | undefined, reopen?: () => void, os = 'darwin', settings?: () => void) {
   let open: boolean | null = null
   const toggle = () => {
     const window = mainWindow()
     if (open !== null && window && !window.isDestroyed()) window.webContents.send('sidebar:toggle')
   }
-  const set = () => Menu.setApplicationMenu(Menu.buildFromTemplate(appMenuTemplate(app.name, { open, toggle }, reopen && !mainWindow()?.isVisible() ? reopen : undefined, os)))
+  const set = () => Menu.setApplicationMenu(Menu.buildFromTemplate(appMenuTemplate(app.name, { open, toggle }, reopen && !mainWindow()?.isVisible() ? reopen : undefined, os, settings)))
   ipcMain.on('sidebar:state', (event, value: unknown) => {
     if (event.sender !== mainWindow()?.webContents || (value !== null && typeof value !== 'boolean') || value === open) return
     open = value

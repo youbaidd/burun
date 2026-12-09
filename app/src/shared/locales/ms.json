@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "Berkuat kuasa dari mesyuarat seterusnya.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Audio mesyuarat dihantar kepada penyedia yang anda pilih, beberapa saat setiap kali, untuk ditranskripsi.",
   "The transcription model below runs on this computer. Audio never leaves it.": "Model transkripsi di bawah berjalan di komputer ini. Audio tidak pernah keluar daripadanya.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "Cipta satu di {site}. Penyedia mengenakan bayaran bagi setiap minit audio."
+  "Create one at {site}. The provider bills it for each minute of audio.": "Cipta satu di {site}. Penyedia mengenakan bayaran bagi setiap minit audio.",
+  "In use: {provider}, {model}.": "Sedang digunakan: {provider}, {model}.",
+  "Not in use: the API key is missing.": "Tidak digunakan: kunci API tiada.",
+  "Not in use: the server’s address is missing.": "Tidak digunakan: alamat pelayan tiada.",
+  "Not in use: no model is picked.": "Tidak digunakan: tiada model dipilih."
 }

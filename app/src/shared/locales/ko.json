@@ -1027,5 +1027,9 @@
   "Applies from the next meeting.": "다음 회의부터 적용됩니다.",
   "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "회의 오디오가 몇 초씩 선택한 제공업체로 전송되어 전사됩니다.",
   "The transcription model below runs on this computer. Audio never leaves it.": "아래 전사 모델은 이 컴퓨터에서 실행됩니다. 오디오는 절대 밖으로 나가지 않습니다.",
-  "Create one at {site}. The provider bills it for each minute of audio.": "{site}에서 만들 수 있습니다. 제공업체가 오디오 1분마다 요금을 청구합니다."
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site}에서 만들 수 있습니다. 제공업체가 오디오 1분마다 요금을 청구합니다.",
+  "In use: {provider}, {model}.": "사용 중: {provider}, {model}.",
+  "Not in use: the API key is missing.": "사용 안 함: API 키가 없습니다.",
+  "Not in use: the server’s address is missing.": "사용 안 함: 서버 주소가 없습니다.",
+  "Not in use: no model is picked.": "사용 안 함: 선택한 모델이 없습니다."
 }
