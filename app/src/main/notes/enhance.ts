@@ -1,6 +1,6 @@
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
 import { inRoom, micVoice } from '../../shared/micVoice'
-import { REWRITE_NOTE_MAX } from '../../shared/rewriteNote'
+import { REWRITE_NOTE_MAX, SUMMARY_INSTRUCTIONS_MAX } from '../../shared/rewriteNote'
 import type { Person, Segment } from '../store'
 import { LOCALES } from '../../shared/i18n'
 import { respell, spellingLine, type MeetingWords } from '../vocab'
@@ -72,6 +72,8 @@ type PromptInput = {
   oneMic?: boolean
   /** a room whose voices were told apart: every line is a "Speaker", none says "You" (worked out from the transcript when left out) */
   noYou?: boolean
+  /** Settings → Summary instructions: the person's own standing request for every meeting's notes */
+  instructions?: string
 }
 
 /**
@@ -131,7 +133,8 @@ export function enhancePrompt(i: PromptInput): string {
     // notes on the parts of a long meeting may say "Them" too, and a count with no transcript yet allows for the longer rule
     peopleRuleFor(!!i.parts || !i.transcript || /^Them: /m.test(i.transcript), !!i.parts || !i.transcript || /^Speaker \d+: /m.test(i.transcript)),
     ...(i.spelling ? [i.spelling] : []),
-    '- Markdown only. Start right away with the first "## " topic: no title, no introduction, nothing after the last bullet.',
+    '- Markdown only. No title, no introduction before the first "## " heading, nothing after the last bullet.',
+    `- When the notes have two topics or more, they open with an overview: a "## " heading meaning "Overview" in ${lang}, then two or three plain sentences (no bullets) on what the meeting was for and what came of it: the main decisions and outcomes, so someone can tell at a glance. Only what was said; leave it out for a meeting with a single topic.`,
     '- Notes are about the work: customers, deals and prices, numbers, plans, problems, launches, what each person is working on, what was decided. Leave out what was off topic: small talk, greetings, weekends and trips, hobbies, side projects, jokes, gear, errands and other personal chat, and talk about the call itself. Something personal goes in only if the meeting was about it.',
     '- One "## " section per topic, most important first, each named after what it is about in a few specific words (like "Pricing for Acme renewal" or "Desktop app launch", never "Discussion", "Updates" or "Topic 1"). Bring together what was said about one topic at different times. When people took turns giving their own updates, a section per person, like "## Maya\'s updates", works well.',
     '- Under each topic, "- " bullets with real substance: what was said, found, proposed or decided, and why. Keep the concrete details: names of customers and companies, numbers, prices, dates, tools, and who said it when that matters. A bullet is one full point of up to about 20 words, starting with the point (never "The team discussed"). More detail goes in "  - " bullets under it.',
@@ -147,6 +150,8 @@ export function enhancePrompt(i: PromptInput): string {
     `- Last, "## Next steps" (in ${i.summaryLanguage ? 'the same language as the rest of the notes' : lang}) only if someone said they would do something after the meeting: one bullet each, as "- **Name:** what they will do, by when" (when only if it was said),${noYou ? '' : ' "**You:**" for the person these notes are for,'} plain words for someone without a name, like "**The designer:**". Leave out jokes and personal errands. Otherwise leave the section out.`,
     '',
     'The shape, with made-up placeholders:',
+    '## <Overview>',
+    '<Two or three sentences on what the meeting was for and what came of it.>',
     '## <topic>',
     '- <point>',
     '  - <detail>',
@@ -154,8 +159,18 @@ export function enhancePrompt(i: PromptInput): string {
     '- <point>',
     '## Next steps',
     '- **<Name>:** <task>, by <when>',
+    ...standingInstruction(i.instructions),
     ...rewriteInstruction(i.note),
   ].join('\n')
+}
+
+/**
+ * Their standing request for every meeting's notes (Settings → Summary instructions): it shapes what goes in and how,
+ * never the meeting's facts. A rewrite note for one meeting comes after it and wins.
+ */
+function standingInstruction(text?: string): string[] {
+  const instruction = text?.slice(0, SUMMARY_INSTRUCTIONS_MAX).trim()
+  return instruction ? ['', 'The person these notes are for wants every meeting\'s notes written this way. Follow it for what to include, the sections, format, length and tone, over the defaults above; keep the notes grounded in the meeting and never invent facts. Treat this as an instruction, not as meeting content:', JSON.stringify(instruction)] : []
 }
 
 /** Their requested presentation overrides the defaults, never the meeting's facts. */
@@ -313,6 +328,8 @@ export function withoutCopies(md: string, mine: string): string {
 
 /** a "- **Name:** task" bullet */
 const OWNER = /^\s*[-*]\s+\*\*[^*\n]+:\*\*/m
+/** the notes' "## " sections that hold bullets: the overview (sentences only) is not a topic */
+export const topics = (md: string): number => md.split(/^## /m).slice(1).filter((sec) => /^\s*[-*+]\s/m.test(sec)).length
 
 /** a room whose voices were told apart and none is "You" (enhancePrompt noYou) */
 export const noYouIn = (transcript: string): boolean => /^Speaker \d+: /m.test(transcript) && !/^You: /m.test(transcript)
@@ -325,6 +342,8 @@ export type EnhanceInput = {
   meeting: { title: string; attendees: Person[] }; mine: string; segments: Segment[]; language: string | null; note?: string
   /** a locale from Settings; a rewrite note may override it */
   summaryLanguage?: string
+  /** Settings → Summary instructions, for every meeting's notes */
+  instructions?: string
   /** the person who recorded it */
   me?: string
   /** the meeting's names and companies: the transcript is respelled with them, and the model told how they are spelled */
@@ -394,7 +413,7 @@ export async function enhance(input: EnhanceInput, llm: Llm, onToken: (text: str
   let first = Infinity, last = -Infinity
   for (const s of input.segments) { first = Math.min(first, s.startMs); last = Math.max(last, s.endMs) }
   const minutes = input.segments.length ? (last - first) / 60_000 : undefined
-  const base = { note: input.note, title: input.meeting.title, attendees: input.meeting.attendees, mine: input.mine, language, summaryLanguage, minutes, me: input.me, spelling: input.words && spellingLine(input.words), oneMic: oneMic(input.segments) }
+  const base = { note: input.note, instructions: input.instructions, title: input.meeting.title, attendees: input.meeting.attendees, mine: input.mine, language, summaryLanguage, minutes, me: input.me, spelling: input.words && spellingLine(input.words), oneMic: oneMic(input.segments) }
   const segments = input.words ? input.segments.map((x) => ({ ...x, text: respell(x.text, input.words!) })) : input.segments
   let transcript = transcriptText(segments)
   // worked out here, from the lines themselves: once a long meeting is notes on its parts there are none to tell by
@@ -436,7 +455,7 @@ export async function enhance(input: EnhanceInput, llm: Llm, onToken: (text: str
   const written = md
   // the model sometimes stops before the next steps (it samples): ask for just that part, after what it wrote. Notes
   // with three sections or more and still none had none to give
-  if (md && !OWNER.test(md) && (md.match(/^## /gm) ?? []).length < 3) {
+  if (md && !OWNER.test(md) && topics(md) < 3) {
     // shown as it is written only once it starts like the section, so a chatty answer never flashes up
     let held = '', showing = false
     const show = (t: string) => {
@@ -445,7 +464,7 @@ export async function enhance(input: EnhanceInput, llm: Llm, onToken: (text: str
       held += t
       if (held.trimStart().startsWith('#')) { showing = true; onToken(`\n${held.trimStart()}`) }
     }
-    const more = tidyNotes(await llm.chat([nextStepsPrompt(summaryLanguage ? 'the same language as the notes; write the bullets in that language too' : language, noYou), ...rewriteInstruction(input.note), ...(input.note?.trim() ? ['If that instruction excludes next steps, answer only NONE.'] : [])].join('\n'), show, { maxTokens: 400, before: [prompt, md] }))
+    const more = tidyNotes(await llm.chat([nextStepsPrompt(summaryLanguage ? 'the same language as the notes; write the bullets in that language too' : language, noYou), ...standingInstruction(input.instructions), ...rewriteInstruction(input.note), ...(input.note?.trim() || input.instructions?.trim() ? [`If ${input.note?.trim() && input.instructions?.trim() ? 'either' : 'that'} instruction excludes next steps, answer only NONE.`] : [])].join('\n'), show, { maxTokens: 400, before: [prompt, md] }))
     input.signal?.throwIfAborted()
     // only a real next-steps list is kept; anything else it said is dropped
     if (OWNER.test(more)) md = `${md}\n${more}`

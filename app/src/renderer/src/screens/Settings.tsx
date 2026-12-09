@@ -19,6 +19,7 @@ import { onMac, osWords } from '../keys'
 import { applyLanguage } from '../i18n'
 import { flushOpenNotes } from '../noteAutosave'
 import { Jargon } from '../components/Jargon'
+import { SummaryInstructions } from '../components/SummaryInstructions'
 import { SpokenSetting } from '../components/SpokenSetting'
 import { rememberedScroll, useScrollMemory } from '../useScrollMemory'
 import { MicMenu } from '../components/MicMenu'
@@ -354,6 +355,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
                   }, 'recording-credit-retry')
                 }}><span className="settings-toggle-knob" /></SettingsToggle>
             </div>
+            <SummaryInstructions saved={prefs?.summaryInstructions} onSaved={text => setPrefs(p => p && { ...p, summaryInstructions: text })} />
             <NotesModel reveal={focus === 'notes-model'} />
           </div>
         </>)}

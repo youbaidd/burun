@@ -114,6 +114,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   spoken?: Spoken
   /** the default for newly written summaries; the meeting's language when left out */
   summaryLanguage?: string
+  /** Settings → Summary instructions: the person's own request for every meeting's notes (notes/enhance.ts) */
+  summaryInstructions?: string
   /** a copy of each meeting goes to autoExportFolder as Markdown (autoExport.ts); off unless turned on */
   autoExport?: boolean
   autoExportFolder?: string

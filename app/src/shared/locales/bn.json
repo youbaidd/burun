@@ -1064,5 +1064,7 @@
   "In use: {provider}, {model}.": "ব্যবহৃত হচ্ছে: {provider}, {model}।",
   "Not in use: the API key is missing.": "ব্যবহৃত হচ্ছে না: API কী নেই।",
   "Not in use: the server’s address is missing.": "ব্যবহৃত হচ্ছে না: সার্ভারের ঠিকানা নেই।",
-  "Not in use: no model is picked.": "ব্যবহৃত হচ্ছে না: কোনো মডেল বাছাই করা হয়নি।"
+  "Not in use: no model is picked.": "ব্যবহৃত হচ্ছে না: কোনো মডেল বাছাই করা হয়নি।",
+  "Summary instructions": "সারসংক্ষেপের নির্দেশনা",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "এখন থেকে প্রতিটি সারসংক্ষেপে যোগ হবে: কী রাখতে হবে, কোন অংশ চান, দৈর্ঘ্য বা ধরন। যেমন: “সিদ্ধান্ত দিয়ে শুরু করো, আর ব্যক্তিগত গল্পগুলো রাখো।”"
 }

@@ -1031,5 +1031,7 @@
   "In use: {provider}, {model}.": "Sedang digunakan: {provider}, {model}.",
   "Not in use: the API key is missing.": "Tidak digunakan: kunci API tiada.",
   "Not in use: the server’s address is missing.": "Tidak digunakan: alamat pelayan tiada.",
-  "Not in use: no model is picked.": "Tidak digunakan: tiada model dipilih."
+  "Not in use: no model is picked.": "Tidak digunakan: tiada model dipilih.",
+  "Summary instructions": "Arahan ringkasan",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Ditambah pada setiap ringkasan mulai sekarang: apa yang perlu dimasukkan, bahagian yang anda mahu, panjang atau nada. Contohnya: “Mulakan dengan keputusan, dan kekalkan cerita peribadi.”"
 }

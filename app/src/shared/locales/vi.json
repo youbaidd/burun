@@ -1031,5 +1031,7 @@
   "In use: {provider}, {model}.": "Đang dùng: {provider}, {model}.",
   "Not in use: the API key is missing.": "Không dùng: thiếu khóa API.",
   "Not in use: the server’s address is missing.": "Không dùng: thiếu địa chỉ máy chủ.",
-  "Not in use: no model is picked.": "Không dùng: chưa chọn mô hình."
+  "Not in use: no model is picked.": "Không dùng: chưa chọn mô hình.",
+  "Summary instructions": "Hướng dẫn tóm tắt",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Được thêm vào mọi bản tóm tắt từ bây giờ: cần đưa gì vào, các phần bạn muốn, độ dài hoặc giọng văn. Ví dụ: “Bắt đầu bằng các quyết định, và giữ lại những câu chuyện cá nhân.”"
 }

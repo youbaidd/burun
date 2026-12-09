@@ -1094,5 +1094,7 @@
   "In use: {provider}, {model}.": "Käytössä: {provider}, {model}.",
   "Not in use: the API key is missing.": "Ei käytössä: API-avain puuttuu.",
   "Not in use: the server’s address is missing.": "Ei käytössä: palvelimen osoite puuttuu.",
-  "Not in use: no model is picked.": "Ei käytössä: mallia ei ole valittu."
+  "Not in use: no model is picked.": "Ei käytössä: mallia ei ole valittu.",
+  "Summary instructions": "Yhteenvedon ohjeet",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Lisätään tästä lähtien jokaiseen yhteenvetoon: mitä otetaan mukaan, mitä osioita haluat, pituus tai sävy. Esimerkiksi: ”Aloita päätöksistä ja pidä henkilökohtaiset tarinat mukana.”"
 }

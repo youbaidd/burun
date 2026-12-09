@@ -1079,5 +1079,7 @@
   "In use: {provider}, {model}.": "Ginagamit: {provider}, {model}.",
   "Not in use: the API key is missing.": "Hindi ginagamit: wala ang API key.",
   "Not in use: the server’s address is missing.": "Hindi ginagamit: wala ang address ng server.",
-  "Not in use: no model is picked.": "Hindi ginagamit: walang napiling model."
+  "Not in use: no model is picked.": "Hindi ginagamit: walang napiling model.",
+  "Summary instructions": "Mga tagubilin sa buod",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Idinadagdag sa bawat buod mula ngayon: ano ang isasama, anong mga seksyon ang gusto mo, haba o tono. Halimbawa: “Magsimula sa mga desisyon, at isama ang mga personal na kuwento.”"
 }

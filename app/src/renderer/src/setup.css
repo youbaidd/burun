@@ -556,3 +556,4 @@ button.settings-row:focus-visible { --arrow-offset:2px;background-color:var(--ro
 /* Settings → Models: the transcription model choice sits above the list of model files */
 .settings-speech-model { margin-bottom:12px; }
 .settings-claude-key { width: 250px; }
+.settings-instructions { width: 100%; box-sizing: border-box; margin-top: 10px; resize: vertical; font: inherit; line-height: 1.4; min-height: 84px; }

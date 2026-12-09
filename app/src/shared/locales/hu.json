@@ -1064,5 +1064,7 @@
   "In use: {provider}, {model}.": "Használatban: {provider}, {model}.",
   "Not in use: the API key is missing.": "Nincs használatban: hiányzik az API-kulcs.",
   "Not in use: the server’s address is missing.": "Nincs használatban: hiányzik a szerver címe.",
-  "Not in use: no model is picked.": "Nincs használatban: nincs kiválasztott modell."
+  "Not in use: no model is picked.": "Nincs használatban: nincs kiválasztott modell.",
+  "Summary instructions": "Utasítások az összefoglalóhoz",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Mostantól minden összefoglalóhoz hozzáadódik: mi kerüljön bele, milyen részeket szeretnél, hossz vagy hangnem. Például: „Kezdd a döntésekkel, és hagyd benne a személyes történeteket.”"
 }

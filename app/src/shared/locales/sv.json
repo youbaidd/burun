@@ -1088,5 +1088,7 @@
   "In use: {provider}, {model}.": "Används: {provider}, {model}.",
   "Not in use: the API key is missing.": "Används inte: API-nyckeln saknas.",
   "Not in use: the server’s address is missing.": "Används inte: Serverns adress saknas.",
-  "Not in use: no model is picked.": "Används inte: Ingen modell är vald."
+  "Not in use: no model is picked.": "Används inte: Ingen modell är vald.",
+  "Summary instructions": "Instruktioner för sammanfattningen",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Läggs till i varje sammanfattning från och med nu: vad som ska med, vilka avsnitt du vill ha, längd eller ton. Till exempel: ”Börja med besluten och behåll personliga berättelser.”"
 }

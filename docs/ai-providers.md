@@ -59,6 +59,12 @@ code is in `app/src/main/asr/cloudSpeech.ts`.
 
 ## Notes: good to know
 
+- **Your own format.** **Settings → Recording & notes → Summary → Summary instructions** is added to every summary
+  from then on, whichever model writes it: the sections you want, what to keep or leave out, length or tone. A
+  one-time instruction when you regenerate a summary still wins for that summary.
+- **Overview.** Notes with more than one topic open with a short overview: two or three sentences on what the meeting
+  was for and what came of it.
+
 - **Cost.** The provider bills each note and answer to your account. A claude.ai or ChatGPT subscription doesn't cover
   API use.
 - **Prompt size.** Notes put up to about 32,000 tokens in one request (200,000 for Claude) and split longer meetings into

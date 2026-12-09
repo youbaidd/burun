@@ -1106,5 +1106,7 @@
   "In use: {provider}, {model}.": "Em uso: {provider}, {model}.",
   "Not in use: the API key is missing.": "Fora de uso: falta a chave de API.",
   "Not in use: the server’s address is missing.": "Fora de uso: falta o endereço do servidor.",
-  "Not in use: no model is picked.": "Fora de uso: nenhum modelo escolhido."
+  "Not in use: no model is picked.": "Fora de uso: nenhum modelo escolhido.",
+  "Summary instructions": "Instruções para o resumo",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Adicionadas a cada resumo a partir de agora: o que incluir, as seções que você quer, tamanho ou tom. Por exemplo: “Comece pelas decisões e mantenha as histórias pessoais.”"
 }

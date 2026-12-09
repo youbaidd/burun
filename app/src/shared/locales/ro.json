@@ -1107,5 +1107,7 @@
   "In use: {provider}, {model}.": "În uz: {provider}, {model}.",
   "Not in use: the API key is missing.": "Nefolosit: lipsește cheia API.",
   "Not in use: the server’s address is missing.": "Nefolosit: lipsește adresa serverului.",
-  "Not in use: no model is picked.": "Nefolosit: nu e ales niciun model."
+  "Not in use: no model is picked.": "Nefolosit: nu e ales niciun model.",
+  "Summary instructions": "Instrucțiuni pentru rezumat",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Adăugate de acum la fiecare rezumat: ce să includă, ce secțiuni vrei, lungimea sau tonul. De exemplu: „Începe cu deciziile și păstrează poveștile personale.”"
 }

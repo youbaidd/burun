@@ -1088,5 +1088,7 @@
   "In use: {provider}, {model}.": "Aktiv: {provider}, {model}.",
   "Not in use: the API key is missing.": "Nicht aktiv: Der API-Schlüssel fehlt.",
   "Not in use: the server’s address is missing.": "Nicht aktiv: Die Adresse des Servers fehlt.",
-  "Not in use: no model is picked.": "Nicht aktiv: Es ist kein Modell gewählt."
+  "Not in use: no model is picked.": "Nicht aktiv: Es ist kein Modell gewählt.",
+  "Summary instructions": "Anweisungen für die Zusammenfassung",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Gilt ab jetzt für jede Zusammenfassung: was hinein soll, welche Abschnitte du willst, Länge oder Ton. Zum Beispiel: „Beginne mit den Entscheidungen und behalte persönliche Geschichten.“"
 }

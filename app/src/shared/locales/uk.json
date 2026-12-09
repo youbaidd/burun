@@ -1126,5 +1126,7 @@
   "In use: {provider}, {model}.": "Використовується: {provider}, {model}.",
   "Not in use: the API key is missing.": "Не використовується: немає ключа API.",
   "Not in use: the server’s address is missing.": "Не використовується: немає адреси сервера.",
-  "Not in use: no model is picked.": "Не використовується: модель не вибрано."
+  "Not in use: no model is picked.": "Не використовується: модель не вибрано.",
+  "Summary instructions": "Інструкції для підсумку",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Додаються до кожного підсумку відтепер: що включати, які розділи потрібні, довжина чи тон. Наприклад: «Почни з рішень і залиш особисті історії»."
 }

@@ -1100,5 +1100,7 @@
   "In use: {provider}, {model}.": "בשימוש: {provider}, {model}.",
   "Not in use: the API key is missing.": "לא בשימוש: חסר מפתח API.",
   "Not in use: the server’s address is missing.": "לא בשימוש: חסרה כתובת השרת.",
-  "Not in use: no model is picked.": "לא בשימוש: לא נבחר מודל."
+  "Not in use: no model is picked.": "לא בשימוש: לא נבחר מודל.",
+  "Summary instructions": "הנחיות לסיכום",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "יתווספו לכל סיכום מעכשיו: מה לכלול, אילו חלקים אתם רוצים, אורך או סגנון. לדוגמה: „התחל בהחלטות, ושמור על סיפורים אישיים.”"
 }

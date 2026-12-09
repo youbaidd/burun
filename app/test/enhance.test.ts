@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { cleanTitle, enhance, enhancePrompt, guessLanguage, languageName, noYouIn, peopleRule, peopleRuleFor, summaryPrompt, titlePrompt, transcriptHead, type Llm, markMine, splitForContext, tidyNotes, transcriptText } from '../src/main/notes/enhance'
+import { cleanTitle, enhance, enhancePrompt, guessLanguage, languageName, noYouIn, peopleRule, peopleRuleFor, summaryPrompt, titlePrompt, transcriptHead, type Llm, markMine, splitForContext, tidyNotes, topics, transcriptText } from '../src/main/notes/enhance'
 import type { Segment } from '../src/main/store'
 
 const seg = (track: 'me' | 'them', startMs: number, text: string, speaker: string | null = track === 'me' ? 'me' : null): Segment =>
@@ -575,4 +575,38 @@ it('cleans a shorter rewrite with a lead-in line and a closing remark', async ()
   }
   const result = await enhance({ meeting: { title: 'Plan', attendees: [] }, mine: '', segments: [seg('me', 0, 'Release on Tuesday.')], language: 'en', note: 'shorter' }, llm, () => {})
   expect(result).toBe(body)
+})
+
+describe('the overview and the person’s own instructions', () => {
+  const run = async (reply: string, instructions?: string) => {
+    const prompts: string[] = []
+    const llm: Llm = { contextSize: 100_000, count: async (xs) => xs.map((x) => x.split(' ').length), chat: async (p) => { prompts.push(p); return prompts.length === 1 ? reply : 'NONE' } }
+    const md = await enhance({ meeting: { title: 'Launch', attendees: [] }, mine: '', segments: [seg('me', 0, 'We ship Friday'), seg('them', 4000, 'Sounds good')], language: 'en', instructions }, llm, () => {})
+    return { md, prompts }
+  }
+  it('asks for a short overview first, when there is more than one topic', async () => {
+    const { prompts } = await run('## Plan\n- Ship Friday')
+    expect(prompts[0]).toMatch(/open with an overview: a "## " heading meaning "Overview" in English, then two or three plain sentences/)
+    expect(prompts[0]).toContain('## <Overview>')
+  })
+  it('keeps the overview’s sentences, and does not count it as a topic', async () => {
+    const reply = '## Overview\nThe team agreed to ship on Friday.\n## Plan\n- Ship Friday\n## Risks\n- QA is thin'
+    const { md, prompts } = await run(reply)
+    expect(md).toContain('The team agreed to ship on Friday.')
+    expect(topics(reply)).toBe(2)
+    // two topics and no owner: the next steps are asked for again (the overview did not make it three)
+    expect(prompts).toHaveLength(2)
+  })
+  it('passes the person’s instructions after the defaults, for the notes and the next steps', async () => {
+    const { prompts } = await run('## Plan\n- Ship Friday', 'Start with decisions. No next steps.')
+    expect(prompts[0]).toContain('wants every meeting\'s notes written this way')
+    expect(prompts[0].indexOf('"Start with decisions. No next steps."')).toBeGreaterThan(prompts[0].indexOf('## <topic>'))
+    expect(prompts[1]).toContain('"Start with decisions. No next steps."')
+    expect(prompts[1]).toContain('If that instruction excludes next steps, answer only NONE.')
+  })
+  it('a long instruction is cut to its limit', async () => {
+    const { prompts } = await run('## Plan\n- Ship Friday', 'x'.repeat(5000))
+    expect(prompts[0]).toContain(`"${'x'.repeat(1000)}"`)
+    expect(prompts[0]).not.toContain('x'.repeat(1001))
+  })
 })

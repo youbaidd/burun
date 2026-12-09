@@ -1031,5 +1031,7 @@
   "In use: {provider}, {model}.": "使用中：{provider}，{model}。",
   "Not in use: the API key is missing.": "未使用：缺少 API 金鑰。",
   "Not in use: the server’s address is missing.": "未使用：缺少伺服器位址。",
-  "Not in use: no model is picked.": "未使用：未選擇模型。"
+  "Not in use: no model is picked.": "未使用：未選擇模型。",
+  "Summary instructions": "摘要說明",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "從現在起會加到每份摘要中：要包含什麼、想要哪些部分、長度或語氣。例如：「先寫決定，並保留個人故事。」"
 }

@@ -1064,5 +1064,7 @@
   "In use: {provider}, {model}.": "Kullanımda: {provider}, {model}.",
   "Not in use: the API key is missing.": "Kullanılmıyor: API anahtarı eksik.",
   "Not in use: the server’s address is missing.": "Kullanılmıyor: Sunucu adresi eksik.",
-  "Not in use: no model is picked.": "Kullanılmıyor: Model seçilmedi."
+  "Not in use: no model is picked.": "Kullanılmıyor: Model seçilmedi.",
+  "Summary instructions": "Özet talimatları",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Bundan sonra her özete eklenir: neyin yer alacağı, istediğiniz bölümler, uzunluk veya ton. Örneğin: “Kararlarla başla ve kişisel hikâyeleri koru.”"
 }

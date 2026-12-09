@@ -1073,5 +1073,7 @@
   "In use: {provider}, {model}.": "उपयोग में: {provider}, {model}।",
   "Not in use: the API key is missing.": "उपयोग में नहीं: API कुंजी नहीं है।",
   "Not in use: the server’s address is missing.": "उपयोग में नहीं: सर्वर का पता नहीं है।",
-  "Not in use: no model is picked.": "उपयोग में नहीं: कोई मॉडल नहीं चुना गया।"
+  "Not in use: no model is picked.": "उपयोग में नहीं: कोई मॉडल नहीं चुना गया।",
+  "Summary instructions": "सारांश के निर्देश",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "अब से हर सारांश में जोड़े जाएँगे: क्या शामिल करना है, कौन-से हिस्से चाहिए, लंबाई या लहजा। उदाहरण: “फ़ैसलों से शुरू करो, और निजी किस्से रहने दो।”"
 }

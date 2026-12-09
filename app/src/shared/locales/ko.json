@@ -1031,5 +1031,7 @@
   "In use: {provider}, {model}.": "사용 중: {provider}, {model}.",
   "Not in use: the API key is missing.": "사용 안 함: API 키가 없습니다.",
   "Not in use: the server’s address is missing.": "사용 안 함: 서버 주소가 없습니다.",
-  "Not in use: no model is picked.": "사용 안 함: 선택한 모델이 없습니다."
+  "Not in use: no model is picked.": "사용 안 함: 선택한 모델이 없습니다.",
+  "Summary instructions": "요약 지침",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "이제부터 모든 요약에 추가됩니다: 포함할 내용, 원하는 섹션, 길이나 어조. 예: “결정 사항부터 시작하고, 개인적인 이야기도 남겨 줘.”"
 }

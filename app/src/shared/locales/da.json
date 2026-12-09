@@ -1088,5 +1088,7 @@
   "In use: {provider}, {model}.": "I brug: {provider}, {model}.",
   "Not in use: the API key is missing.": "Ikke i brug: API-nøglen mangler.",
   "Not in use: the server’s address is missing.": "Ikke i brug: Serverens adresse mangler.",
-  "Not in use: no model is picked.": "Ikke i brug: Der er ikke valgt en model."
+  "Not in use: no model is picked.": "Ikke i brug: Der er ikke valgt en model.",
+  "Summary instructions": "Instruktioner til resuméet",
+  "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Føjes til hvert resumé fra nu af: hvad der skal med, hvilke afsnit du vil have, længde eller tone. For eksempel: “Start med beslutninger, og behold personlige historier.”"
 }
