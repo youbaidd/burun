@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "ผู้ให้บริการไม่ยอมรับคีย์นี้",
   "This provider has no model by that name.": "ผู้ให้บริการนี้ไม่มีโมเดลชื่อนี้",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "ทรานสคริปต์และโน้ตจะถูกส่งไปยังผู้ให้บริการที่คุณเลือกเพื่อเขียนโน้ตและคำตอบ เสียงยังอยู่ในคอมพิวเตอร์เครื่องนี้",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt ติดต่อผู้ให้บริการไม่ได้ ตรวจสอบที่อยู่และการเชื่อมต่ออินเทอร์เน็ต"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt ติดต่อผู้ให้บริการไม่ได้ ตรวจสอบที่อยู่และการเชื่อมต่ออินเทอร์เน็ต",
+  "Transcription": "การถอดเสียง",
+  "Applies from the next meeting.": "มีผลตั้งแต่การประชุมครั้งถัดไป",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "เสียงการประชุมจะถูกส่งไปยังผู้ให้บริการที่คุณเลือกทีละไม่กี่วินาทีเพื่อถอดเสียง",
+  "The transcription model below runs on this computer. Audio never leaves it.": "โมเดลถอดเสียงด้านล่างทำงานบนคอมพิวเตอร์เครื่องนี้ เสียงไม่เคยออกไปจากเครื่อง",
+  "Create one at {site}. The provider bills it for each minute of audio.": "สร้างได้ที่ {site} ผู้ให้บริการคิดเงินตามนาทีของเสียง"
 }

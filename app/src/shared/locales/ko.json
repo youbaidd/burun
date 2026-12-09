@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "제공업체가 이 키를 받아들이지 않았습니다.",
   "This provider has no model by that name.": "이 제공업체에는 그런 이름의 모델이 없습니다.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "메모와 답변을 쓰기 위해 전사본과 메모가 선택한 제공업체로 전송됩니다. 오디오는 이 컴퓨터에 남습니다.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt가 제공업체에 연결하지 못했습니다. 주소와 인터넷 연결을 확인하세요."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt가 제공업체에 연결하지 못했습니다. 주소와 인터넷 연결을 확인하세요.",
+  "Transcription": "전사",
+  "Applies from the next meeting.": "다음 회의부터 적용됩니다.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "회의 오디오가 몇 초씩 선택한 제공업체로 전송되어 전사됩니다.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "아래 전사 모델은 이 컴퓨터에서 실행됩니다. 오디오는 절대 밖으로 나가지 않습니다.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site}에서 만들 수 있습니다. 제공업체가 오디오 1분마다 요금을 청구합니다."
 }

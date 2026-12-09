@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { language, t } from '../../../shared/i18n'
 import type { LocalModel, NotesProviderCheck, NotesProviderSettings, ModelBlock, ModelInventory, SpeechChoice, SpeechModels } from '../../../shared/models'
 import { notesPercent } from '../notesSetup'
-import { PROVIDERS, providerOf } from '../../../shared/providers'
+import { providerOf, providersFor, type ProviderRole } from '../../../shared/providers'
 import { LoadingContent } from './LoadingContent'
 import { Modal, ModalClose } from './Modal'
 import { InlineError } from './InlineError'
@@ -45,8 +45,9 @@ export function ModelsSettings() {
       <h2 id="models-heading" className="settings-section-heading">{t('Models')}</h2>
       {inventory && <span className="settings-description settings-model-size">{t('{size} on disk', { size: modelSize(inventory.bytes) })}</span>}
     </div>
+    <ProviderSetting role="speech" />
     <SpeechModelSetting />
-    <NotesEngineSetting />
+    <ProviderSetting role="notes" />
     {failed && <p role="alert" className="settings-description">{t('Yogurt couldn’t read the model files.')}</p>}
     <LoadingContent pending={!inventory && !failed} skeleton={<div className="settings-group"><div className="settings-row"><div className="settings-row-copy"><p className="settings-label">{t('Models')}</p><p className="settings-description">{t('Writes summaries and answers questions.')}</p></div></div></div>}>
       {inventory && <div className="settings-group">
@@ -177,7 +178,8 @@ const checkCopy = (c: NotesProviderCheck['result']) => ({
  * Keys are sealed in the keychain and never shown again. Turning the provider on or off, or picking another, restarts
  * Yogurt; the model, address and key apply at once.
  */
-function NotesEngineSetting() {
+function ProviderSetting({ role }: { role: ProviderRole }) {
+  const speech = role === 'speech', tid = speech ? 'speech-' : ''
   const id = useId()
   const [current, setCurrent] = useState<NotesProviderSettings>()
   const [on, setOn] = useState(false)
@@ -189,12 +191,13 @@ function NotesEngineSetting() {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ text: string; error?: boolean }>()
   const pick = (c: NotesProviderSettings, p: string) => { setProviderId(p); setModel(c.saved[p]?.model ?? ''); setUrl(c.saved[p]?.baseUrl ?? ''); setKey(''); setNote(undefined) }
-  const refresh = () => window.yogurt.models.notesProvider().then(c => { setCurrent(c); setOn(c.on); pick(c, c.provider) })
+  const refresh = () => window.yogurt.models.notesProvider(role).then(c => { setCurrent(c); setOn(c.on); pick(c, c.provider) })
   useEffect(() => { void refresh().catch(() => {}) }, [])
   if (!current) return null
-  const provider = providerOf(providerId)
+  const provider = providerOf(providerId, role)
   const saved = current.saved[provider.id]
-  const restart = on !== current.running.on || (on && provider.id !== current.running.provider)
+  // transcription is set up at each meeting's start, so only notes wait for a restart
+  const restart = !speech && (on !== current.running.on || (on && provider.id !== current.running.provider))
   const changed = on !== current.on || (on && (provider.id !== current.provider || model.trim() !== (saved?.model ?? '') || (provider.editableUrl && url.trim() !== (saved?.baseUrl ?? '')) || !!key.trim()))
   const needsKey = on && provider.needsKey && !saved?.hasKey && !key.trim()
   const needsUrl = on && provider.editableUrl && !url.trim()
@@ -203,7 +206,7 @@ function NotesEngineSetting() {
   const models = listed[provider.id] ?? provider.suggested?.map(m => m.id) ?? []
   const suggestion = provider.suggested?.find(m => m.id === model.trim())
   const run = async (work: () => Promise<void>) => { setBusy(true); setNote(undefined); try { await work() } catch { setNote({ text: t('Something went wrong. Try again.'), error: true }) } finally { setBusy(false) } }
-  const typed = () => ({ provider: provider.id, ...(provider.editableUrl && url.trim() ? { baseUrl: url.trim() } : {}), ...(key.trim() ? { apiKey: key.trim() } : {}) })
+  const typed = () => ({ role, provider: provider.id, ...(provider.editableUrl && url.trim() ? { baseUrl: url.trim() } : {}), ...(key.trim() ? { apiKey: key.trim() } : {}) })
   const save = () => run(async () => {
     const r = await window.yogurt.models.setNotesProvider({ on, model: model.trim(), ...typed() })
     if (r === 'recording') setNote({ text: t('Stop recording first.'), error: true })
@@ -216,18 +219,19 @@ function NotesEngineSetting() {
     const missing = r.result === 'ok' && !!model.trim() && !!r.models?.length && !r.models.includes(model.trim())
     setNote(missing ? { text: t('This provider has no model by that name.'), error: true } : { text: checkCopy(r.result), error: r.result !== 'ok' })
   })
-  const keyHint = provider.keyUrl ? t('Create one at {site}. The provider bills it for each note and answer.', { site: provider.keyUrl })
+  const keyHint = provider.keyUrl ? (speech ? t('Create one at {site}. The provider bills it for each minute of audio.', { site: provider.keyUrl }) : t('Create one at {site}. The provider bills it for each note and answer.', { site: provider.keyUrl }))
     : provider.needsKey ? '' : t('Optional. Only if your server asks for one.')
-  return <div className="settings-group settings-speech-model" data-testid="notes-engine-setting">
+  return <div className="settings-group settings-speech-model" data-testid={`${speech ? 'speech' : 'notes'}-engine-setting`}>
     <div className="settings-row">
       <div className="settings-row-copy">
-        <label htmlFor={id} className="settings-label">{t('Notes and answers')}</label>
-        <p className="settings-description">{on
-          ? t('Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.')
+        <label htmlFor={id} className="settings-label">{speech ? t('Transcription') : t('Notes and answers')}</label>
+        <p className="settings-description">{speech
+          ? (on ? t('Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.') : t('The transcription model below runs on this computer. Audio never leaves it.'))
+          : on ? t('Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.')
           : t('Written by the notes model on this computer. Nothing leaves it.')}</p>
       </div>
       <span className="settings-select-wrap">
-        <select id={id} data-testid="notes-engine" value={on ? 'cloud' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'cloud'); setNote(undefined) }} className="settings-select">
+        <select id={id} data-testid={`${speech ? 'speech' : 'notes'}-engine`} value={on ? 'cloud' : 'local'} disabled={busy} onChange={e => { setOn(e.target.value === 'cloud'); setNote(undefined) }} className="settings-select">
           <option value="local">{t('On this computer')}</option>
           <option value="cloud">{t('AI provider')}</option>
         </select><ChevronDown size={14} aria-hidden="true" />
@@ -236,14 +240,14 @@ function NotesEngineSetting() {
     {on && <div className="settings-row">
       <div className="settings-row-copy"><label htmlFor={`${id}-provider`} className="settings-label">{t('Provider')}</label></div>
       <span className="settings-select-wrap">
-        <select id={`${id}-provider`} data-testid="notes-provider" value={provider.id} disabled={busy} onChange={e => pick(current, e.target.value)} className="settings-select">
-          {PROVIDERS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        <select id={`${id}-provider`} data-testid={`${speech ? 'speech' : 'notes'}-provider`} value={provider.id} disabled={busy} onChange={e => pick(current, e.target.value)} className="settings-select">
+          {providersFor(role).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select><ChevronDown size={14} aria-hidden="true" />
       </span>
     </div>}
     {on && provider.editableUrl && <div className="settings-row">
       <div className="settings-row-copy"><label htmlFor={`${id}-url`} className="settings-label">{t('Address')}</label></div>
-      <input id={`${id}-url`} data-testid="provider-url" className="settings-name-field settings-claude-key" value={url} onChange={e => setUrl(e.target.value)} disabled={busy}
+      <input id={`${id}-url`} data-testid={`${tid}provider-url`} className="settings-name-field settings-claude-key" value={url} onChange={e => setUrl(e.target.value)} disabled={busy}
         autoComplete="off" spellCheck={false} placeholder={provider.baseUrl ?? 'https://…/v1'} />
     </div>}
     {on && <form className="settings-row" onSubmit={e => { e.preventDefault(); void test() }}>
@@ -252,9 +256,9 @@ function NotesEngineSetting() {
         {keyHint && <p className="settings-description">{keyHint}</p>}
       </div>
       <div className="settings-backup-actions">
-        <input id={`${id}-key`} type="password" data-testid="provider-key" className="settings-name-field settings-claude-key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy}
+        <input id={`${id}-key`} type="password" data-testid={`${tid}provider-key`} className="settings-name-field settings-claude-key" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" spellCheck={false} disabled={busy}
           placeholder={saved?.hasKey ? t('Saved in your keychain') : ''} />
-        <button type="submit" className="ghost-btn" data-testid="provider-test" disabled={busy || (provider.needsKey && !saved?.hasKey && !key.trim() && provider.id !== 'anthropic') || needsUrl}>{t('Test')}</button>
+        <button type="submit" className="ghost-btn" data-testid={`${tid}provider-test`} disabled={busy || (provider.needsKey && !saved?.hasKey && !key.trim() && provider.id !== 'anthropic') || needsUrl}>{t('Test')}</button>
         {saved?.hasKey && !key.trim() && <button type="button" className="ghost-btn" disabled={busy} aria-label={t('Remove {name}', { name: t('API key') })}
           onClick={() => void run(async () => { await window.yogurt.models.forgetProviderKey(provider.id); await refresh(); pick({ ...current, saved: { ...current.saved, [provider.id]: { ...saved, hasKey: false } } }, provider.id) })}>{t('Remove')}</button>}
       </div>
@@ -264,13 +268,13 @@ function NotesEngineSetting() {
         <label htmlFor={`${id}-model`} className="settings-label">{t('Model')}</label>
         <p className="settings-description">{suggestion ? t(suggestion.note) : t('Press Test to list the models this provider offers.')}</p>
       </div>
-      <input id={`${id}-model`} data-testid="provider-model" list={`${id}-models`} className="settings-name-field settings-claude-key" value={model} onChange={e => setModel(e.target.value)} disabled={busy} autoComplete="off" spellCheck={false} />
+      <input id={`${id}-model`} data-testid={`${tid}provider-model`} list={`${id}-models`} className="settings-name-field settings-claude-key" value={model} onChange={e => setModel(e.target.value)} disabled={busy} autoComplete="off" spellCheck={false} />
       <datalist id={`${id}-models`}>{models.map(m => <option key={m} value={m} />)}</datalist>
     </div>}
     {(changed || note) && <div className="settings-row">
-      {note ? (note.error ? <InlineError testId="provider-error"><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
-        : <p className="settings-description">{needsKey ? t('Add your API key to use this provider.') : needsUrl ? t('Add the address of your server.') : needsModel ? t('Pick a model to use this provider.') : restart ? t('Yogurt restarts to switch.') : ''}</p>}
-      {changed && <button className="workspace-button settings-action" data-testid="provider-save" disabled={busy || blocked} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
+      {note ? (note.error ? <InlineError testId={`${tid}provider-error`}><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
+        : <p className="settings-description">{needsKey ? t('Add your API key to use this provider.') : needsUrl ? t('Add the address of your server.') : needsModel ? t('Pick a model to use this provider.') : restart ? t('Yogurt restarts to switch.') : speech ? t('Applies from the next meeting.') : ''}</p>}
+      {changed && <button className="workspace-button settings-action" data-testid={`${tid}provider-save`} disabled={busy || blocked} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
     </div>}
   </div>
 }

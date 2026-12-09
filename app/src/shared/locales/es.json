@@ -1094,5 +1094,10 @@
   "The provider didn’t accept this key.": "El proveedor no aceptó esta clave.",
   "This provider has no model by that name.": "Este proveedor no tiene ningún modelo con ese nombre.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Las transcripciones y notas se envían al proveedor que elijas para escribir notas y respuestas. El audio se queda en este ordenador.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt no pudo conectar con el proveedor. Revisa la dirección y tu conexión a internet."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt no pudo conectar con el proveedor. Revisa la dirección y tu conexión a internet.",
+  "Transcription": "Transcripción",
+  "Applies from the next meeting.": "Se aplica desde la próxima reunión.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "El audio de la reunión se envía al proveedor que elijas, unos segundos cada vez, para transcribirlo.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "El modelo de transcripción de abajo funciona en este ordenador. El audio nunca sale de él.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Crea una en {site}. El proveedor cobra cada minuto de audio."
 }

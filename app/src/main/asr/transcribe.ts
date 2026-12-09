@@ -5,6 +5,8 @@ import { languageName } from './appleSpeech'
 import { tokens } from './echo'
 import { joinSaid, unspaced } from '../../shared/said'
 import { isPromptEcho, isSilenceGuess, isSubtitleCredit, withoutPromptLabel } from './hallucination'
+import { wavBytes } from './wav'
+import { cloudTranscribe, type CloudSpeech } from './cloudSpeech'
 import { engineFor, garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, parakeetPasses, parakeetSegments, shortAndUnsure, type Engine, type ParakeetToken } from './parakeet'
 
 /** What a chunk turns into: lines on meeting time. The meeting and the speaker are added where they are saved. */
@@ -15,17 +17,7 @@ export type Line = Omit<Segment, 'id' | 'meetingId' | 'speaker'> & {
 /** partial: a quick greedy reading of a chunk still being spoken (shown, never saved); the default is the careful beam search */
 export type Transcribe = (c: Chunk, o?: { partial?: boolean }) => Promise<Line[]>
 
-/** 16 kHz mono 16-bit wav, built in memory */
-export function wavBytes(samples: Float32Array): Buffer {
-  const n = samples.length * 2
-  const b = Buffer.alloc(44 + n)
-  b.write('RIFF', 0, 'ascii'); b.writeUInt32LE(36 + n, 4); b.write('WAVE', 8, 'ascii')
-  b.write('fmt ', 12, 'ascii'); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22)
-  b.writeUInt32LE(16000, 24); b.writeUInt32LE(32000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34)
-  b.write('data', 36, 'ascii'); b.writeUInt32LE(n, 40)
-  for (let i = 0; i < samples.length; i++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, samples[i])) * (samples[i] < 0 ? 32768 : 32767)), 44 + i * 2)
-  return b
-}
+export { wavBytes } from './wav'
 
 /** Empty, or the same few words over and over: whisper lost its way, usually because the language was wrong */
 export function isGarbled(text: string): boolean {
@@ -76,6 +68,8 @@ export type Target = {
   timeoutMs?: number | ((samples: number) => number)
   /** a careful (not partial) request to the server at `used` finished, after ms: how fast it reads */
   onTimed?: (samples: number, ms: number, used?: string) => void
+  /** an AI provider reads the speech instead of a server on this computer (asr/cloudSpeech.ts); url is not asked */
+  cloud?: CloudSpeech
 }
 
 type Opts = Target & {
@@ -139,6 +133,7 @@ export const PARAKEET_LOCK_MS = 10_000
  */
 async function post(t: Target, samples: Float32Array, fields: Record<string, string>, o: { signal?: AbortSignal; fetchFn?: typeof fetch; timed?: boolean; name?: string }): Promise<unknown> {
   const fetchFn = o.fetchFn ?? fetch
+  if (t.cloud) return postCloud(t, t.cloud, samples, fields, o)
   let used: string | undefined
   const send = async () => {
     // stopped already: nothing is sent
@@ -163,6 +158,30 @@ async function post(t: Target, samples: Float32Array, fields: Record<string, str
   // (the answer's body is let go, or it is still being received when the request's time runs out)
   if (!res.ok) { await res.body?.cancel().catch(() => {}); throw new Error(`${o.name ?? 'whisper-server'} answered ${res.status}`) }
   return res.json()
+}
+
+/**
+ * One chunk to an AI provider: a dropped connection or a busy provider is tried again after a moment, twice at most; a
+ * refused key or a missing model is not. A provider has no server here to bring back, so nothing else is asked.
+ */
+async function postCloud(t: Target, c: CloudSpeech, samples: Float32Array, fields: Record<string, string>, o: { signal?: AbortSignal; fetchFn?: typeof fetch; timed?: boolean }): Promise<unknown> {
+  for (let tries = 0; ; tries++) {
+    o.signal?.throwIfAborted()
+    const ms = typeof t.timeoutMs === 'function' ? t.timeoutMs(samples.length) : t.timeoutMs ?? requestTimeoutMs(samples.length)
+    const signal = o.signal ? AbortSignal.any([o.signal, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms)
+    const t0 = Date.now()
+    try {
+      const v = await cloudTranscribe(c, samples, fields, { signal, fetchFn: o.fetchFn })
+      if (o.timed) t.onTimed?.(samples.length, Date.now() - t0)
+      return v
+    } catch (err) {
+      o.signal?.throwIfAborted()
+      const status = (err as { status?: number }).status
+      const again = status === undefined || status === 429 || status >= 500
+      if (!again || tries >= 2) throw err
+      await new Promise((r) => setTimeout(r, 1000 * (tries + 1)))
+    }
+  }
 }
 
 /** a server's segments as lines on meeting time, less what was never said (noise tags, the prompt read back, stock lines over a faint sound) */

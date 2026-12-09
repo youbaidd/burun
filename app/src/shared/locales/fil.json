@@ -1070,5 +1070,10 @@
   "The provider didn’t accept this key.": "Hindi tinanggap ng provider ang key na ito.",
   "This provider has no model by that name.": "Walang model na ganyan ang pangalan sa provider na ito.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Ipinapadala ang mga transcript at tala sa provider na pinili mo para magsulat ng mga tala at sagot. Nananatili ang audio sa computer na ito.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Hindi maabot ng Yogurt ang provider. Tingnan ang address at ang iyong koneksyon sa internet."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Hindi maabot ng Yogurt ang provider. Tingnan ang address at ang iyong koneksyon sa internet.",
+  "Transcription": "Transcription",
+  "Applies from the next meeting.": "Magsisimula sa susunod na meeting.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Ipinapadala ang audio ng meeting sa provider na pinili mo, ilang segundo bawat beses, para ma-transcribe.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Tumatakbo sa computer na ito ang transcription model sa ibaba. Hindi kailanman lumalabas ang audio.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Gumawa ng isa sa {site}. Sinisingil ng provider ang bawat minuto ng audio."
 }

@@ -54,7 +54,7 @@ export type YogurtApi = {
     /** saves the pick and restarts Yogurt to use it */
     setSpeech(choice: SpeechChoice): Promise<SetSpeechResult>
     /** the AI provider for notes and answers */
-    notesProvider(): Promise<NotesProviderSettings>
+    notesProvider(role?: 'notes' | 'speech'): Promise<NotesProviderSettings>
     /** saves it; turning cloud on or off, or another provider, restarts Yogurt */
     setNotesProvider(v: SetNotesProvider): Promise<SetNotesProviderResult>
     forgetProviderKey(provider: string): Promise<void>

@@ -31,6 +31,6 @@ export type NotesProviderSettings = {
   /** each provider's saved model and address, and whether a key is saved for it */
   saved: Record<string, { model: string; baseUrl?: string; hasKey: boolean }>
 }
-export type SetNotesProvider = { on: boolean; provider: string; model: string; baseUrl?: string; apiKey?: string }
+export type SetNotesProvider = { role?: 'notes' | 'speech'; on: boolean; provider: string; model: string; baseUrl?: string; apiKey?: string }
 export type SetNotesProviderResult = 'saved' | 'restarting' | 'recording' | 'invalid'
 export type NotesProviderCheck = { result: 'ok' | 'key' | 'network' | 'other'; models?: string[] }

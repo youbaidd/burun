@@ -1055,5 +1055,10 @@
   "The provider didn’t accept this key.": "A szolgáltató nem fogadta el ezt a kulcsot.",
   "This provider has no model by that name.": "Ennek a szolgáltatónak nincs ilyen nevű modellje.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Az átiratokat és jegyzeteket a választott szolgáltató kapja meg, hogy jegyzeteket és válaszokat írjon. A hang ezen a számítógépen marad.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "A Yogurt nem érte el a szolgáltatót. Ellenőrizd a címet és az internetkapcsolatot."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "A Yogurt nem érte el a szolgáltatót. Ellenőrizd a címet és az internetkapcsolatot.",
+  "Transcription": "Átírás",
+  "Applies from the next meeting.": "A következő megbeszéléstől érvényes.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "A megbeszélés hangja néhány másodpercenként a választott szolgáltatóhoz kerül átírásra.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Az alábbi átíró modell ezen a számítógépen fut. A hang sosem hagyja el.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Hozz létre egyet itt: {site}. A szolgáltató a hang minden perce után díjat számol fel."
 }

@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "Penyedia tidak menerima kunci ini.",
   "This provider has no model by that name.": "Penyedia ini tidak punya model dengan nama itu.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Transkrip dan catatan dikirim ke penyedia yang Anda pilih untuk menulis catatan dan jawaban. Audio tetap di komputer ini.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt tidak dapat menjangkau penyedia. Periksa alamat dan koneksi internet Anda."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt tidak dapat menjangkau penyedia. Periksa alamat dan koneksi internet Anda.",
+  "Transcription": "Transkripsi",
+  "Applies from the next meeting.": "Berlaku mulai rapat berikutnya.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Audio rapat dikirim ke penyedia yang Anda pilih, beberapa detik setiap kali, untuk ditranskripsi.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Model transkripsi di bawah berjalan di komputer ini. Audio tidak pernah keluar darinya.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Buat di {site}. Penyedia menagih setiap menit audio."
 }

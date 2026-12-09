@@ -30,6 +30,12 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   providerUrls?: Record<string, string>
   /** each provider's API key, sealed like granolaKey. Never returned to the renderer. */
   providerKeys?: Record<string, string>
+  /** Settings → Models: who transcribes meetings, whisper or Parakeet on this computer (left out) or the AI provider picked */
+  speechEngine?: 'local' | 'cloud'
+  /** the provider transcribing (a PROVIDERS id with speech); its key and address are the ones above */
+  speechProvider?: string
+  /** each provider's transcription model, by provider id */
+  speechProviderModels?: Record<string, string>
   /** older builds: the Claude model and key, read as the Anthropic provider's */
   claudeModel?: string
   claudeKey?: string

@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "服務商不接受此金鑰。",
   "This provider has no model by that name.": "此服務商沒有該名稱的模型。",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "逐字稿和筆記會傳送給你選擇的服務商，用來撰寫筆記和回答。音訊會留在這台電腦上。",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt 無法連線到服務商。請檢查位址和網路連線。"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt 無法連線到服務商。請檢查位址和網路連線。",
+  "Transcription": "逐字稿",
+  "Applies from the next meeting.": "從下次會議起生效。",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "會議音訊會每次幾秒地傳送給你選擇的服務商進行轉寫。",
+  "The transcription model below runs on this computer. Audio never leaves it.": "下方的轉寫模型在這台電腦上執行。音訊不會離開這台電腦。",
+  "Create one at {site}. The provider bills it for each minute of audio.": "在 {site} 建立一組。服務商會依每分鐘音訊收費。"
 }

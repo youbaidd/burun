@@ -4,7 +4,8 @@ import type { ChatRequest, Engine } from './engine'
 import type { Settings } from './settings'
 import { claudeChat, explain as explainClaude, toClaudeMessages } from './claudeNotes'
 import { NotesProviderError } from './providerError'
-import { providerOf, validBaseUrl, type ProviderPreset } from '../shared/providers'
+import type { CloudSpeech } from './asr/cloudSpeech'
+import { providerOf, validBaseUrl, type ProviderPreset, type ProviderRole } from '../shared/providers'
 
 /**
  * Notes and answers written by an AI provider picked in Settings, in place of the notes model on this computer: for a
@@ -12,22 +13,25 @@ import { providerOf, validBaseUrl, type ProviderPreset } from '../shared/provide
  * notes go to the provider; audio never does. Meaning search keeps using the embedding model on this computer.
  */
 
-/** the provider choice as saved: Settings → Storage & backup → Notes and answers */
+/** the provider choice as saved: Settings → Storage & backup → Notes and answers, or Transcription */
 export type CloudChoice = { on: boolean; provider: ProviderPreset; model: string; baseUrl?: string; sealedKey?: string }
 
 /**
- * The saved choice. Builds before providers saved only Claude (notesEngine "claude", claudeModel, claudeKey), which
- * read as the Anthropic provider.
+ * The saved choice for a role. Keys and addresses belong to the provider, so one key serves both roles. Builds before
+ * providers saved only Claude for notes (notesEngine "claude", claudeModel, claudeKey), which read as Anthropic.
  */
-export function readCloudChoice(s: Settings, providerId: unknown = s.notesProvider ?? (s.notesEngine === 'claude' ? 'anthropic' : undefined)): CloudChoice {
-  const provider = providerOf(providerId)
-  const legacy = provider.id === 'anthropic'
+export function readCloudChoice(s: Settings, providerId?: unknown, role: ProviderRole = 'notes'): CloudChoice {
+  const speech = role === 'speech'
+  const id = providerId ?? (speech ? s.speechProvider : s.notesProvider ?? (s.notesEngine === 'claude' ? 'anthropic' : undefined))
+  const provider = providerOf(id, role)
+  const legacy = !speech && provider.id === 'anthropic'
+  const models = speech ? s.speechProviderModels : s.providerModels
   return {
-    on: s.notesEngine === 'cloud' || s.notesEngine === 'claude',
+    on: speech ? s.speechEngine === 'cloud' : s.notesEngine === 'cloud' || s.notesEngine === 'claude',
     provider,
-    model: s.providerModels?.[provider.id] ?? (legacy ? s.claudeModel : undefined) ?? provider.suggested?.[0]?.id ?? '',
+    model: models?.[provider.id] ?? (legacy ? s.claudeModel : undefined) ?? (speech ? provider.speech?.model : provider.suggested?.[0]?.id) ?? '',
     baseUrl: (provider.editableUrl ? validBaseUrl(s.providerUrls?.[provider.id]) : undefined) ?? provider.baseUrl,
-    sealedKey: s.providerKeys?.[provider.id] ?? (legacy ? s.claudeKey : undefined),
+    sealedKey: s.providerKeys?.[provider.id] ?? (provider.id === 'anthropic' ? s.claudeKey : undefined),
   }
 }
 
@@ -163,17 +167,28 @@ export type CloudCheck = { result: 'ok' | 'key' | 'network' | 'other'; models?: 
  * Settings → Test: whether the provider answers with this key, and the models it offers (for the model field).
  * Listing models writes nothing, so no tokens are used.
  */
-export async function checkCloud(c: CloudConfig, clients: CloudDeps['clients'] = {}): Promise<CloudCheck> {
+export async function checkCloud(c: CloudConfig, clients: CloudDeps['clients'] = {}, role: ProviderRole = 'notes'): Promise<CloudCheck> {
   const kind = (why: unknown): CloudCheck['result'] => why instanceof NotesProviderError && (why.kind === 'key' || why.kind === 'network') ? why.kind : 'other'
   const ids: string[] = []
   try {
     if (c.provider.kind === 'anthropic') {
       for await (const m of (clients.anthropic ?? anthropicClient)(c).models.list()) { ids.push(m.id); if (ids.length >= 1000) break }
     } else {
-      for await (const m of (clients.openai ?? openaiClient)(c).models.list()) { ids.push(m.id); if (ids.length >= 1000) break }
+      // OpenRouter lists its transcription models apart from the chat ones
+      const query = role === 'speech' && c.provider.speech?.style === 'openrouter' ? { query: { output_modalities: 'transcription' } } : undefined
+      for await (const m of (clients.openai ?? openaiClient)(c).models.list(query)) { ids.push(m.id); if (ids.length >= 1000) break }
     }
   } catch (e) {
     return { result: kind(c.provider.kind === 'anthropic' ? (e instanceof NotesProviderError ? e : explainClaude(e)) : explainOpenAI(e, c.provider.name)) }
   }
   return { result: 'ok', models: ids.sort((a, b) => a.localeCompare(b)) }
+}
+
+/** the transcription provider for a meeting starting now, or none when whisper on this computer reads it */
+export function speechConfig(s: Settings, open: (sealed: string) => string | undefined): CloudSpeech | undefined {
+  const c = readCloudChoice(s, undefined, 'speech')
+  if (!c.on || !c.provider.speech || !c.baseUrl || !c.model) return undefined
+  const apiKey = c.sealedKey ? open(c.sealedKey) : undefined
+  if (c.provider.needsKey && !apiKey) return undefined
+  return { name: c.provider.name, baseUrl: c.baseUrl, model: c.model, style: c.provider.speech.style, ...(apiKey ? { apiKey } : {}) }
 }

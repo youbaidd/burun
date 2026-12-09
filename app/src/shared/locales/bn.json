@@ -1055,5 +1055,10 @@
   "The provider didn’t accept this key.": "প্রদানকারী এই কী গ্রহণ করেনি।",
   "This provider has no model by that name.": "এই প্রদানকারীর এই নামে কোনো মডেল নেই।",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "নোট লেখা ও উত্তর দেওয়ার জন্য ট্রান্সক্রিপ্ট ও নোট আপনার বেছে নেওয়া প্রদানকারীর কাছে পাঠানো হয়। অডিও এই কম্পিউটারেই থাকে।",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt প্রদানকারীর কাছে পৌঁছাতে পারেনি। ঠিকানা ও ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt প্রদানকারীর কাছে পৌঁছাতে পারেনি। ঠিকানা ও ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+  "Transcription": "ট্রান্সক্রিপশন",
+  "Applies from the next meeting.": "পরের মিটিং থেকে প্রযোজ্য।",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "মিটিংয়ের অডিও কয়েক সেকেন্ড করে আপনার বেছে নেওয়া প্রদানকারীর কাছে ট্রান্সক্রিপশনের জন্য পাঠানো হয়।",
+  "The transcription model below runs on this computer. Audio never leaves it.": "নিচের ট্রান্সক্রিপশন মডেল এই কম্পিউটারে চলে। অডিও কখনো বাইরে যায় না।",
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site}-এ একটি তৈরি করুন। প্রদানকারী প্রতি মিনিট অডিওর জন্য চার্জ করে।"
 }

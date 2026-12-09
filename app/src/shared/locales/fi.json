@@ -1085,5 +1085,10 @@
   "The provider didn’t accept this key.": "Palvelu ei hyväksynyt tätä avainta.",
   "This provider has no model by that name.": "Tällä palvelulla ei ole sen nimistä mallia.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Litteroinnit ja muistiinpanot lähetetään valitsemallesi palvelulle, joka kirjoittaa muistiinpanot ja vastaukset. Ääni pysyy tällä tietokoneella.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt ei saanut yhteyttä palveluun. Tarkista osoite ja internetyhteys."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt ei saanut yhteyttä palveluun. Tarkista osoite ja internetyhteys.",
+  "Transcription": "Litterointi",
+  "Applies from the next meeting.": "Käytössä seuraavasta kokouksesta alkaen.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Kokouksen ääni lähetetään valitsemallesi palvelulle muutama sekunti kerrallaan litteroitavaksi.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Alla oleva litterointimalli toimii tällä tietokoneella. Ääni ei koskaan poistu siltä.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Luo avain osoitteessa {site}. Palvelu laskuttaa jokaisesta ääniminuutista."
 }

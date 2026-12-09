@@ -1082,5 +1082,10 @@
   "The provider didn’t accept this key.": "Ο πάροχος δεν δέχτηκε αυτό το κλειδί.",
   "This provider has no model by that name.": "Αυτός ο πάροχος δεν έχει μοντέλο με αυτό το όνομα.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Οι απομαγνητοφωνήσεις και οι σημειώσεις στέλνονται στον πάροχο που επιλέγετε για να γράψει σημειώσεις και απαντήσεις. Ο ήχος μένει σε αυτόν τον υπολογιστή.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Το Yogurt δεν μπόρεσε να συνδεθεί με τον πάροχο. Ελέγξτε τη διεύθυνση και τη σύνδεσή σας στο διαδίκτυο."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Το Yogurt δεν μπόρεσε να συνδεθεί με τον πάροχο. Ελέγξτε τη διεύθυνση και τη σύνδεσή σας στο διαδίκτυο.",
+  "Transcription": "Απομαγνητοφώνηση",
+  "Applies from the next meeting.": "Ισχύει από την επόμενη σύσκεψη.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Ο ήχος της σύσκεψης στέλνεται στον πάροχο που επιλέγετε, λίγα δευτερόλεπτα κάθε φορά, για απομαγνητοφώνηση.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Το μοντέλο απομαγνητοφώνησης παρακάτω εκτελείται σε αυτόν τον υπολογιστή. Ο ήχος δεν φεύγει ποτέ από αυτόν.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Δημιουργήστε ένα στο {site}. Ο πάροχος χρεώνει κάθε λεπτό ήχου."
 }

@@ -1079,5 +1079,10 @@
   "The provider didn’t accept this key.": "Leverandøren godtok ikke denne nøkkelen.",
   "This provider has no model by that name.": "Denne leverandøren har ingen modell med det navnet.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Transkripsjoner og notater sendes til leverandøren du velger, for å skrive notater og svar. Lyden blir på denne datamaskinen.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nådde ikke leverandøren. Sjekk adressen og internettforbindelsen."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nådde ikke leverandøren. Sjekk adressen og internettforbindelsen.",
+  "Transcription": "Transkripsjon",
+  "Applies from the next meeting.": "Gjelder fra neste møte.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Lyden fra møtet sendes til leverandøren du velger, noen sekunder om gangen, for å transkriberes.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Transkripsjonsmodellen nedenfor kjører på denne datamaskinen. Lyden forlater den aldri.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Opprett en på {site}. Leverandøren tar betalt for hvert minutt lyd."
 }

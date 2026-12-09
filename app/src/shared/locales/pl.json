@@ -1125,5 +1125,10 @@
   "The provider didn’t accept this key.": "Dostawca nie przyjął tego klucza.",
   "This provider has no model by that name.": "Ten dostawca nie ma modelu o tej nazwie.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Transkrypcje i notatki trafiają do wybranego dostawcy, który pisze notatki i odpowiedzi. Dźwięk zostaje na tym komputerze.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nie mógł połączyć się z dostawcą. Sprawdź adres i połączenie z internetem."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nie mógł połączyć się z dostawcą. Sprawdź adres i połączenie z internetem.",
+  "Transcription": "Transkrypcja",
+  "Applies from the next meeting.": "Obowiązuje od następnego spotkania.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Dźwięk spotkania trafia do wybranego dostawcy po kilka sekund, aby go przepisać.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Model transkrypcji poniżej działa na tym komputerze. Dźwięk nigdy go nie opuszcza.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Utwórz go na {site}. Dostawca nalicza opłatę za każdą minutę dźwięku."
 }

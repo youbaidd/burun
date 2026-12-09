@@ -38,7 +38,8 @@ and `speechAfterMeeting`.
 
 Writing notes, summaries, titles and Ask answers with the local model is the slow part on an Intel processor.
 **Settings → Storage & backup → Models → Notes and answers → AI provider** has Claude, OpenRouter, Groq, Ollama or
-another provider write them instead; transcription stays on the iMac. See [AI providers](ai-providers.md).
+another provider write them instead, and **Transcription → AI provider** sends the audio to OpenRouter, Groq or OpenAI
+to transcribe. See [AI providers](ai-providers.md).
 
 ## Build it on the iMac
 

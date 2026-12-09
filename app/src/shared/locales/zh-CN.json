@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "服务商不接受此密钥。",
   "This provider has no model by that name.": "此服务商没有该名称的模型。",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "转写和笔记会发送给你选择的服务商，用于撰写笔记和回答。音频保留在这台电脑上。",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt 无法连接到服务商。请检查地址和网络连接。"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt 无法连接到服务商。请检查地址和网络连接。",
+  "Transcription": "转写",
+  "Applies from the next meeting.": "从下次会议起生效。",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "会议音频会每次几秒地发送给你选择的服务商进行转写。",
+  "The transcription model below runs on this computer. Audio never leaves it.": "下方的转写模型在这台电脑上运行。音频不会离开这台电脑。",
+  "Create one at {site}. The provider bills it for each minute of audio.": "在 {site} 创建一个。服务商按每分钟音频收费。"
 }

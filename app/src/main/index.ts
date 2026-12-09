@@ -45,8 +45,8 @@ import licenses from '../../../catalog/licenses.json'
 import { loadCatalog } from './catalog'
 import { onAppleSilicon, readSysInfo, toHardware, type GpuProbe } from './hardware'
 import { readSpeechChoice, speechOptions, validSpeechChoice } from './speechChoice'
-import { checkCloud, CloudEngine, readCloudChoice, type CloudConfig } from './cloudNotes'
-import { PROVIDERS, providerOf, validBaseUrl } from '../shared/providers'
+import { checkCloud, CloudEngine, readCloudChoice, speechConfig, type CloudConfig } from './cloudNotes'
+import { providerOf, providersFor, validBaseUrl, type ProviderRole } from '../shared/providers'
 import { downloadDeps } from './downloader'
 import { proxyAwareFetch, proxySwitches } from './proxyFetch'
 import { wavOf } from './fakeCapture'
@@ -869,6 +869,8 @@ app.whenReady().then(() => {
   // Abort notes before any recording path can warm speech (including capture restarts and Resume).
   onMeetingStart(() => queue.recordingChanged())
   hookTranscription({ store, modelPath: () => asrNow()?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
+    // Settings → Transcription: an AI provider reads the meeting instead (cloudNotes.ts speechConfig), from the next meeting on
+    cloudSpeech: () => (isFake() ? undefined : speechConfig(loadSettings(settingsFile), (sealed) => { try { return openSecret(sealed) } catch { return undefined } })),
     beforeLoad: () => queue.beforeSpeech(),
     // Parakeet for the languages it covers, once it is downloaded and checked (whisper reads everything until then, and with the kill switch)
     parakeet: () => { const i = setup.installed(); return i?.parakeet && i.lid && !parakeetOff() ? { model: i.parakeet, lid: i.lid } : undefined },
@@ -970,30 +972,36 @@ app.whenReady().then(() => {
   const model = cloudOn
     ? createNotesModel({ engine: new CloudEngine(engine, { config: () => cloudConfig() }), modelPath: () => startChoice.provider.id })
     : createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
-  ipcMain.handle('provider:get', () => {
-    const s = loadSettings(settingsFile), c = readCloudChoice(s)
+  const roleOf = (v: unknown): ProviderRole => (v === 'speech' ? 'speech' : 'notes')
+  ipcMain.handle('provider:get', (_e, r: unknown) => {
+    const role = roleOf(r), s = loadSettings(settingsFile), c = readCloudChoice(s, undefined, role)
     return {
-      on: c.on, provider: c.provider.id, running: { on: cloudOn, provider: startChoice.provider.id },
-      saved: Object.fromEntries(PROVIDERS.map(p => { const x = readCloudChoice(s, p.id); return [p.id, { model: x.model, ...(x.baseUrl ? { baseUrl: x.baseUrl } : {}), hasKey: !!x.sealedKey }] })),
+      on: c.on, provider: c.provider.id,
+      // transcription is set up at each meeting's start: nothing waits for a restart
+      running: role === 'speech' ? { on: c.on, provider: c.provider.id } : { on: cloudOn, provider: startChoice.provider.id },
+      saved: Object.fromEntries(providersFor(role).map(p => { const x = readCloudChoice(s, p.id, role); return [p.id, { model: x.model, ...(x.baseUrl ? { baseUrl: x.baseUrl } : {}), hasKey: !!x.sealedKey }] })),
     }
   })
-  // saves the choice, and a new key sealed; cloud on or off, or another provider, restarts Yogurt
+  // saves the choice, and a new key sealed. Notes: cloud on or off, or another provider, restarts Yogurt.
+  // Transcription: applies from the next meeting.
   ipcMain.handle('provider:set', (event, v: unknown) => {
     if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'invalid'
-    const { on, provider: id, model: m, baseUrl, apiKey } = v as Record<string, unknown>
-    const p = PROVIDERS.find(x => x.id === id)
+    const { role: r, on, provider: id, model: m, baseUrl, apiKey } = v as Record<string, unknown>
+    const role = roleOf(r), p = providersFor(role).find(x => x.id === id)
     if (typeof on !== 'boolean' || !p || typeof m !== 'string' || m.length > 200 || (apiKey !== undefined && typeof apiKey !== 'string')) return 'invalid'
     const url = baseUrl === undefined || baseUrl === '' ? undefined : validBaseUrl(baseUrl)
     if (baseUrl && (!p.editableUrl || !url)) return 'invalid'
-    const restart = on !== cloudOn || (on && p.id !== startChoice.provider.id)
+    const restart = role === 'notes' && (on !== cloudOn || (on && p.id !== startChoice.provider.id))
     if (restart && activeMeeting()) return 'recording'
     const s = loadSettings(settingsFile), key = typeof apiKey === 'string' ? apiKey.trim() : ''
     updateSettings(settingsFile, {
-      notesEngine: on ? 'cloud' : undefined, notesProvider: p.id,
-      providerModels: { ...s.providerModels, [p.id]: m.trim() },
+      ...(role === 'speech'
+        ? { speechEngine: on ? 'cloud' : undefined, speechProvider: p.id, speechProviderModels: { ...s.speechProviderModels, [p.id]: m.trim() } }
+        : { notesEngine: on ? 'cloud' : undefined, notesProvider: p.id, providerModels: { ...s.providerModels, [p.id]: m.trim() } }),
       ...(p.editableUrl ? { providerUrls: { ...s.providerUrls, ...(url ? { [p.id]: url } : {}) } } : {}),
       ...(key ? { providerKeys: { ...s.providerKeys, [p.id]: sealSecret(key) } } : {}),
     })
+    if (role === 'speech') console.info('ASR', `meetings from now on are transcribed ${on ? `by ${p.name} (${m.trim()})` : 'on this computer'}`)
     if (!restart) return 'saved'
     console.info('NOTES', `notes now written ${on ? `by ${p.name}` : 'on this computer'}: restarting`)
     setTimeout(() => { app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit() }, 300)
@@ -1008,9 +1016,10 @@ app.whenReady().then(() => {
   // Test: the key typed in (or the saved one) at the address typed in; lists the models, which uses no tokens
   ipcMain.handle('provider:test', async (event, v: unknown) => {
     if (event.sender !== win?.webContents || !v || typeof v !== 'object') return { result: 'other' }
-    const { provider: id, baseUrl, apiKey } = v as Record<string, unknown>
-    if (!PROVIDERS.some(x => x.id === id)) return { result: 'other' }
-    return checkCloud(cloudConfig(providerOf(id).id, typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined, typeof baseUrl === 'string' ? baseUrl : undefined))
+    const { role: r, provider: id, baseUrl, apiKey } = v as Record<string, unknown>
+    const role = roleOf(r)
+    if (!providersFor(role).some(x => x.id === id)) return { result: 'other' }
+    return checkCloud(cloudConfig(providerOf(id, role).id, typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined, typeof baseUrl === 'string' ? baseUrl : undefined), {}, role)
   })
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model

@@ -1055,5 +1055,10 @@
   "The provider didn’t accept this key.": "Sağlayıcı bu anahtarı kabul etmedi.",
   "This provider has no model by that name.": "Bu sağlayıcının bu adda bir modeli yok.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Not ve yanıt yazmak için transkriptler ve notlar seçtiğiniz sağlayıcıya gönderilir. Ses bu bilgisayarda kalır.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt sağlayıcıya ulaşamadı. Adresi ve internet bağlantınızı kontrol edin."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt sağlayıcıya ulaşamadı. Adresi ve internet bağlantınızı kontrol edin.",
+  "Transcription": "Transkripsiyon",
+  "Applies from the next meeting.": "Bir sonraki toplantıdan itibaren geçerli.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Toplantı sesi, transkripsiyon için birkaç saniyelik parçalar halinde seçtiğiniz sağlayıcıya gönderilir.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Aşağıdaki transkripsiyon modeli bu bilgisayarda çalışır. Ses bilgisayardan asla çıkmaz.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} adresinde bir tane oluşturun. Sağlayıcı her dakikalık ses için ücret alır."
 }

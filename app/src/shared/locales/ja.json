@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "プロバイダがこのキーを受け付けませんでした。",
   "This provider has no model by that name.": "このプロバイダにはその名前のモデルがありません。",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "メモと回答を書くため、文字起こしとメモは選んだプロバイダに送信されます。音声はこのコンピュータに残ります。",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt がプロバイダに接続できませんでした。アドレスとインターネット接続を確認してください。"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt がプロバイダに接続できませんでした。アドレスとインターネット接続を確認してください。",
+  "Transcription": "文字起こし",
+  "Applies from the next meeting.": "次の会議から適用されます。",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "会議の音声は数秒ずつ、選んだプロバイダに送信されて文字起こしされます。",
+  "The transcription model below runs on this computer. Audio never leaves it.": "下の文字起こしモデルはこのコンピュータで動作します。音声が外に出ることはありません。",
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} で作成できます。音声 1 分ごとにプロバイダから課金されます。"
 }

@@ -1,11 +1,12 @@
-# Notes and answers with an AI provider
+# AI providers for transcription, notes and answers
 
-Yogurt writes notes, summaries, titles and Ask answers with a notes model on your computer. On a slower computer, or
-if you'd rather pick the model yourself, an AI provider can write them instead:
-**Settings → Storage & backup → Models → Notes and answers → AI provider**.
+Yogurt transcribes meetings and writes notes, summaries, titles and Ask answers with models on your computer. On a
+slower computer, or if you'd rather pick the models yourself, AI providers can do either or both instead.
 
-Transcription and meaning search stay on your computer. Transcripts and notes are sent to the provider you pick; audio
-never is.
+## Notes and answers
+
+**Settings → Storage & backup → Models → Notes and answers → AI provider**. Transcripts and notes are sent to the
+provider you pick; meaning search stays on your computer.
 
 | Provider | Key | Notes |
 |---|---|---|
@@ -27,7 +28,36 @@ Turning the provider on or off, or picking another provider, restarts Yogurt. A 
 applies at once. Each provider keeps its own model, address and key, so switching back finds them. Keys are sealed with
 the computer's keychain and are never shown again.
 
-## Good to know
+## Transcription
+
+An AI provider can transcribe meetings too: **Settings → Storage & backup → Models → Transcription → AI provider**.
+During a meeting Yogurt cuts the audio at pauses, as it does for whisper on your computer, and sends each piece (a few
+seconds long) to the provider, so the transcript keeps up live without using your processor.
+
+| Provider | Model offered first | Notes |
+|---|---|---|
+| OpenRouter | `openai/whisper-large-v3-turbo` | The same key as for notes, if you use OpenRouter for both. |
+| Groq | `whisper-large-v3-turbo` | About $0.04 an hour of audio. |
+| OpenAI | `whisper-1` | |
+| Custom | none | Any server with OpenAI's `/audio/transcriptions`, such as a LiteLLM proxy or a speech server on your network. |
+
+Press **Test** to list the provider's transcription models, pick one, and press **Save**. It applies from the next
+meeting; nothing restarts. A provider and its key are shared between transcription and notes, but each keeps its own
+model.
+
+- **Privacy.** The meeting's audio is sent to the provider, a few seconds at a time, with the names of the meeting's
+  attendees to help spell them. The recording itself stays on your computer.
+- **No quick previews.** On your computer, Yogurt reads a line quickly while it is still being spoken. With a provider
+  each reading would be paid for, so a line appears once its sentence ends.
+- **When the provider can't be reached** or is busy, a piece is tried again twice. A refused key or a model the
+  provider doesn't have shows as a transcription error; the recording is kept either way.
+- **Models still download.** Yogurt still downloads its speech models at setup, so it can fall back to them. Skipping
+  them when a provider is set is planned.
+
+The choice is stored in `settings.json` as `speechEngine` (`cloud`), `speechProvider` and `speechProviderModels`. The
+code is in `app/src/main/asr/cloudSpeech.ts`.
+
+## Notes: good to know
 
 - **Cost.** The provider bills each note and answer to your account. A claude.ai or ChatGPT subscription doesn't cover
   API use.

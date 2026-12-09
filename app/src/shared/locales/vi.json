@@ -1022,5 +1022,10 @@
   "The provider didn’t accept this key.": "Nhà cung cấp không chấp nhận khóa này.",
   "This provider has no model by that name.": "Nhà cung cấp này không có mô hình nào tên như vậy.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Bản chép lời và ghi chú được gửi tới nhà cung cấp bạn chọn để viết ghi chú và câu trả lời. Âm thanh vẫn ở trên máy tính này.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt không kết nối được với nhà cung cấp. Hãy kiểm tra địa chỉ và kết nối internet."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt không kết nối được với nhà cung cấp. Hãy kiểm tra địa chỉ và kết nối internet.",
+  "Transcription": "Chép lời",
+  "Applies from the next meeting.": "Áp dụng từ cuộc họp tiếp theo.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Âm thanh cuộc họp được gửi tới nhà cung cấp bạn chọn, mỗi lần vài giây, để chép lời.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Mô hình chép lời bên dưới chạy trên máy tính này. Âm thanh không bao giờ rời khỏi máy.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Tạo khóa tại {site}. Nhà cung cấp tính phí cho mỗi phút âm thanh."
 }

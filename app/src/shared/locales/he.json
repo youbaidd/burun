@@ -1091,5 +1091,10 @@
   "The provider didn’t accept this key.": "הספק לא קיבל את המפתח הזה.",
   "This provider has no model by that name.": "אין לספק הזה מודל בשם הזה.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "תמלולים והערות נשלחים לספק שתבחרו כדי לכתוב הערות ותשובות. השמע נשאר במחשב הזה.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt לא הצליח להגיע לספק. בדקו את הכתובת ואת החיבור לאינטרנט."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt לא הצליח להגיע לספק. בדקו את הכתובת ואת החיבור לאינטרנט.",
+  "Transcription": "תמלול",
+  "Applies from the next meeting.": "יחול מהפגישה הבאה.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "שמע הפגישה נשלח לספק שתבחרו, כמה שניות בכל פעם, לתמלול.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "מודל התמלול שלמטה פועל במחשב הזה. השמע אף פעם לא יוצא ממנו.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "צרו מפתח ב-{site}. הספק מחייב על כל דקת שמע."
 }

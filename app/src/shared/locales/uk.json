@@ -1117,5 +1117,10 @@
   "The provider didn’t accept this key.": "Провайдер не прийняв цей ключ.",
   "This provider has no model by that name.": "У цього провайдера немає моделі з такою назвою.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Транскрипції та нотатки надсилаються вибраному провайдеру, щоб писати нотатки й відповіді. Аудіо залишається на цьому комп’ютері.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt не вдалося зв’язатися з провайдером. Перевірте адресу та підключення до інтернету."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt не вдалося зв’язатися з провайдером. Перевірте адресу та підключення до інтернету.",
+  "Transcription": "Транскрипція",
+  "Applies from the next meeting.": "Діє з наступної зустрічі.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Звук зустрічі по кілька секунд надсилається вибраному провайдеру для транскрипції.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Модель транскрипції нижче працює на цьому комп’ютері. Звук ніколи його не залишає.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Створіть ключ на {site}. Провайдер бере плату за кожну хвилину звуку."
 }

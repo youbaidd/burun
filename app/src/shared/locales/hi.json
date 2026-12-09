@@ -1064,5 +1064,10 @@
   "The provider didn’t accept this key.": "प्रदाता ने यह कुंजी स्वीकार नहीं की।",
   "This provider has no model by that name.": "इस प्रदाता के पास इस नाम का कोई मॉडल नहीं है।",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "नोट और उत्तर लिखने के लिए ट्रांसक्रिप्ट और नोट आपके चुने हुए प्रदाता को भेजे जाते हैं। ऑडियो इसी कंप्यूटर पर रहता है।",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt प्रदाता तक नहीं पहुँच सका। पता और अपना इंटरनेट कनेक्शन जाँचें।"
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt प्रदाता तक नहीं पहुँच सका। पता और अपना इंटरनेट कनेक्शन जाँचें।",
+  "Transcription": "ट्रांसक्रिप्शन",
+  "Applies from the next meeting.": "अगली मीटिंग से लागू होगा।",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "मीटिंग का ऑडियो कुछ-कुछ सेकंड करके आपके चुने हुए प्रदाता को ट्रांसक्राइब करने के लिए भेजा जाता है।",
+  "The transcription model below runs on this computer. Audio never leaves it.": "नीचे दिया गया ट्रांसक्रिप्शन मॉडल इसी कंप्यूटर पर चलता है। ऑडियो कभी बाहर नहीं जाता।",
+  "Create one at {site}. The provider bills it for each minute of audio.": "{site} पर एक बनाएँ। प्रदाता हर मिनट के ऑडियो के लिए शुल्क लेता है।"
 }

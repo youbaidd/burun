@@ -1098,5 +1098,10 @@
   "The provider didn’t accept this key.": "Furnizorul nu a acceptat această cheie.",
   "This provider has no model by that name.": "Acest furnizor nu are niciun model cu acest nume.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Transcrierile și notele sunt trimise furnizorului ales pentru a scrie note și răspunsuri. Sunetul rămâne pe acest computer.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nu a putut contacta furnizorul. Verifică adresa și conexiunea la internet."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt nu a putut contacta furnizorul. Verifică adresa și conexiunea la internet.",
+  "Transcription": "Transcriere",
+  "Applies from the next meeting.": "Se aplică de la următoarea întâlnire.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Sunetul întâlnirii este trimis furnizorului ales, câteva secunde odată, pentru a fi transcris.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Modelul de transcriere de mai jos rulează pe acest computer. Sunetul nu îl părăsește niciodată.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Creează una pe {site}. Furnizorul taxează fiecare minut de sunet."
 }

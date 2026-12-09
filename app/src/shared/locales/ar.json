@@ -1134,5 +1134,10 @@
   "The provider didn’t accept this key.": "لم يقبل المزوّد هذا المفتاح.",
   "This provider has no model by that name.": "لا يوجد لدى هذا المزوّد نموذج بهذا الاسم.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "تُرسل النصوص والملاحظات إلى المزوّد الذي تختاره لكتابة الملاحظات والإجابات. يبقى الصوت على هذا الكمبيوتر.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "تعذّر على Yogurt الوصول إلى المزوّد. تحقق من العنوان واتصالك بالإنترنت."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "تعذّر على Yogurt الوصول إلى المزوّد. تحقق من العنوان واتصالك بالإنترنت.",
+  "Transcription": "التفريغ النصي",
+  "Applies from the next meeting.": "يُطبَّق من الاجتماع التالي.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "يُرسل صوت الاجتماع إلى المزوّد الذي تختاره، بضع ثوانٍ في كل مرة، لتفريغه نصيًا.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "يعمل نموذج التفريغ أدناه على هذا الكمبيوتر. لا يغادر الصوت أبدًا.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "أنشئ مفتاحًا على {site}. يحتسب المزوّد تكلفة كل دقيقة صوت."
 }

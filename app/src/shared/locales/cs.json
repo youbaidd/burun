@@ -1120,5 +1120,10 @@
   "The provider didn’t accept this key.": "Poskytovatel tento klíč nepřijal.",
   "This provider has no model by that name.": "Tento poskytovatel nemá model s tímto názvem.",
   "Transcripts and notes are sent to the provider you pick to write notes and answers. Audio stays on this computer.": "Přepisy a poznámky se odesílají zvolenému poskytovateli, který píše poznámky a odpovědi. Zvuk zůstává v tomto počítači.",
-  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt se nemohl spojit s poskytovatelem. Zkontrolujte adresu a připojení k internetu."
+  "Yogurt couldn’t reach the provider. Check the address and your internet connection.": "Yogurt se nemohl spojit s poskytovatelem. Zkontrolujte adresu a připojení k internetu.",
+  "Transcription": "Přepis",
+  "Applies from the next meeting.": "Platí od další schůzky.",
+  "Meeting audio is sent to the provider you pick, a few seconds at a time, to be transcribed.": "Zvuk schůzky se po několika sekundách odesílá zvolenému poskytovateli k přepisu.",
+  "The transcription model below runs on this computer. Audio never leaves it.": "Model přepisu níže běží v tomto počítači. Zvuk ho nikdy neopustí.",
+  "Create one at {site}. The provider bills it for each minute of audio.": "Vytvořte si ho na {site}. Poskytovatel účtuje každou minutu zvuku."
 }

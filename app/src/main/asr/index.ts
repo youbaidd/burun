@@ -16,6 +16,7 @@ import { basename, dirname, join } from 'node:path'
 import { createWhisperServer, parakeetServerPath, recoverer, vadModelPath, whisperServerPath, type WhisperServer } from './server'
 import { clipStart, hearsClip } from './speedCheck'
 import { MissingDictationModel } from '../../shared/dictation'
+import type { CloudSpeech } from './cloudSpeech'
 import { createParakeetReader, createTranscriber, type Line, type Target, type Transcribe } from './transcribe'
 import { engineFor, parakeetCovers } from './parakeet'
 import { meetingWords, respell, whisperPrompt } from '../vocab'
@@ -258,6 +259,8 @@ export function hookTranscription(p: {
   /** where whisper-server keeps its pid, so a later start can clean up after a crash */
   pidFile?: string
   /** for tests; heard(language, chars, locked) says what language a chunk was in */
+  /** an AI provider reads the speech instead of whisper or Parakeet on this computer (asr/cloudSpeech.ts), read at each meeting's start */
+  cloudSpeech?: () => CloudSpeech | undefined
   transcriber?: ((c: Chunk, heard?: (language: string, chars: number, locked?: boolean) => void, o?: { partial?: boolean }) => Promise<Line[]> | Line[]) | undefined
   onStart?: (fn: (m: Meeting) => void) => unknown
   onStop?: (fn: (m: Meeting) => void) => unknown
@@ -332,6 +335,14 @@ export function hookTranscription(p: {
     // fake mode's stand-in is loaded only in fake mode, so it stays out of what real runs load
     // (the fixtures are in English, so with Parakeet there it reads them in either mode)
     else if (isFake()) transcribe = async (c, o) => (await import('./fake')).fakeTranscribe(c, o, promptOf(), whisperLanguage(spokenNow()), engineFor({ parakeet: !!p.parakeet?.(), language: 'en' }).engine)
+    else if (p.cloudSpeech?.()) {
+      const cloud = p.cloudSpeech()!
+      console.info('ASR', `${later ? 'a saved recording' : 'meeting start'}: ${cloud.name} (${cloud.model}) reads both tracks; their audio is sent to it`)
+      const read = createTranscriber({ cloud, url: async () => cloud.baseUrl, onLanguage: (_t, lang, chars, locked) => hear(lang, chars, locked), prompt: promptOf,
+        language: () => options?.language ?? whisperLanguage(spokenNow()), signal: options?.signal })
+      // no quick readings of a line still being spoken: each would be another paid request for the same audio
+      transcribe = async (c, o) => (o?.partial ? [] : read(c, o))
+    }
     else {
       const model = p.modelPath()
       if (model) {
