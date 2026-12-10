@@ -17,9 +17,9 @@ export function modelSize(bytes: number) {
 
 const modelName = (model: LocalModel) => model.id === 'unfinished' ? t('Unfinished downloads') : model.name
 const blockedCopy = (reason: ModelBlock) => ({
-  'in-use': t('Yogurt is using this model, so it can’t be removed.'),
+  'in-use': t('Burun is using this model, so it can’t be removed.'),
   downloading: t('This download needs to finish before you can remove it.'),
-  busy: t('Yogurt is preparing models, so they can’t be removed yet.'),
+  busy: t('Burun is preparing models, so they can’t be removed yet.'),
 })[reason]
 
 export function ModelsSettings() {
@@ -48,7 +48,7 @@ export function ModelsSettings() {
     <ProviderSetting role="speech" />
     <SpeechModelSetting />
     <ProviderSetting role="notes" />
-    {failed && <p role="alert" className="settings-description">{t('Yogurt couldn’t read the model files.')}</p>}
+    {failed && <p role="alert" className="settings-description">{t('Burun couldn’t read the model files.')}</p>}
     <LoadingContent pending={!inventory && !failed} skeleton={<div className="settings-group"><div className="settings-row"><div className="settings-row-copy"><p className="settings-label">{t('Models')}</p><p className="settings-description">{t('Writes summaries and answers questions.')}</p></div></div></div>}>
       {inventory && <div className="settings-group">
         {inventory.models.length ? inventory.models.map(model => {
@@ -86,14 +86,14 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
     try {
       const result = await window.yogurt.models.remove(model.id)
       if (result === 'removed' || result === 'missing') { onRemoved(); return }
-      setError(result === 'failed' ? t('Yogurt couldn’t remove these files.') : blockedCopy(result))
-    } catch { setError(t('Yogurt couldn’t remove these files.')) }
+      setError(result === 'failed' ? t('Burun couldn’t remove these files.') : blockedCopy(result))
+    } catch { setError(t('Burun couldn’t remove these files.')) }
     finally { setBusy(false) }
   }
   return <Modal testId="model-remove-confirm" role="alertdialog" title={t('Remove “{name}”?', { name: modelName(model) })}
     description={model.blocked ? blockedCopy(model.blocked) : model.id === 'unfinished'
       ? t('Your models keep working, and unfinished downloads restart if needed.')
-      : t('Your current models keep working, and Yogurt downloads this one again if needed.')}
+      : t('Your current models keep working, and Burun downloads this one again if needed.')}
     onCancel={onCancel} busy={busy}>
     {error && <InlineError testId="model-remove-error" className="inline-error-in-dialog"><span>{error}</span></InlineError>}
     <div className="modal-actions">
@@ -106,7 +106,7 @@ function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCanc
 /**
  * Which speech model transcribes: Automatic (setup's pick for this computer) or one picked by hand. A whisper model
  * picked by hand can read meetings after they end instead of live, for a model this computer can't keep up with.
- * Saving restarts Yogurt, which downloads the model if it isn't here yet.
+ * Saving restarts Burun, which downloads the model if it isn't here yet.
  */
 function SpeechModelSetting() {
   const id = useId()
@@ -114,7 +114,7 @@ function SpeechModelSetting() {
   const [draft, setDraft] = useState<SpeechChoice>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
-  useEffect(() => { void window.yogurt.models.speech().then(s => { setSpeech(s); setDraft(s.choice) }).catch(() => setError(t('Yogurt couldn’t read the model files.'))) }, [])
+  useEffect(() => { void window.yogurt.models.speech().then(s => { setSpeech(s); setDraft(s.choice) }).catch(() => setError(t('Burun couldn’t read the model files.'))) }, [])
   if (!speech || !draft) return error ? <p role="alert" className="settings-description">{error}</p> : null
   const option = speech.options.find(o => o.id === draft.model)
   // Parakeet only ever reads live: "after the meeting" is for whisper models
@@ -125,9 +125,9 @@ function SpeechModelSetting() {
     try {
       const result = await window.yogurt.models.setSpeech({ model: draft.model, afterMeeting: whisper && draft.afterMeeting })
       if (result === 'recording') setError(t('Stop recording first, then change the transcription model.'))
-      else if (result === 'invalid') setError(t('Yogurt couldn’t save that choice.'))
-      // saved: Yogurt restarts in a moment
-    } catch { setError(t('Yogurt couldn’t save that choice.')) }
+      else if (result === 'invalid') setError(t('Burun couldn’t save that choice.'))
+      // saved: Burun restarts in a moment
+    } catch { setError(t('Burun couldn’t save that choice.')) }
     finally { setBusy(false) }
   }
   return <div className="settings-group settings-speech-model" data-testid="speech-model-setting">
@@ -136,7 +136,7 @@ function SpeechModelSetting() {
         <label htmlFor={id} className="settings-label">{t('Transcription model')}</label>
         <p id={`${id}-description`} className="settings-description">{option
           ? `${t(option.purpose)} ${modelSize(option.bytes)}`
-          : t('Yogurt picks the best model that keeps up on this computer.')}</p>
+          : t('Burun picks the best model that keeps up on this computer.')}</p>
         {speech.active && <p className="settings-description settings-model-size">{t('Transcribing with {file}', { file: speech.active })}</p>}
       </div>
       <span className="settings-select-wrap">
@@ -159,7 +159,7 @@ function SpeechModelSetting() {
     </div>}
     {(changed || error) && <div className="settings-row">
       {error ? <InlineError testId="speech-model-error"><span>{error}</span></InlineError>
-        : <p className="settings-description">{t('Yogurt restarts to switch models, and downloads the new one if needed.')}</p>}
+        : <p className="settings-description">{t('Burun restarts to switch models, and downloads the new one if needed.')}</p>}
       {changed && <button className="workspace-button settings-action" disabled={busy} onClick={() => void save()}>{busy ? t('Saving…') : t('Restart and switch')}</button>}
     </div>}
   </div>
@@ -168,7 +168,7 @@ function SpeechModelSetting() {
 const checkCopy = (c: NotesProviderCheck['result']) => ({
   ok: t('Connected. Pick a model from the list.'),
   key: t('The provider didn’t accept this key.'),
-  network: t('Yogurt couldn’t reach the provider. Check the address and your internet connection.'),
+  network: t('Burun couldn’t reach the provider. Check the address and your internet connection.'),
   other: t('Something went wrong. Try again.'),
 })[c]
 
@@ -176,7 +176,7 @@ const checkCopy = (c: NotesProviderCheck['result']) => ({
  * Who writes notes and answers: the notes model on this computer, or an AI provider picked here (main/cloudNotes.ts):
  * Anthropic, OpenRouter, OpenAI, Groq, Gemini, a server on this computer (Ollama, LM Studio) or any OpenAI-style one.
  * Keys are sealed in the keychain and never shown again. Turning the provider on or off, or picking another, restarts
- * Yogurt; the model, address and key apply at once.
+ * Burun; the model, address and key apply at once.
  */
 function ProviderSetting({ role }: { role: ProviderRole }) {
   const speech = role === 'speech', tid = speech ? 'speech-' : ''
@@ -276,7 +276,7 @@ function ProviderSetting({ role }: { role: ProviderRole }) {
     </div>}
     {(changed || note) && <div className="settings-row">
       {note ? (note.error ? <InlineError testId={`${tid}provider-error`}><span>{note.text}</span></InlineError> : <p className="settings-description" role="status">{note.text}</p>)
-        : <p className="settings-description">{needsKey ? t('Add your API key to use this provider.') : needsUrl ? t('Add the address of your server.') : needsModel ? t('Pick a model to use this provider.') : restart ? t('Yogurt restarts to switch.') : speech ? t('Applies from the next meeting.') : ''}</p>}
+        : <p className="settings-description">{needsKey ? t('Add your API key to use this provider.') : needsUrl ? t('Add the address of your server.') : needsModel ? t('Pick a model to use this provider.') : restart ? t('Burun restarts to switch.') : speech ? t('Applies from the next meeting.') : ''}</p>}
       {changed && <button className="workspace-button settings-action" data-testid={`${tid}provider-save`} disabled={busy || blocked} onClick={() => void save()}>{busy ? t('Saving…') : restart ? t('Restart and switch') : t('Save')}</button>}
     </div>}
   </div>

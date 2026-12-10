@@ -140,8 +140,8 @@ export function DictationSettings() {
         ? <div className="settings-row"><button className="text-action" onClick={() => { void window.yogurt.dictation.pasteExplanation(true).then(setS) }}>{t('Allow pasting')}</button></div>
         : <div className="settings-row dictation-permission" role="group" aria-labelledby="dictation-permission-title" aria-describedby="dictation-permission-why" data-testid="dictation-paste-permission">
         <div className="settings-row-copy">
-          <p className="settings-label" id="dictation-permission-title">{t('Let Yogurt paste for you')}</p>
-          <p className="settings-description" id="dictation-permission-why">{t("To put your words where you're typing, macOS needs to let Yogurt press ⌘V for you. Your words stay on the clipboard either way, so you can paste them with ⌘V. Yogurt skips fields that macOS marks as secure.")}</p>
+          <p className="settings-label" id="dictation-permission-title">{t('Let Burun paste for you')}</p>
+          <p className="settings-description" id="dictation-permission-why">{t("To put your words where you're typing, macOS needs to let Burun press ⌘V for you. Your words stay on the clipboard either way, so you can paste them with ⌘V. Burun skips fields that macOS marks as secure.")}</p>
         </div>
         <div className="dictation-permission-actions">
           <button className="workspace-button primary" data-testid="dictation-allow-paste" onClick={() => { void window.yogurt.dictation.allowPaste().then(() => window.yogurt.dictation.settings()).then(setS) }}>{t('Allow pasting')}</button>

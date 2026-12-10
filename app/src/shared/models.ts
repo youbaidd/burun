@@ -19,13 +19,13 @@ export type RemoveModelResult = 'removed' | 'missing' | 'failed' | ModelBlock
 export type SpeechChoice = { model: string; afterMeeting: boolean }
 export type SpeechModelOption = { id: string; name: string; purpose: string; bytes: number; /** Parakeet reads only live; whisper can read after the meeting */ engine: 'parakeet' | 'whisper' }
 export type SpeechModels = { choice: SpeechChoice; options: SpeechModelOption[]; /** the speech model file transcribing now, by file name */ active?: string }
-/** saved: Yogurt restarts to use it; recording: not while a meeting is recorded; invalid: not a model in this build */
+/** saved: Burun restarts to use it; recording: not while a meeting is recorded; invalid: not a model in this build */
 export type SetSpeechResult = 'saved' | 'recording' | 'invalid'
 
 /** Settings → Models: an AI provider writing notes and answers (main/cloudNotes.ts). Keys themselves never come back. */
 export type NotesProviderSettings = {
   on: boolean
-  /** what this run of Yogurt uses: turning cloud on or off, or another provider, applies after the restart */
+  /** what this run of Burun uses: turning cloud on or off, or another provider, applies after the restart */
   running: { on: boolean; provider: string }
   provider: string
   /** each provider's saved model and address, and whether a key is saved for it */

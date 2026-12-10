@@ -25,19 +25,19 @@ describe('Linux: an installed desktop file gives GNOME the dock icon', () => {
   })
 
   it('from an AppImage: in the menu, launching the AppImage, quoted when its path has spaces', () => {
-    const p = place({ appImage: '/home/me/My Apps/Yogurt.AppImage' })
+    const p = place({ appImage: '/home/me/My Apps/Burun.AppImage' })
     ensureDesktopEntry(p)
     const text = readFileSync(own(p), 'utf8')
-    expect(text).toContain('Exec="/home/me/My Apps/Yogurt.AppImage" %U')
+    expect(text).toContain('Exec="/home/me/My Apps/Burun.AppImage" %U')
     expect(text).not.toContain('NoDisplay')
   })
 
   it('leaves it alone once current, and rewrites it when the AppImage moved', () => {
-    const p = place({ appImage: '/a/Yogurt.AppImage' })
+    const p = place({ appImage: '/a/Burun.AppImage' })
     ensureDesktopEntry(p)
     expect(ensureDesktopEntry(p)).toBe('current')
-    expect(ensureDesktopEntry({ ...p, appImage: '/b/Yogurt.AppImage' })).toBe('written')
-    expect(readFileSync(own(p), 'utf8')).toContain('Exec=/b/Yogurt.AppImage %U')
+    expect(ensureDesktopEntry({ ...p, appImage: '/b/Burun.AppImage' })).toBe('written')
+    expect(readFileSync(own(p), 'utf8')).toContain('Exec=/b/Burun.AppImage %U')
   })
 
   it('never writes over a package\'s own desktop file, in the system folders or the home folder', () => {
@@ -55,9 +55,9 @@ describe('Linux: an installed desktop file gives GNOME the dock icon', () => {
   })
 
   it('escapes the Exec path the way the desktop entry spec asks', () => {
-    expect(execArg('/opt/Yogurt.AppImage')).toBe('/opt/Yogurt.AppImage')
+    expect(execArg('/opt/Burun.AppImage')).toBe('/opt/Burun.AppImage')
     // a literal % is doubled, quoted or not, so it is never read as a field code
-    expect(execArg('/opt/100%/Yogurt')).toBe('/opt/100%%/Yogurt')
+    expect(execArg('/opt/100%/Burun')).toBe('/opt/100%%/Burun')
     expect(execArg('/my apps/50%')).toBe('"/my apps/50%%"')
     // inside the quotes " ` $ \ get a backslash, then every backslash is doubled for the string escape
     expect(execArg('/a "b"/Y')).toBe('"/a \\\\"b\\\\"/Y"')
@@ -68,7 +68,7 @@ describe('Linux: an installed desktop file gives GNOME the dock icon', () => {
   })
 
   it('writes nothing when the path has a line break, which would split the Exec line', () => {
-    for (const appImage of ['/a\nExec=evil/Yogurt.AppImage', '/a\r/Yogurt.AppImage']) {
+    for (const appImage of ['/a\nExec=evil/Burun.AppImage', '/a\r/Burun.AppImage']) {
       const p = place({ appImage })
       expect(ensureDesktopEntry(p)).toBe('skipped')
       expect(existsSync(own(p))).toBe(false)

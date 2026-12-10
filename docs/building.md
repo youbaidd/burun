@@ -1,4 +1,4 @@
-# Build and run Yogurt locally
+# Build and run Burun locally
 
 ## You need
 
@@ -17,11 +17,11 @@ On Linux, clone into a folder whose path has no spaces: Electron's sandbox can't
 ## Run it
 
 ```sh
-git clone https://github.com/FrigadeHQ/yogurt.git
-cd yogurt
+git clone https://github.com/youbaidd/yougurt.git burun
+cd burun
 pnpm install --frozen-lockfile
 pnpm -C app native   # builds the audio, system and transcription helpers (first time, and after they change)
-pnpm dev             # opens Yogurt from source
+pnpm dev             # opens Burun from source
 ```
 
 The first run downloads the AI models, like the installed app.
@@ -45,7 +45,7 @@ pnpm -C app build
 pnpm -C app exec electron-builder --mac   # or --win, --linux, on that platform
 ```
 
-For an Intel Mac, see [Yogurt on an Intel Mac](intel-mac.md).
+For an Intel Mac, see [Burun on an Intel Mac](intel-mac.md).
 
 Installers land in `app/dist/`. They're unsigned unless signing is set up; see `app/scripts/release-mac.sh` for the Mac.
 

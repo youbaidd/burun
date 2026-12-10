@@ -65,7 +65,7 @@ export function DictationPill({ view }: { view: DictationView }) {
   const note = view.state === 'error' ? {
     'microphone-blocked': t('Allow microphone access to dictate.'),
     'microphone-device': t('Check your microphone and try again.'),
-    model: t('Finish speech model setup in Yogurt.'),
+    model: t('Finish speech model setup in Burun.'),
     clipboard: t('Couldn’t copy. Try again.'),
     read: t("Couldn't hear that. Try again."),
   }[view.problem] : undefined
@@ -79,7 +79,7 @@ export function DictationPill({ view }: { view: DictationView }) {
             {view.state !== 'listening' && <LoaderCircle size={14} className="animate-spin motion-reduce:animate-none" />}
           </span>}
       {view.state === 'error' && view.problem === 'microphone-blocked' && <button className="dictation-pill-action" onClick={() => { void window.yogurt.permissions.open('mic') }}>{t('Open Settings')}</button>}
-      {view.state === 'error' && view.problem === 'model' && <button className="dictation-pill-action" onClick={() => window.yogurt.nav.go('')}>{t('Open Yogurt')}</button>}
+      {view.state === 'error' && view.problem === 'model' && <button className="dictation-pill-action" onClick={() => window.yogurt.nav.go('')}>{t('Open Burun')}</button>}
     </div>
   </div>
 }

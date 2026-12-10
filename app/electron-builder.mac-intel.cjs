@@ -24,7 +24,7 @@ module.exports = {
       // and only the Intel build of sherpa-onnx (telling speakers apart)
       '!**/node_modules/sherpa-onnx-{linux,win,darwin-arm64}*/**',
     ],
-    artifactName: 'Yogurt-mac-intel-${arch}.${ext}',
+    artifactName: 'Burun-mac-intel-${arch}.${ext}',
     target: [{ target: 'dmg', arch: ['x64'] }],
     // no Developer ID certificate (CSC_NAME or CSC_LINK): signed ad hoc, so macOS can keep the microphone and call audio
     // permissions for this copy. Ad hoc signatures have no Team ID, so the hardened runtime (needed only for notarizing)

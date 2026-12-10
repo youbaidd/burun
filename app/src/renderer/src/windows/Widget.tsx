@@ -127,7 +127,7 @@ function Recording({ view, time, layout }: RecordingProps) {
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) hover.focus(false) }}
     onMouseMove={e => hover.pointer(e.clientX, e.clientY)}
     onMouseLeave={() => hover.pointer(-1, -1)}
-    aria-label={[t('Recording {title}', { title: view.title }), muted && t('Mic off in Yogurt')].filter(Boolean).join('. ')} title={view.note?.text ?? t('Recording {title}', { title: view.title })}>
+    aria-label={[t('Recording {title}', { title: view.title }), muted && t('Mic off in Burun')].filter(Boolean).join('. ')} title={view.note?.text ?? t('Recording {title}', { title: view.title })}>
     <div className="widget-mic-control" inert={!hover.open}><MicToggle pill id={view.meetingId} state={view.micState} /></div>
     {!micOnly && <div data-testid="widget-preview" className="widget-preview" role="region" aria-label={liveTranscript ? t('Transcript') : t('Recording')} inert={!hover.open} aria-hidden={!hover.open}>
       {feedback.message}
@@ -290,7 +290,7 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
       setBehind(!stick.current)
     }}>
       <div ref={content}>
-      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open Yogurt to try again.") : t('Listening for speech…')}</p>}
+      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open Burun to try again.") : t('Listening for speech…')}</p>}
       {grouped.map((turn, i) => {
         if (notch && i < grouped.length - 2) return null
         const first = turn[0], me = isMine(first)

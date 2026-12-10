@@ -151,7 +151,7 @@ function readZoom(windows: AxWindow[], myNames: string[] = []): CallReading {
           if (name) speaking.push(name)
         }
       }
-      // a row of the participants list: its first text is the name, "(me)" on the person using Yogurt
+      // a row of the participants list: its first text is the name, "(me)" on the person using Burun
       if (ROW.has(n.r) && up.some((a) => OUTLINE.has(a.r) && LISTS.has(low(a.d ?? a.t ?? '')))) {
         // the waiting room and the group rows ("Waiting Room (1)", "In the Meeting (2)") are no one in the call:
         // counted, a call of two read as four for its first minute (#230)

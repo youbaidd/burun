@@ -57,7 +57,7 @@ export function explainOpenAI(e: unknown, name: string): NotesProviderError | un
   if (e instanceof OpenAI.AuthenticationError || e instanceof OpenAI.PermissionDeniedError) return new NotesProviderError(`${name} didn’t accept the API key. Check it in Settings → Storage & backup.`, 'key')
   if (e instanceof OpenAI.NotFoundError) return new NotesProviderError(`${name} has no model by that name. Pick another in Settings → Storage & backup.`, 'model')
   if (e instanceof OpenAI.RateLimitError) return new NotesProviderError(`${name} is busy or the account’s limit was reached. Try again in a minute.`, 'limit')
-  if (e instanceof OpenAI.APIConnectionError) return new NotesProviderError(`Yogurt couldn’t reach ${name}. Check the address and your internet connection.`, 'network')
+  if (e instanceof OpenAI.APIConnectionError) return new NotesProviderError(`Burun couldn’t reach ${name}. Check the address and your internet connection.`, 'network')
   if (e instanceof OpenAI.APIError) return new NotesProviderError(`${name} returned an error (${e.status ?? 'unknown'}).`, 'other')
   return e
 }

@@ -53,7 +53,7 @@ export const providersFor = (role: ProviderRole): ProviderPreset[] => (role === 
 /** the provider by id, among those for the role: the first one (Anthropic for notes, OpenRouter for speech) if none */
 export const providerOf = (id: unknown, role: ProviderRole = 'notes'): ProviderPreset => providersFor(role).find((p) => p.id === id) ?? providersFor(role)[0]
 
-/** an address a provider can be reached at: http(s) only, so a typed address can't point Yogurt at a file */
+/** an address a provider can be reached at: http(s) only, so a typed address can't point Burun at a file */
 export function validBaseUrl(v: unknown): string | undefined {
   if (typeof v !== 'string') return undefined
   try {

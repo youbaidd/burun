@@ -76,7 +76,7 @@ describe('keepFrontMatter', () => {
     const kept = keepFrontMatter('---\nproject: Atlas\nyogurt-id: m1\nstatus: draft\n---\n\n# Old\n', generated)
     expect(kept).toBe('---\nyogurt-id: m1\nproject: Atlas\nstatus: draft\n---\n\n# Roadmap\n')
   })
-  it('the folders in the file are Yogurt’s too: the generated ones take their place', () => {
+  it('the folders in the file are Burun’s too: the generated ones take their place', () => {
     const kept = keepFrontMatter('---\nyogurt-id: m1\nfolders:\n  - "Old"\n  - "Older"\nstatus: draft\n---\n\n# Old\n', '---\nyogurt-id: m1\nfolders:\n  - "New"\n---\n\n# Roadmap\n')
     expect(kept).toBe('---\nyogurt-id: m1\nfolders:\n  - "New"\nstatus: draft\n---\n\n# Roadmap\n')
     expect(keepFrontMatter('---\nfolders: [Old]\nyogurt-id: m1\ntags:\n  - work\n---\n\n# Old\n', generated)).toBe('---\nyogurt-id: m1\ntags:\n  - work\n---\n\n# Roadmap\n')
@@ -403,7 +403,7 @@ describe('createAutoExporter', () => {
       expect(note('2026-03-07 0905 Daily.md')).toContain('(2026-03-07%200905%20Daily%20-%20me.m4a)')
     })
 
-    it('keeps the copy and its link after the recording is deleted in Yogurt, or the option is turned off', async () => {
+    it('keeps the copy and its link after the recording is deleted in Burun, or the option is turned off', async () => {
       const x = make(); x.start()
       const m = add('Sync'); record(m.id, 'me', 'my voice'); await settle(x)
       rmSync(join(recordings!, m.id), { recursive: true })

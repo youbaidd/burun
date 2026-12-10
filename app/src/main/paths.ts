@@ -1,10 +1,21 @@
 // a default import, so plain Node (local recording checks) can load this file too
 import electron from 'electron'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, renameSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 
-/** One profile folder however Yogurt is started (dev, packaged): ~/Library/Application Support/Yogurt. YOGURT_USER_DATA uses a separate one (tests) */
-export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? join(electron.app.getPath('appData'), 'Yogurt')
+/** One profile folder however Burun is started (dev, packaged): ~/Library/Application Support/Burun. YOGURT_USER_DATA uses a separate one (tests) */
+export const userDataDir = (): string => process.env.YOGURT_USER_DATA ?? join(electron.app.getPath('appData'), 'Burun')
+
+/**
+ * Burun was called Yogurt: its first start moves the old profile (meetings, notes, settings, downloaded models) to
+ * the new name, once, when there is no Burun profile yet. A test's own profile (YOGURT_USER_DATA) is left alone.
+ */
+export function moveOldProfile(appData: string, env: NodeJS.ProcessEnv = process.env): 'moved' | 'none' | 'failed' {
+  if (env.YOGURT_USER_DATA) return 'none'
+  const from = join(appData, 'Yogurt'), to = join(appData, 'Burun')
+  if (existsSync(to) || !existsSync(from)) return 'none'
+  try { renameSync(from, to); return 'moved' } catch { return 'failed' }
+}
 
 /**
  * Where the downloaded models live (5 to 12 GB): YOGURT_MODELS_DIR, else the folder the Windows installer asked for

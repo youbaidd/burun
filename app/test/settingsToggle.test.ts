@@ -117,7 +117,7 @@ it('explains that words stay on the clipboard with either Accessibility choice',
   const settings = host(DictationSettings, [{ on: true, available: true, canPaste: false, playSounds: true, shortcut: 'F8' }, []])
   const card = elements(settings()).find(e => e.props.id === 'dictation-permission-why')
   expect(card?.props.children).toContain('Your words stay on the clipboard either way')
-  expect(card?.props.children).toContain('Yogurt skips fields that macOS marks as secure.')
+  expect(card?.props.children).toContain('Burun skips fields that macOS marks as secure.')
 })
 
 it('keeps the Fn permission hint in the layout when focus moves to another setting', () => {

@@ -37,9 +37,9 @@ export function NextMeetingSetting({ visible, on, onChange }: { visible: boolean
     <div className="settings-row-copy">
       <label htmlFor="settings-next-meeting" className="settings-label">{t('Show the next meeting')}</label>
       <p id="next-meeting-description" className="settings-description">{osWords({
-        mac: t('Beside the Yogurt icon in the menu bar.'),
-        windows: t('In the tooltip of the Yogurt icon in the notification area.'),
-        linux: t('In the tooltip of the Yogurt icon in the tray.'),
+        mac: t('Beside the Burun icon in the menu bar.'),
+        windows: t('In the tooltip of the Burun icon in the notification area.'),
+        linux: t('In the tooltip of the Burun icon in the tray.'),
       })}</p>
     </div>
     <SettingsToggle id="settings-next-meeting" role="switch" aria-checked={on} aria-describedby="next-meeting-description" onClick={() => onChange(!on)} className="settings-toggle">
@@ -50,8 +50,8 @@ export function NextMeetingSetting({ visible, on, onChange }: { visible: boolean
 
 const THEMES = () => [['system', osWords({ mac: t('Match my Mac'), windows: t('Match Windows'), linux: t('Match my system') })], ['light', t('Light')], ['dark', t('Dark')]] as const
 // each computer's own words for starting at login and its icon's place: the menu bar, the notification area, the tray
-const loginLabel = () => osWords({ mac: t('Open Yogurt when your Mac starts'), windows: t('Open Yogurt when Windows starts'), linux: t('Open Yogurt when you log in') })
-const trayLabel = () => window.yogurt.os === 'win32' ? t('Show Yogurt in the notification area') : t('Show Yogurt in the tray')
+const loginLabel = () => osWords({ mac: t('Open Burun when your Mac starts'), windows: t('Open Burun when Windows starts'), linux: t('Open Burun when you log in') })
+const trayLabel = () => window.yogurt.os === 'win32' ? t('Show Burun in the notification area') : t('Show Burun in the tray')
 
 const settingsRetried = new EventTarget()
 
@@ -157,7 +157,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
     setPrefs(await window.yogurt.settings.get())
   }
 
-  const permissions = (kinds: PermissionKind[], heading = t('What Yogurt can use')) => {
+  const permissions = (kinds: PermissionKind[], heading = t('What Burun can use')) => {
     const supported = supportedKinds(window.yogurt.capabilities).filter(k => kinds.includes(k))
     return supported.length > 0 && <>
       <h2 className="settings-section-heading">{heading}</h2>
@@ -169,8 +169,8 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
   const detectionOff = prefs?.detectMeetingsAutomatically === false
   const transcriptionTiming = prefs?.transcriptionTiming ?? 'live'
   const summaryTiming = prefs?.summaryTiming ?? 'after-call'
-  const transcriptionDescription = transcriptionTiming === 'live' ? t('Yogurt transcribes while you record.') : transcriptionTiming === 'after-call' ? t('Yogurt transcribes after you stop recording.') : t('You can transcribe each call when you are ready.')
-  const summaryDescription = summaryTiming === 'after-call' ? t('Yogurt writes a summary when the transcript is ready.') : t('You can generate each summary when you are ready.')
+  const transcriptionDescription = transcriptionTiming === 'live' ? t('Burun transcribes while you record.') : transcriptionTiming === 'after-call' ? t('Burun transcribes after you stop recording.') : t('You can transcribe each call when you are ready.')
+  const summaryDescription = summaryTiming === 'after-call' ? t('Burun writes a summary when the transcript is ready.') : t('You can generate each summary when you are ready.')
   const detectionOffText = t('Automatic meeting detection is off.')
   const heading = useRef<HTMLHeadingElement>(null)
   const previousPage = useRef(focus)
@@ -212,7 +212,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             <div className="settings-row">
               <div className="settings-row-copy">
                 <p className="settings-label">{loginLabel()}</p>
-                <p className="settings-description">{t('Closing the window keeps Yogurt running.')}</p>
+                <p className="settings-description">{t('Closing the window keeps Burun running.')}</p>
               </div>
               <SettingsToggle data-testid="login-toggle" disabled={!prefs} role="switch" aria-checked={!!prefs?.openAtLogin} aria-label={loginLabel()} onClick={login}
                 className="settings-toggle">
@@ -220,7 +220,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               </SettingsToggle>
             </div>
             {onMac() ? <div className="settings-row">
-              <label htmlFor="settings-visibility" className="settings-label settings-row-copy truncate">{t('Show Yogurt in')}</label>
+              <label htmlFor="settings-visibility" className="settings-label settings-row-copy truncate">{t('Show Burun in')}</label>
               <span className="settings-select-wrap">
                 <select id="settings-visibility" data-testid="settings-visibility" value={prefs?.appVisibility ?? 'both'} disabled={!prefs}
                   onChange={(e) => void visibility(e.target.value as AppVisibility)} className="settings-select">
@@ -243,7 +243,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               <div className="settings-row-copy">
                 <label htmlFor="recording-indicator" className="settings-label">{t('Background recording indicator')}</label>
                 <p id="recording-indicator-description" className="settings-description">
-                  {onMac() && prefs?.showInMenuBar === false ? t('Show Yogurt in the menu bar to turn this off.') : t('Appears while you record with Yogurt in the background.')}
+                  {onMac() && prefs?.showInMenuBar === false ? t('Show Burun in the menu bar to turn this off.') : t('Appears while you record with Burun in the background.')}
                   {onMac() && (prefs?.notchAvailable || prefs?.recordingIndicator === 'notch') && ` ${t('The Notch option uses your MacBook’s built-in screen.')}`}
                 </p>
               </div>
@@ -324,7 +324,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             <div className="settings-row">
               <div className="settings-row-copy">
                 <label htmlFor="settings-name" className="settings-label">{t('Your name')}</label>
-                <p className="settings-description">{t('Yogurt uses your name to identify you in calls.')}</p>
+                <p className="settings-description">{t('Burun uses your name to identify you in calls.')}</p>
               </div>
               <input id="settings-name" data-testid="settings-name" disabled={general.busy('settings-name-retry')} value={name} maxLength={80} autoComplete="name" spellCheck={false}
                 onChange={(e) => setName(e.target.value)} onBlur={saveName} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
@@ -342,7 +342,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
           <div className="settings-group">
             <div className="settings-row">
               <div className="settings-row-copy">
-                <label htmlFor="recording-credit" className="settings-label">{t('Add “{credit}”', { credit: t('Recorded with {app}', { app: 'Yogurt' }) })}</label>
+                <label htmlFor="recording-credit" className="settings-label">{t('Add “{credit}”', { credit: t('Recorded with {app}', { app: 'Burun' }) })}</label>
                 <p id="recording-credit-description" className="settings-description">{t('On copied summaries and saved Markdown files.')}</p>
               </div>
               <SettingsToggle id="recording-credit" role="switch" aria-checked={prefs?.includeRecordingCredit ?? true} aria-describedby="recording-credit-description"
@@ -397,7 +397,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
           <ImportSettings reveal={focus === 'import' && storageReady && !!perms} />
           <Backup onImported={() => { void window.yogurt.settings.get().then(setPrefs) }} />
           <p className="settings-privacy">{t("Meetings you remove stay in the Trash for {count} days, then they're deleted for good.", { count: TRASH_DAYS })}</p>
-          <p className="settings-privacy"><Lock size={12} aria-hidden="true" />{t('Yogurt stores your meetings, notes and audio on this computer.')}</p>
+          <p className="settings-privacy"><Lock size={12} aria-hidden="true" />{t('Burun stores your meetings, notes and audio on this computer.')}</p>
         </>)}
         {page('beta', () => <>
           <p data-testid="settings-beta-intro" className="settings-description settings-beta-intro">{t('Try things we’re still working on. They may change or have rough edges.')}</p>
@@ -462,7 +462,7 @@ function NotesModel({ reveal = false }: { reveal?: boolean }) {
         : t("More detailed, accurate notes. Replaces the current model, so you don't keep both.")}</p>
       {setup.notesRestoreFraction !== undefined && <p className="settings-description">{t('The larger model keeps running summaries and Ask until then, and is removed after.')}</p>}
       {setup.notesUpgradeError && <p className="settings-description">{setup.notesUpgradeError}</p>}
-      {failed && <p role="alert" className="settings-description">{t("Yogurt couldn't change the notes model.")}</p>}
+      {failed && <p role="alert" className="settings-description">{t("Burun couldn't change the notes model.")}</p>}
     </div>
     <button data-testid="settings-notes-model-action" className="workspace-button settings-action" aria-busy={busy || setup.notesUpgradeChanging} disabled={busy || setup.notesUpgradeChanging} onClick={() => void act()}>
       {setup.notesUpgradeInstalled ? (busy || setup.notesUpgradeChanging ? t('Removing…') : t('Remove')) : downloading ? t('Skip') : t('Download ({size} GB)', { size: notesUpgradeSize(setup.notesUpgradeBytes) })}
@@ -477,7 +477,7 @@ function AppLanguage({ language, systemLocale, onChange }: { language: string; s
     <div className="settings-row">
       <div className="settings-row-copy">
         <label htmlFor="settings-app-language" className="settings-label">{t('App language')}</label>
-        <p className="settings-description">{t("This changes the language of Yogurt's menus and buttons.")}</p>
+        <p className="settings-description">{t("This changes the language of Burun's menus and buttons.")}</p>
       </div>
       <span className="settings-select-wrap">
       <select id="settings-app-language" data-testid="settings-app-language" value={language} onChange={e => onChange(e.target.value)} className="settings-select">
@@ -545,8 +545,8 @@ function Backup({ onImported }: { onImported(): void }) {
     if (r.ok) { onImported(); setSaid({ kind: 'imported', added: r.added, skipped: r.skipped }); return }
     const text = {
       cancelled: '', recording: t('You can import once the recording stops.'),
-      newer: t('This backup is from a newer Yogurt. Update Yogurt, then try again.'),
-      invalid: t("That file isn't a Yogurt backup."),
+      newer: t('This backup is from a newer Burun. Update Burun, then try again.'),
+      invalid: t("That file isn't a Burun backup."),
       failed: t("Couldn't import that backup. Try again."),
     }[r.error]
     if (text) setSaid({ kind: 'error', text })
@@ -719,7 +719,7 @@ function AiApps() {
   )
 }
 
-/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Yogurt once a new version is ready */
+/** the version, and in a build that updates itself: the switch, what it's doing, Check now, and Restart Burun once a new version is ready */
 function Updates() {
   const [status, setStatus] = useState<UpdateStatus>()
   const [blocked, setBlocked] = useState(false)
@@ -732,7 +732,7 @@ function Updates() {
   const restart = () => void window.yogurt.updates.restart().then((ok) => setBlocked(!ok))
   const said = status?.available ? {
     idle: '', latest: t('Up to date'), checking: t('Checking for updates…'), error: t("Couldn't check for updates."),
-    downloading: t('Downloading version {version}…', { version: status.next ?? '' }), ready: t('Yogurt {version} is ready', { version: status.next ?? '' }),
+    downloading: t('Downloading version {version}…', { version: status.next ?? '' }), ready: t('Burun {version} is ready', { version: status.next ?? '' }),
   }[status.state] : ''
   return (
     <>
@@ -741,10 +741,10 @@ function Updates() {
         {status?.available &&
           <div className="settings-row">
             <div className="settings-row-copy">
-              <p className="settings-label">{t('Update Yogurt automatically')}</p>
+              <p className="settings-label">{t('Update Burun automatically')}</p>
               <p className="settings-description">{t('New versions download in the background and install when you quit.')}</p>
             </div>
-            <SettingsToggle data-testid="updates-toggle" role="switch" aria-checked={status.on} aria-label={t('Update Yogurt automatically')} onClick={toggle} className="settings-toggle">
+            <SettingsToggle data-testid="updates-toggle" role="switch" aria-checked={status.on} aria-label={t('Update Burun automatically')} onClick={toggle} className="settings-toggle">
               <span className="settings-toggle-knob" />
             </SettingsToggle>
           </div>}
@@ -756,7 +756,7 @@ function Updates() {
             {blocked && <p className="settings-description">{t('You can restart once the recording stops.')}</p>}
           </div>
           {status?.state === 'ready' &&
-            <button data-settings-item data-testid="updates-restart" onClick={restart} className="workspace-button settings-action primary">{t('Restart Yogurt')}</button>}
+            <button data-settings-item data-testid="updates-restart" onClick={restart} className="workspace-button settings-action primary">{t('Restart Burun')}</button>}
           {status?.available && status.on && (status.state === 'idle' || status.state === 'latest' || status.state === 'error') &&
             <button data-settings-item data-testid="updates-check" onClick={() => void window.yogurt.updates.check()} className="workspace-button settings-action">{status.state === 'error' ? t('Try again') : t('Check now')}</button>}
         </div>

@@ -261,7 +261,7 @@ describe('a dictation', () => {
     expect(d.save).toHaveBeenCalledWith('Yeah.', 2000)
   })
 
-  // Yogurt's own start beep reached the mic and lifted the meter as if the person had spoken (Eric, 12-07)
+  // Burun's own start beep reached the mic and lifted the meter as if the person had spoken (Eric, 12-07)
   it('says when a dictation starts and ends, once each, so model work can wait meanwhile', async () => {
     const { d } = make()
     const active = vi.fn()
@@ -273,7 +273,7 @@ describe('a dictation', () => {
     expect(active.mock.calls).toEqual([[true], [false], [true], [false]])
   })
 
-  it('the meter stays flat for Yogurt\'s own start sound, and moves again right after it', () => {
+  it('the meter stays flat for Burun\'s own start sound, and moves again right after it', () => {
     const { d, s } = make()
     const signal = s.press()!
     s.startCueRequested(5000, signal)

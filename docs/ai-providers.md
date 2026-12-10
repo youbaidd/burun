@@ -1,6 +1,6 @@
 # AI providers for transcription, notes and answers
 
-Yogurt transcribes meetings and writes notes, summaries, titles and Ask answers with models on your computer. On a
+Burun transcribes meetings and writes notes, summaries, titles and Ask answers with models on your computer. On a
 slower computer, or if you'd rather pick the models yourself, AI providers can do either or both instead.
 
 ## Notes and answers
@@ -21,17 +21,17 @@ provider you pick; meaning search stays on your computer.
 
 1. Pick **AI provider**, then the provider.
 2. Paste its API key (for Ollama, LM Studio and Custom, check the address instead).
-3. Press **Test**. Yogurt asks the provider for its models, which uses no tokens, and lists them in **Model**.
+3. Press **Test**. Burun asks the provider for its models, which uses no tokens, and lists them in **Model**.
 4. Pick a model and press **Restart and switch**. You can't switch while recording.
 
-Turning the provider on or off, or picking another provider, restarts Yogurt. A different model, address or key
+Turning the provider on or off, or picking another provider, restarts Burun. A different model, address or key
 applies at once. Each provider keeps its own model, address and key, so switching back finds them. Keys are sealed with
 the computer's keychain and are never shown again.
 
 ## Transcription
 
 An AI provider can transcribe meetings too: **Settings → Storage & backup → Models → Transcription → AI provider**.
-During a meeting Yogurt cuts the audio at pauses, as it does for whisper on your computer, and sends each piece (a few
+During a meeting Burun cuts the audio at pauses, as it does for whisper on your computer, and sends each piece (a few
 seconds long) to the provider, so the transcript keeps up live without using your processor.
 
 | Provider | Model offered first | Notes |
@@ -47,11 +47,11 @@ model.
 
 - **Privacy.** The meeting's audio is sent to the provider, a few seconds at a time, with the names of the meeting's
   attendees to help spell them. The recording itself stays on your computer.
-- **No quick previews.** On your computer, Yogurt reads a line quickly while it is still being spoken. With a provider
+- **No quick previews.** On your computer, Burun reads a line quickly while it is still being spoken. With a provider
   each reading would be paid for, so a line appears once its sentence ends.
 - **When the provider can't be reached** or is busy, a piece is tried again twice. A refused key or a model the
   provider doesn't have shows as a transcription error; the recording is kept either way.
-- **Models still download.** Yogurt still downloads its speech models at setup, so it can fall back to them. Skipping
+- **Models still download.** Burun still downloads its speech models at setup, so it can fall back to them. Skipping
   them when a provider is set is planned.
 
 The choice is stored in `settings.json` as `speechEngine` (`cloud`), `speechProvider` and `speechProviderModels`. The

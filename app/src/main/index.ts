@@ -33,7 +33,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { isFake, modelsFolder, userDataDir } from './paths'
+import { isFake, modelsFolder, moveOldProfile, userDataDir } from './paths'
 import { ensureDesktopEntry } from './linuxDesktopEntry'
 import { logToFile } from './log'
 import { beginReminderOnboarding, meetingRemindersSetting, detectsMeetings, includesRecordingCredit, tellsSpeakersApart, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, migrateVisibility, visibilityOf, summaryLanguageSetting } from './settings'
@@ -133,9 +133,11 @@ import type { RecordingIndicator, NoteSaveResult, StartResult } from '../shared/
 // the transcript's player streams each meeting's audio from here; seeking needs stream support (before ready)
 protocol.registerSchemesAsPrivileged([{ scheme: AUDIO_SCHEME, privileges: { standard: true, secure: true, stream: true } }])
 
-app.setName('Yogurt')
+app.setName('Burun')
 // Windows shows notifications only for an app with this id (the installer's shortcut carries the same one, electron-builder appId)
-if (process.platform === 'win32') app.setAppUserModelId('so.yogurt.app')
+if (process.platform === 'win32') app.setAppUserModelId('com.youbaidd.burun')
+// Burun was called Yogurt: its profile moves to the new name once (logged below, once the log is open)
+const profileMove = moveOldProfile(app.getPath('appData'))
 app.setPath('userData', userDataDir())
 // before anything goes online: a company's own HTTPS certificate, installed in the system, is trusted too (#115)
 const systemCerts = trustSystemCertificates()
@@ -143,6 +145,8 @@ const systemCerts = trustSystemCertificates()
 if (!isFake()) for (const [name, value] of Object.entries(proxySwitches(process.env))) app.commandLine.appendSwitch(name, value)
 mkdirSync(userDataDir(), { recursive: true })
 logToFile(join(userDataDir(), 'logs', 'main.log'))
+if (profileMove === 'moved') console.info('APP moved the Yogurt profile to Burun: API keys saved before need entering again (the keychain item has the old name)')
+if (profileMove === 'failed') console.warn('APP could not move the Yogurt profile to Burun: starting with a new one')
 hookRendererErrors()
 // logged, never a dialog: one bad message or a failed promise must not stop a recording
 process.on('unhandledRejection', (err) => console.error('unhandled rejection', err))
@@ -151,7 +155,7 @@ process.on('uncaughtException', (err) => console.error('uncaught exception', err
 // Linux on Wayland: once more through XWayland, so the widget and the card can float (display.ts)
 const x11 = x11Relaunch(process.platform, process.argv, process.env, process.execPath)
 /**
- * One Yogurt at a time: a second launch hands its arguments to the running one (second-instance) and quits. It does
+ * One Burun at a time: a second launch hands its arguments to the running one (second-instance) and quits. It does
  * nothing else on the way out (#156: an AI app's --hidden start ran the whole start-up, and wrote its own mcp.pipe).
  */
 const primary = !x11 && app.requestSingleInstanceLock()
@@ -168,13 +172,13 @@ let updateMainMenu = () => {}
 let menuBar: ReturnType<typeof createTray> | undefined
 /** test runs: no window on screen, never takes focus from what the person is doing */
 const BACKGROUND = process.env.YOGURT_BACKGROUND === '1'
-/** how this Yogurt started (#147): an AI app's start waits quietly, with no call watching, until the person opens it */
+/** how this Burun started (#147): an AI app's start waits quietly, with no call watching, until the person opens it */
 let quietStart: ReturnType<typeof createQuietStart> | undefined
-/** work a quiet Yogurt waits for before quitting by itself (set once notes and setup exist) */
+/** work a quiet Burun waits for before quitting by itself (set once notes and setup exist) */
 let busyNow = () => !!activeMeeting()
-/** Linux: the program that started Yogurt (an older yogurt-mcp passed only --hidden); elsewhere it costs a process to ask */
+/** Linux: the program that started Burun (an older yogurt-mcp passed only --hidden); elsewhere it costs a process to ask */
 const parentName = () => { if (process.platform !== 'linux') return undefined; try { return readFileSync(`/proc/${process.ppid}/comm`, 'utf8').trim() } catch { return undefined } }
-// an AI app's yogurt-mcp or the login item starting Yogurt while it was still opening (--hidden) brings no window forward
+// an AI app's yogurt-mcp or the login item starting Burun while it was still opening (--hidden) brings no window forward
 app.on('second-instance', (_e, argv) => {
   if (!app.isReady()) return
   const why: StartReason = startReason({ argv, env: {} })
@@ -208,7 +212,7 @@ function createWindow() {
   const place = placeWindow(remember ? loadWindowState(stateFile) : null, screen.getAllDisplays().map((d) => d.workArea), { width: 1100, height: 760, minWidth: 720, minHeight: 520 })
   win = new BrowserWindow({
     x: place.x, y: place.y, width: place.width, height: place.height, minWidth: 720, minHeight: 520,
-    title: 'Yogurt',
+    title: 'Burun',
     // Linux takes the dock and Alt+Tab icon from the window itself when no installed .desktop file claims it
     // (an AppImage, or pnpm dev); without one the desktop shows a generic gear
     ...(process.platform === 'linux' ? { icon: linuxWindowIcon() } : {}),
@@ -309,7 +313,7 @@ const wantsWhisper = (): boolean => {
   const s = loadSettings(join(userDataDir(), 'settings.json'))
   return s.asrWhisperWanted === true || needsWhisper(spokenSetting(s), localeOf(s, systemLocale()))
 }
-/** the speech program being timed keeps its pid here: one left running when Yogurt quit mid-timing is ended at the next start */
+/** the speech program being timed keeps its pid here: one left running when Burun quit mid-timing is ended at the next start */
 const timingPid = () => join(userDataDir(), 'speech-timing.pid')
 /** what the speed check found (Windows and Linux) */
 const speedFile = () => join(userDataDir(), 'speech-speed.json')
@@ -367,7 +371,7 @@ function goTo(next: string, resume = false) {
   if (!win) createWindow()
   win?.webContents.send('nav:go', route, resumeRequested)
   presented++
-  // The card and widget never take focus, so their explicit navigation brings Yogurt forward.
+  // The card and widget never take focus, so their explicit navigation brings Burun forward.
   presentMain(true)
 }
 /** how many times the window was asked to come forward (tests run it hidden, so they check this) */
@@ -378,9 +382,9 @@ let refreshCalendarConsumers = () => {}
 /** a call is on (recording or not): the corner never offers Restart then */
 /** fake mode: the System Settings panes the permission steps and Settings would have opened */
 const systemSettings: string[] = []
-/** fake mode: how many times Yogurt would have quit and opened again for a permission */
+/** fake mode: how many times Burun would have quit and opened again for a permission */
 let relaunched = 0
-/** fake mode: how many times Yogurt would have restarted to install a new version */
+/** fake mode: how many times Burun would have restarted to install a new version */
 let updateRestarts = 0
 
 async function readCalendar(...range: Parameters<typeof upcoming>): Promise<CalEvent[]> {
@@ -653,7 +657,7 @@ function startDetection(refreshCalendarLinks: () => void) {
   })
   recordingControls = { start: startNotes, pause: pauseRecording }
   ipcMain.handle('meetings:retry-stop-save', (_e, id: unknown) => isId(id) && retryStopSave(id))
-  // the menu bar: open, new note or stop, quit; Yogurt stays there with its window closed
+  // the menu bar: open, new note or stop, quit; Burun stays there with its window closed
   const tray = createTray({
     show: !BACKGROUND, visible: visibility.showInMenuBar, showNextMeeting: preferences.showNextMeeting,
     recordingIndicatorVisible: () => recordingIndicator !== 'off',
@@ -686,7 +690,7 @@ function startDetection(refreshCalendarLinks: () => void) {
     widget.visibilityChanged()
     tray.refresh()
   }
-  // cheap, and only while Yogurt runs; more often while recording, so the end of a quiet call is noticed promptly
+  // cheap, and only while Burun runs; more often while recording, so the end of a quiet call is noticed promptly
   let timer: NodeJS.Timeout | undefined
   const watchLoop = () => { timer = setTimeout(() => { void quietStart!.detect(() => watcher.tick()).catch((e) => console.error('detect failed', e)).finally(watchLoop) }, watchEveryMs(!!activeMeeting())) }
   watchLoop()
@@ -731,11 +735,11 @@ function startDetection(refreshCalendarLinks: () => void) {
 app.whenReady().then(() => {
   if (!primary) return
   console.info('APP', `trusting ${systemCerts} certificates from the system on top of the built-in ones`)
-  // #147: which start this was (login, an AI app, an update, the person), so a log says what opened Yogurt
+  // #147: which start this was (login, an AI app, an update, the person), so a log says what opened Burun
   const started = startReason({ argv: process.argv, env: process.env, parent: parentName(), openedAtLogin: openedAtLogin() })
   console.info('APP', `started by=${started} args=${startArgs(process.argv)}`)
-  // #147: the person quit Yogurt, so an AI app (an older yogurt-mcp) doesn't start it until they open it themselves
-  if (startedAfterQuit(userDataDir(), started)) { console.info('APP the person quit Yogurt: not starting for an AI app'); app.quit(); return }
+  // #147: the person quit Burun, so an AI app (an older yogurt-mcp) doesn't start it until they open it themselves
+  if (startedAfterQuit(userDataDir(), started)) { console.info('APP the person quit Burun: not starting for an AI app'); app.quit(); return }
   app.on('will-quit', () => quitting(userDataDir()))
   quietStart = createQuietStart({ reason: started, quit: () => app.quit(), busy: () => busyNow() })
   // Local Electron launches need the same Dock icon as the packaged application.
@@ -758,7 +762,7 @@ app.whenReady().then(() => {
   nativeTheme.themeSource = settings.theme ?? 'system'
   setLanguage(localeOf(settings, systemLocale()))
   updateMainMenu = installAppMenu(() => win, showMain, process.platform, () => goTo('/settings'))
-  // the interface language's generic titles, so one Yogurt gave in that language is known as generic
+  // the interface language's generic titles, so one Burun gave in that language is known as generic
   const generic = () => setGenericTitles({ meeting: t('Meeting'), appCall: t('{app} call', { app: '\u0000' }) })
   generic()
   onLanguage(generic)
@@ -769,7 +773,7 @@ app.whenReady().then(() => {
     updateWidgetVisibility()
     if (availabilityChanged) win?.webContents.send('settings:notch-available', !!notch)
   })
-  // a moved or reinstalled Yogurt loses its login item: put it back if the person wanted it
+  // a moved or reinstalled Burun loses its login item: put it back if the person wanted it
   if (!isFake()) syncLoginItem(settings.openAtLogin)
   // Windows and Linux: the calendar is a pasted private calendar address, kept sealed with the system keychain
   // a Mac: the same links, next to its own calendars (Settings → Calendars → Add a calendar link)
@@ -966,13 +970,13 @@ app.whenReady().then(() => {
   const smallMac = isFake() ? process.env.YOGURT_FAKE_SMALL_MAC === '1' : isSmallMac(os.totalmem())
   const memory = notesMemory(smallMac)
   // Settings → Models: an AI provider (Anthropic, OpenRouter, Ollama, …) writes notes and answers instead of the notes
-  // model on this computer. Turning it on or off, or picking another provider, restarts Yogurt; the model, address and
+  // model on this computer. Turning it on or off, or picking another provider, restarts Burun; the model, address and
   // key apply at once. The embedding model for meaning search stays here. Keys are sealed with the keychain.
   const startChoice = readCloudChoice(saved)
   const cloudOn = !isFake() && startChoice.on
   const cloudConfig = (providerId = startChoice.provider.id, key?: string, url?: string): CloudConfig => {
     const c = readCloudChoice(loadSettings(settingsFile), providerId)
-    return { provider: c.provider, model: c.model, baseUrl: (c.provider.editableUrl ? validBaseUrl(url) : undefined) ?? c.baseUrl, apiKey: key ?? (c.sealedKey ? openSecret(c.sealedKey) : undefined) }
+    return { provider: c.provider, model: c.model, baseUrl: (c.provider.editableUrl ? validBaseUrl(url) : undefined) ?? c.baseUrl, apiKey: key ?? (c.sealedKey ? openSealed(c.sealedKey) : undefined) }
   }
   if (cloudOn) console.info('NOTES', `${startChoice.provider.name} writes notes and answers (${startChoice.model || 'no model picked'}); meaning search stays on this computer`)
   const notesReady = () => cloudOn || !!setup.notesPath()
@@ -993,7 +997,7 @@ app.whenReady().then(() => {
       saved: Object.fromEntries(providersFor(role).map(p => { const x = readCloudChoice(s, p.id, role); return [p.id, { model: x.model, ...(x.baseUrl ? { baseUrl: x.baseUrl } : {}), hasKey: !!x.sealedKey }] })),
     }
   })
-  // saves the choice, and a new key sealed. Notes: cloud on or off, or another provider, restarts Yogurt.
+  // saves the choice, and a new key sealed. Notes: cloud on or off, or another provider, restarts Burun.
   // Transcription: applies from the next meeting.
   ipcMain.handle('provider:set', (event, v: unknown) => {
     if (event.sender !== win?.webContents || !v || typeof v !== 'object') return 'invalid'
@@ -1050,7 +1054,7 @@ app.whenReady().then(() => {
   })
   ipcMain.handle('models:list', () => modelStorage.list())
   ipcMain.handle('models:remove', (event, id: unknown) => event.sender === win?.webContents ? modelStorage.remove(id) : 'failed')
-  // Settings → Models: which speech model transcribes. A change restarts Yogurt, so setup fetches and checks the model
+  // Settings → Models: which speech model transcribes. A change restarts Burun, so setup fetches and checks the model
   // and the transcriber starts with it; never while a meeting is being recorded.
   ipcMain.handle('speech:get', () => {
     const catalog = loadCatalog({ bundled: bundledCatalog, licenses }), i = setup.installed()
@@ -1501,8 +1505,8 @@ app.whenReady().then(() => {
       const flushed = await flushRenderer()
       const saved = notes.retryDrafts()
       if (!flushed || !saved) {
-        const options = { type: 'warning' as const, title: t("Yogurt couldn't finish saving"),
-          message: t("Yogurt couldn't finish saving"), detail: t('Return to your notes to try again. Quitting now may discard your latest changes.'),
+        const options = { type: 'warning' as const, title: t("Burun couldn't finish saving"),
+          message: t("Burun couldn't finish saving"), detail: t('Return to your notes to try again. Quitting now may discard your latest changes.'),
           buttons: [t('Return to notes'), t('Quit without saving')], defaultId: 0, cancelId: 0, noLink: true }
         const answer = win && !win.isDestroyed() ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options)
         if (answer.response !== 1) {
@@ -1613,7 +1617,7 @@ app.whenReady().then(() => {
   ipcMain.handle('meetings:restore', (_e, id: unknown) => { restoreMeeting(id) })
   ipcMain.handle('meetings:trashed', () => store.trashed())
   ipcMain.handle('meetings:empty-trash', () => emptyTrash({ store, remove: removeForGood }))
-  // a meeting in the Trash for 30 days goes for good: at launch, and twice a day for a Yogurt that stays open
+  // a meeting in the Trash for 30 days goes for good: at launch, and twice a day for a Burun that stays open
   const purge = () => void purgeTrash({ store, remove: removeForGood })
   purge(); setInterval(purge, 12 * 60 * 60 * 1000).unref()
   const tidyPrepared = () => {
@@ -1769,7 +1773,7 @@ app.whenReady().then(() => {
   app.on('activate', showMain)
 })
 
-// Yogurt lives on in the menu bar / notification area with no window, so it still notices calls; Quit is in its menu.
-// The listener must stay (without one Electron quits by itself). Quitting here on Windows ended a Yogurt started at
+// Burun lives on in the menu bar / notification area with no window, so it still notices calls; Quit is in its menu.
+// The listener must stay (without one Electron quits by itself). Quitting here on Windows ended a Burun started at
 // login: its main window never opened, so clicking "Take notes" on the call card closed its only window and quit.
 app.on('window-all-closed', () => {})

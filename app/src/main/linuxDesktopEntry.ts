@@ -4,7 +4,7 @@ import { join } from 'node:path'
 /** Electron's window class on Linux is package.json's desktopName minus .desktop; GNOME finds the app's icon only
  * through an installed desktop file of this name (it ignores the window's own icon), so without one it shows a gear */
 export const DESKTOP_ID = 'yogurt.desktop'
-/** marks the file as Yogurt's own, so it is kept up to date and never confused with a package's */
+/** marks the file as Burun's own, so it is kept up to date and never confused with a package's */
 const MARK = 'X-Yogurt-Managed=true'
 
 export interface DesktopEntryPlace {
@@ -25,7 +25,7 @@ export function desktopEntry(exec: string, icon: string, hidden: boolean): strin
   return [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=Yogurt',
+    'Name=Burun',
     'Comment=Meeting notes that stay on your computer',
     `Exec=${exec} %U`,
     `Icon=${icon}`,
@@ -51,7 +51,7 @@ export function execArg(path: string): string {
 /** a line break would end the Exec line early and turn the rest of the path into keys of its own */
 const hasLineBreak = (text: string): boolean => /[\r\n]/.test(text)
 
-/** Writes Yogurt's desktop file and its icon under dataHome, unless a package installed one already. Rewrites only
+/** Writes Burun's desktop file and its icon under dataHome, unless a package installed one already. Rewrites only
  * when the text changed (the AppImage moved), and skips a path with a line break, which no desktop file can hold.
  * Returns what it did, for the log. */
 export function ensureDesktopEntry(place: DesktopEntryPlace): 'written' | 'current' | 'packaged' | 'skipped' {

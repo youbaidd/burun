@@ -1,13 +1,13 @@
-# Yogurt on an Intel Mac
+# Burun on an Intel Mac
 
-This fork builds Yogurt for Intel Macs running macOS 14.4 or newer, such as a 2017 iMac on macOS 15 through
+This fork builds Burun for Intel Macs running macOS 14.4 or newer, such as a 2017 iMac on macOS 15 through
 OpenCore Legacy Patcher. The upstream app is Apple silicon only.
 
 ## What is different on an Intel Mac
 
 - **Speech runs on the processor.** whisper-server and parakeet-server are built without Metal, and the app treats
   the Mac like a PC without a graphics card.
-- **The speed check runs.** At first setup Yogurt times Parakeet and the whisper models on your processor and keeps
+- **The speed check runs.** At first setup Burun times Parakeet and the whisper models on your processor and keeps
   the best one that keeps up live, as it does on Windows and Linux. Turbo is never picked automatically here, because
   it is too slow on a processor. You can still pick it yourself (below).
 - **No automatic updates.** The upstream update feed only has the Apple silicon build, which would replace this one.
@@ -28,10 +28,10 @@ OpenCore Legacy Patcher. The upstream app is Apple silicon only.
 | Whisper base, tiny | Faster and less accurate, especially outside English. |
 
 Picking a whisper model turns off Parakeet and uses that whisper for every language. **Transcribe after the meeting**
-records live and transcribes from the recording once the meeting ends. Saving restarts Yogurt, which downloads the
+records live and transcribes from the recording once the meeting ends. Saving restarts Burun, which downloads the
 model first if it isn't there yet. You can't switch while recording.
 
-The choice is stored in `~/Library/Application Support/Yogurt/settings.json` as `speechModel` (`auto` or a model id)
+The choice is stored in `~/Library/Application Support/Burun/settings.json` as `speechModel` (`auto` or a model id)
 and `speechAfterMeeting`.
 
 ## Notes and answers with an AI provider
@@ -55,9 +55,9 @@ builds everything from source), so use the official installers instead:
 Then build from your fork:
 
 ```sh
-git clone https://github.com/YOUR-NAME/yogurt.git
-cd yogurt
-git checkout intel-mac
+git clone https://github.com/youbaidd/yougurt.git burun
+cd burun
+git checkout burun
 pnpm install --frozen-lockfile
 pnpm -C app native    # Intel helpers: whisper-server and parakeet-server without Metal
 pnpm dev              # try it from source first
@@ -70,13 +70,24 @@ pnpm -C app build
 pnpm -C app exec electron-builder --mac --x64 --config electron-builder.mac-intel.cjs
 ```
 
-The installer is `app/dist/Yogurt-mac-intel-x64.dmg`. Because it isn't notarized, open the app the first time with
-right-click → **Open**, or run `xattr -dr com.apple.quarantine /Applications/Yogurt.app`.
+The installer is `app/dist/Burun-mac-intel-x64.dmg`. Because it isn't notarized, open the app the first time with
+right-click → **Open**, or run `xattr -dr com.apple.quarantine /Applications/Burun.app`.
+
+### Coming from a build called Yogurt
+
+Burun is the same app under a new name, so the Mac treats it as a new one:
+
+- Quit Yogurt and drag **Yogurt** from Applications to the Bin before you install Burun.
+- The first time Burun opens it moves your meetings, notes, settings and models from
+  `~/Library/Application Support/Yogurt` to `~/Library/Application Support/Burun`.
+- Allow the microphone, call audio and calendar again when it asks.
+- API keys can't come along (the Mac's keychain keeps them under the old name): Settings shows the provider as
+  **Not in use: the API key is missing.** until you enter the key again in Settings → Models.
 
 On an Apple silicon Mac you can build the Intel helpers with `YOGURT_MAC_ARCH=x64 pnpm -C app native`.
 
 ## Permissions
 
 Allow **Microphone**, then **System Audio Recording Only** (System Settings → Privacy & Security → Screen & System
-Audio Recording) when Yogurt asks. If the other side of a call is silent in the transcript, check that second
+Audio Recording) when Burun asks. If the other side of a call is silent in the transcript, check that second
 permission first. Call audio uses Core Audio process taps, which OpenCore Legacy Patcher has not been tested with here.

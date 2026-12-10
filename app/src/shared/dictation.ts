@@ -1,4 +1,4 @@
-/** Dictation (Settings → Dictation): press a shortcut in any app, talk, press it again, and Yogurt types what was said */
+/** Dictation (Settings → Dictation): press a shortcut in any app, talk, press it again, and Burun types what was said */
 
 export type Dictation = { id: string; text: string; at: number; /** how long the person talked */ ms: number }
 
@@ -17,7 +17,7 @@ export type DictationSettings = {
   /** the shortcut could not be claimed: another app has it */
   taken: boolean
   fnStatus?: 'ready' | 'permission' | 'unavailable'
-  /** Mac: Yogurt may press paste in other apps (Accessibility) */
+  /** Mac: Burun may press paste in other apps (Accessibility) */
   canPaste: boolean
   pasteDeferred: boolean
   /** this computer can dictate (Mac and Windows) */

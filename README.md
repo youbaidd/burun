@@ -1,71 +1,66 @@
-<div align="center"><strong>English</strong><span> · </span><a href="README.fr.md">Français</a><span> · </span><a href="README.de.md">Deutsch</a><span> · </span><a href="README.es.md">Español</a><span> · </span><a href="README.pt-BR.md">Português (Brasil)</a><span> · </span><a href="README.it.md">Italiano</a><span> · </span><a href="README.ja.md">日本語</a><span> · </span><a href="README.zh-CN.md">简体中文</a><span> · </span><a href="README.ar.md">العربية</a><span> · </span><a href="README.tr.md">Türkçe</a><span> · </span><a href="README.vi.md">Tiếng Việt</a><span> · </span><a href="README.ru.md">Русский</a><span> · </span><a href="README.uk.md">Українська</a></div>
-<br />
+<p align="center"><img src="app/build/icon.png" width="128" alt="" /></p>
 
-<p align="center"><a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-banner-app-dark.webp"><img src="docs/assets/readme-banner-app-light.webp" width="880" alt="Yogurt. AI meeting notes without a bot. The app showing a launch planning meeting with Ask open."></picture></a></p>
-
-<div align="center"><strong>Yogurt</strong></div>
-<div align="center">Private AI meeting notes, with no bot in your call.<br />A free, open-source alternative to Granola, Otter and Fireflies.</div>
+<div align="center"><strong>Burun</strong></div>
+<div align="center">Private AI meeting notes, with no bot in your call.<br />Your computer, or the AI provider you choose.</div>
 <br />
 <div align="center">
-<a href="https://yogurt.so?utm_source=github&utm_medium=readme&utm_campaign=yogurt">Website</a>
+<a href="https://github.com/youbaidd/yougurt">GitHub</a>
 <span> · </span>
-<a href="https://github.com/FrigadeHQ/yogurt">GitHub</a>
+<a href="docs/ai-providers.md">AI providers</a>
+<span> · </span>
+<a href="docs/intel-mac.md">Intel Macs</a>
 </div>
 
 ## Introduction
 
-Yogurt records your microphone and call audio, then transcribes and summarizes on your Mac, Windows or Linux computer. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
+Burun records your microphone and call audio, then transcribes and summarizes it. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
 
-## Why
+By default everything happens on your Mac, Windows or Linux computer. If your computer is slow, you can have an AI provider (OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service) transcribe and write the notes instead, with your own API key. See [AI providers](docs/ai-providers.md).
 
-Our conversations should be our own business. Good notes shouldn't need third-party servers or an account. That's why we built Yogurt to record, transcribe and summarize on your computer. It goes online only to download models and check for updates.
+Burun is named after the round bun eaten with chai at breakfast in India. Here it comes with malai.
 
-## Meet Yogurt
+## Based on Yogurt
 
-https://github.com/user-attachments/assets/0d5ea4bd-7c03-4f00-9da4-a591dcf5c482
+Burun is built on [Yogurt](https://github.com/FrigadeHQ/yogurt) by [Frigade](https://frigade.com), an open-source alternative to Granola, used under the [MIT license](LICENSE). What Burun adds:
 
-## Download
+- Any AI provider for notes and answers, and cloud transcription, with your own key.
+- Intel Mac builds (for example a 2017 iMac on macOS 15 with OpenCore Legacy Patcher).
+- A choice of transcription model, an overview at the top of longer summaries, and your own summary instructions.
 
-Yogurt is free for [Mac](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-mac-arm64.dmg), [Windows](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe) and [Linux](https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-linux-x86_64-setup.AppImage).
+## Get Burun
 
-On a Mac you can also use [Homebrew](https://brew.sh).
+There are no ready-made downloads yet. Build it on your computer: [Build and run locally](docs/building.md), or on an Intel Mac, [Burun on an Intel Mac](docs/intel-mac.md).
 
-```sh
-brew install --cask frigadehq/yogurt/yogurt
-```
+If you used an earlier build called Yogurt, Burun moves your meetings, notes, settings and models to its own folder the first time it opens. Enter your API keys again, and allow the microphone, call audio and calendar again when the Mac asks.
 
 ## What it does
 
-- **Live transcripts.** Yogurt records calls and turns speech into text as you talk.
-- **Meeting summaries.** Yogurt writes up the conversation and any notes you add.
+- **Live transcripts.** Burun records calls and turns speech into text as you talk.
+- **Meeting summaries.** Burun writes up the conversation and any notes you add.
 - **Private by default.** Your audio, transcripts and AI processing stay on your computer.
-- **Free and open source.** You can use Yogurt without an account.
-- **Who said what.** Yogurt names speakers from Zoom, Teams and Meet on Mac, Windows and Linux.
+- **Free and open source.** You can use Burun without an account.
+- **Who said what.** Burun names speakers from Zoom, Teams and Meet on Mac, Windows and Linux.
 - **Languages.** Pick any of 99 languages for meetings held in one, or Auto, which follows each side of the call in its own language and keeps up when someone switches languages mid-meeting.
-- **Recording reminders.** Yogurt offers to record when a supported call starts.
-- **Answers with sources.** Yogurt answers questions across meetings and links to the source.
+- **Recording reminders.** Burun offers to record when a supported call starts.
+- **Answers with sources.** Burun answers questions across meetings and links to the source.
 - **Folders and search.** You can find meetings by folder, title, notes or transcript.
 - **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
 - **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
-- **Automatic stop.** By default, Yogurt stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
-
-## Watch the demo
-
-https://github.com/user-attachments/assets/da16b894-beb1-491a-89e1-fd10666dc9b8
+- **Automatic stop.** By default, Burun stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
 
 ## How it works
 
 1. **Record.** Start recording your microphone and call audio; you can add your own notes.
-2. **Transcribe.** Yogurt uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer.
+2. **Transcribe.** Burun uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer.
 3. **Summarize and ask.** A local open-weight model runs through llama.cpp.
 
-Meeting data stays local; Yogurt goes online for model downloads and update checks.
+Meeting data stays local; Burun goes online for model downloads and update checks.
 
 <details><summary>Where your meetings, recordings, settings and models are stored</summary>
 
-- Mac uses `~/Library/Application Support/Yogurt`.
-- Windows uses `%APPDATA%\Yogurt`.
-- Linux uses `~/.config/Yogurt`, or `$XDG_CONFIG_HOME/Yogurt` if set.
+- Mac uses `~/Library/Application Support/Burun`.
+- Windows uses `%APPDATA%\Burun`.
+- Linux uses `~/.config/Burun`, or `$XDG_CONFIG_HOME/Burun` if set.
 
 </details>
 
@@ -75,15 +70,15 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Yogurt transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link.
+> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Burun transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link.
 
 </details>
 
-<details><summary><strong>Does Yogurt join my meetings?</strong></summary>
+<details><summary><strong>Does Burun join my meetings?</strong></summary>
 
 <br>
 
-> No. Yogurt records your microphone and the sound playing on your computer. No bot joins the call, so let the other people on the call know you’re recording.
+> No. Burun records your microphone and the sound playing on your computer. No bot joins the call, so let the other people on the call know you’re recording.
 
 </details>
 
@@ -95,15 +90,15 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 </details>
 
-<details><summary><strong>Is Yogurt free?</strong></summary>
+<details><summary><strong>Is Burun free?</strong></summary>
 
 <br>
 
-> Yes. Yogurt is free and open source under the MIT license. No account is needed.
+> Yes. Burun is free and open source under the MIT license. No account is needed.
 
 </details>
 
-<details><summary><strong>Does Yogurt work offline?</strong></summary>
+<details><summary><strong>Does Burun work offline?</strong></summary>
 
 <br>
 
@@ -111,19 +106,19 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 </details>
 
-<details><summary><strong>Does Yogurt train AI on my meetings? Can anyone at Yogurt read them?</strong></summary>
+<details><summary><strong>Does Burun train AI on my meetings? Can anyone at Burun read them?</strong></summary>
 
 <br>
 
-> No. Your recordings, transcripts and notes stay on your computer, and Yogurt has no server that receives them, so nobody at Yogurt can read them. The AI models run on your computer and don't learn from your meetings. Yogurt only goes online to download its models, check for updates and, if you add one, read your calendar link.
+> No. Your recordings, transcripts and notes stay on your computer, and Burun has no server that receives them, so nobody at Burun can read them. The AI models run on your computer and don't learn from your meetings. Burun only goes online to download its models, check for updates and, if you add one, read your calendar link.
 
 </details>
 
-<details><summary><strong>Is Yogurt safe for confidential meetings?</strong></summary>
+<details><summary><strong>Is Burun safe for confidential meetings?</strong></summary>
 
 <br>
 
-> Yogurt keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Yogurt is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
+> Burun keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Burun is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
 
 </details>
 
@@ -131,7 +126,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> At least 8 GB. Yogurt checks your computer during setup and picks the best transcription and notes models it can run well. With 16 GB or more, Yogurt can usually run a larger notes model that writes better notes.
+> At least 8 GB. Burun checks your computer during setup and picks the best transcription and notes models it can run well. With 16 GB or more, Burun can usually run a larger notes model that writes better notes.
 
 </details>
 
@@ -139,7 +134,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Yogurt transcribes it on your computer and writes notes, the same as for a live meeting.
+> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Burun transcribes it on your computer and writes notes, the same as for a live meeting.
 
 </details>
 
@@ -155,7 +150,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> Yogurt uses NVIDIA's Parakeet for English and 24 other European languages, and Whisper for every other language, so accuracy is close to cloud transcription. Computers too slow for Parakeet get a smaller Whisper model, which makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
+> Burun uses NVIDIA's Parakeet for English and 24 other European languages, and Whisper for every other language, so accuracy is close to cloud transcription. Computers too slow for Parakeet get a smaller Whisper model, which makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
 
 </details>
 
@@ -163,7 +158,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> It depends on your computer. Yogurt sets up transcription first, then downloads the notes models selected for your computer. Recording works once setup finishes, and notes and questions work offline once the notes model is in.
+> It depends on your computer. Burun sets up transcription first, then downloads the notes models selected for your computer. Recording works once setup finishes, and notes and questions work offline once the notes model is in.
 
 </details>
 
@@ -171,7 +166,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> In **Settings → AI apps**, turn on access, copy the helper command, and add it as a local MCP server in your assistant app. Access is off by default. The app can read your meetings (including their calendar details: the event, and attendees' names and emails), notes and transcripts. It can only make changes (filing, renaming, notes, recording) if you also turn on **Let AI apps make changes**, which is off by default. It may send what it reads to its own online model. Turn access off in Yogurt to stop further reads.
+> In **Settings → AI apps**, turn on access, copy the helper command, and add it as a local MCP server in your assistant app. Access is off by default. The app can read your meetings (including their calendar details: the event, and attendees' names and emails), notes and transcripts. It can only make changes (filing, renaming, notes, recording) if you also turn on **Let AI apps make changes**, which is off by default. It may send what it reads to its own online model. Turn access off in Burun to stop further reads.
 
 </details>
 
@@ -183,7 +178,7 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 </details>
 
-<details><summary><strong>Which AI models does Yogurt use?</strong></summary>
+<details><summary><strong>Which AI models does Burun use?</strong></summary>
 
 <br>
 
@@ -191,25 +186,25 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 </details>
 
-<details><summary><strong>Which languages does Yogurt support?</strong></summary>
+<details><summary><strong>Which languages does Burun support?</strong></summary>
 
 <br>
 
 > **Spoken language** is English only by default. For other languages, pick **Other language** in **Settings → Recording & notes → Language**, or from the **English** menu under a note before or during recording. It starts on **Auto**, which hears the language for you; if your meetings are all in one language, pick it from the list of 99 instead. A language you pick is never guessed, so no line comes out in a language that was misheard.
 >
-> On Auto, you and the other side of the call can each speak your own language, and Yogurt follows along when someone switches languages mid-meeting. Summaries follow the meeting’s main language, or the one you pick in **Settings → Summary language**. Answers in Ask follow your question’s language. Settings also offers 32 app languages.
+> On Auto, you and the other side of the call can each speak your own language, and Burun follows along when someone switches languages mid-meeting. Summaries follow the meeting’s main language, or the one you pick in **Settings → Summary language**. Answers in Ask follow your question’s language. Settings also offers 32 app languages.
 
 </details>
 
-<details><summary><strong>Which call apps does Yogurt work with?</strong></summary>
+<details><summary><strong>Which call apps does Burun work with?</strong></summary>
 
 <br>
 
-> You can record calls in any app because Yogurt captures your microphone and system audio. Call detection covers Zoom, Teams and Meet. On Mac, Yogurt can also read their speaker names with Accessibility permission, when the call app shows who is speaking.
+> You can record calls in any app because Burun captures your microphone and system audio. Call detection covers Zoom, Teams and Meet. On Mac, Burun can also read their speaker names with Accessibility permission, when the call app shows who is speaking.
 
 </details>
 
-<details><summary><strong>How does Yogurt know a call has started?</strong></summary>
+<details><summary><strong>How does Burun know a call has started?</strong></summary>
 
 <br>
 
@@ -221,15 +216,14 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 <br>
 
-> On Mac, allow Calendar access in Settings. Yogurt reads the calendars already on your computer and lets you choose which ones to show. You do not sign into a calendar account in Yogurt.
+> On Mac, allow Calendar access in Settings. Burun reads the calendars already on your computer and lets you choose which ones to show. You do not sign into a calendar account in Burun.
 
 </details>
 
 ## Support
 
 - [Help](docs/README.md)
-- [Discord](https://yogurt.so/discord)
-- [Report a bug](https://github.com/FrigadeHQ/yogurt/issues)
+- [Report a bug](https://github.com/youbaidd/yougurt/issues)
 
 ## Development
 
@@ -238,4 +232,4 @@ Meeting data stays local; Yogurt goes online for model downloads and update chec
 
 ---
 
-Made by [Frigade](https://frigade.com?utm_source=github&utm_medium=readme&utm_campaign=yogurt), [MIT license](LICENSE).
+Burun is based on Yogurt, made by [Frigade](https://frigade.com). [MIT license](LICENSE).

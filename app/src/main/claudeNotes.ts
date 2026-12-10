@@ -43,7 +43,7 @@ export function explain(e: unknown): NotesProviderError | unknown {
   if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return new NotesProviderError('Claude didn’t accept the API key. Check it in Settings → Storage & backup.', 'key')
   if (e instanceof Anthropic.NotFoundError) return new NotesProviderError('Claude has no model by that name. Pick another in Settings → Storage & backup.', 'model')
   if (e instanceof Anthropic.RateLimitError) return new NotesProviderError('Claude is busy or the account’s limit was reached. Try again in a minute.', 'limit')
-  if (e instanceof Anthropic.APIConnectionError) return new NotesProviderError('Yogurt couldn’t reach Claude. Check your internet connection.', 'network')
+  if (e instanceof Anthropic.APIConnectionError) return new NotesProviderError('Burun couldn’t reach Claude. Check your internet connection.', 'network')
   if (e instanceof Anthropic.APIError) return new NotesProviderError(`Claude returned an error (${e.status ?? 'unknown'}).`, 'other')
   return e
 }

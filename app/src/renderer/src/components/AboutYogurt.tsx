@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Check, Share, Copy } from './Icons'
 import { t } from '../../../shared/i18n'
-import { projectRepository, projectWebsite } from '../../../shared/project'
+import { projectRepository, projectWebsite, upstreamRepository } from '../../../shared/project'
 import githubBlack from '../assets/github-black.svg?no-inline'
 import githubWhite from '../assets/github-white.svg?no-inline'
 import { onMac } from '../keys'
@@ -39,12 +39,12 @@ export function AboutYogurt() {
     if (current === attempt.current) setError(opened ? null : 'share')
   }
 
-  const message = error === 'copy' ? t("Yogurt couldn't copy.") : error === 'share' ? t("Yogurt couldn't open the share menu.") : ''
+  const message = error === 'copy' ? t("Burun couldn't copy.") : error === 'share' ? t("Burun couldn't open the share menu.") : ''
   return <section aria-labelledby="about-yogurt">
-    <h2 id="about-yogurt" className="settings-section-heading">{t('About Yogurt')}</h2>
+    <h2 id="about-yogurt" className="settings-section-heading">{t('About Burun')}</h2>
     <div className="settings-group settings-backup">
       <p className="settings-label grid" data-settings-skip>
-        <span className={`col-start-1 row-start-1 ${error ? 'invisible' : ''}`}>{t('Like Yogurt? Sharing it or starring it on GitHub helps us keep building it.')}</span>
+        <span className={`col-start-1 row-start-1 ${error ? 'invisible' : ''}`}>{t('Like Burun? Sharing it or starring it on GitHub helps us keep building it.')}</span>
         <span role="status" className={error ? 'col-start-1 row-start-1 text-danger' : 'sr-only'}>{message || (copied ? done : '')}</span>
       </p>
       <div className="settings-backup-actions settings-about-actions">
@@ -62,6 +62,9 @@ export function AboutYogurt() {
             <img src={githubBlack} width={20} height={20} alt=""/></picture>{t('View on GitHub')}
         </a>
       </div>
+      <p className="settings-description" data-testid="about-upstream">
+        <a href={upstreamRepository} target="_blank" rel="noopener noreferrer" className="underline">{t('Based on {app} by Frigade, under the MIT License.', { app: 'Yogurt' })}</a>
+      </p>
     </div>
   </section>
 }
