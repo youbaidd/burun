@@ -41,7 +41,7 @@ async function sign(opts) {
     ...opts,
     optionsForFile: (file) => {
       const base = { ...(forFile ? forFile(file) : {}),
-        // a local or ad hoc signature (the Intel Mac build, electron-builder.mac-intel.cjs) has no timestamp server
+        // a local or ad hoc signature (electron-builder.mac-local.cjs, electron-builder.mac-intel.cjs) has no timestamp server
         ...((process.env.YOGURT_SIGN_ID === 'Burun Local' && process.env.YOGURT_NOTARIZE === '0') || opts.identity === '-' ? { timestamp: 'none' } : {}),
       }
       const own = helperEntitlements(file, buildDir)

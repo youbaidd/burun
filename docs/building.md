@@ -40,12 +40,19 @@ pnpm -C app e2e    # builds, then drives the app with Playwright in fake mode
 
 ## Build an installer
 
+On an Apple silicon Mac (M1 to M5), for your own Macs:
+
 ```sh
 pnpm -C app build
-pnpm -C app exec electron-builder --mac   # or --win, --linux, on that platform
+pnpm -C app exec electron-builder --mac --arm64 --config electron-builder.mac-local.cjs
 ```
 
-For an Intel Mac, see [Burun on an Intel Mac](intel-mac.md).
+The installer is `app/dist/Burun-mac-arm64.dmg`. It's signed ad hoc rather than with an Apple Developer ID, so open the
+app the first time with right-click → **Open**, or run `xattr -dr com.apple.quarantine /Applications/Burun.app`. It
+doesn't update itself: build it again to update.
+
+For an Intel Mac, see [Burun on an Intel Mac](intel-mac.md). On Windows or Linux: `pnpm -C app build`, then
+`pnpm -C app exec electron-builder --win` or `--linux`.
 
 Installers land in `app/dist/`. They're unsigned unless signing is set up; see `app/scripts/release-mac.sh` for the Mac.
 
