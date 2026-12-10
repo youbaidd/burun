@@ -15,7 +15,7 @@ export function Wordmark({ height = 32 }: { height?: number }) {
   return (
     <svg data-testid="wordmark" role="img" aria-label="Burun" height={height} width={height * 586.052 / 118.201} viewBox="0 0 586.052 118.201" fillRule="evenodd" className="shrink-0">
       <path fill="var(--accent)" transform="translate(0 30.7323) scale(0.671861688)" d={MARK} />
-      <path className="fill-[#1C1C1E] dark:fill-[#F2F2F3]" transform="translate(148.952 0)" d={WORD} />
+      <path className="fill-[#16121F] dark:fill-[#F2F2F3]" transform="translate(148.952 0)" d={WORD} />
     </svg>
   )
 }
