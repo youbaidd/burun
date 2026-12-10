@@ -82,7 +82,7 @@ Burun is the same app under a new name, so the Mac treats it as a new one:
   `~/Library/Application Support/Yogurt` to `~/Library/Application Support/Burun`.
 - Allow the microphone, call audio and calendar again when it asks.
 - API keys can't come along (the Mac's keychain keeps them under the old name): Settings shows the provider as
-  **Not in use: the API key is missing.** until you enter the key again in Settings → Models.
+  **Not in use: the API key is missing.** until you enter the key again in Settings → Storage & backup → Models.
 
 On an Apple silicon Mac you can build the Intel helpers with `YOGURT_MAC_ARCH=x64 pnpm -C app native`.
 

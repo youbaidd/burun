@@ -1,13 +1,13 @@
 # Burun help
 
-Burun records your microphone and call audio, transcribes the meeting, and writes a Summary alongside your own notes. Processing stays on your computer. No bot joins the call.
+Burun records your microphone and call audio, transcribes the meeting, and writes a Summary alongside your own notes. Processing stays on your computer unless you turn on an [AI provider](ai-providers.md). No bot joins the call.
 
 ## Install
 
 Build Burun on your computer: see [Build and run locally](building.md), or [Burun on an Intel Mac](intel-mac.md). Every computer needs at least 8 GB of memory.
 
-- **Mac:** Apple Silicon, macOS 14.4 or later. Open the DMG, drag Burun into Applications, then open it from Applications.
-- **Windows:** Windows 10 version 2004 or later, x64. Run the `.exe` installer. It's signed by Frigade Inc.
+- **Mac:** Apple Silicon, or Intel with [this guide](intel-mac.md), macOS 14.4 or later. Open the DMG, drag Burun into Applications, then open it from Applications.
+- **Windows:** Windows 10 version 2004 or later, x64. Run the `.exe` installer you built.
 - **Linux:** x64, Ubuntu 22.04 or a compatible newer system, with PulseAudio or PipeWire. Make the `.AppImage` executable in its file properties, then open it. If it doesn't open, install FUSE 2 first: `sudo apt install libfuse2` on Ubuntu 22.04, `sudo apt install libfuse2t64` on 24.04 and newer. GNOME needs the AppIndicator extension to show the tray icon.
 
 On first run, Burun downloads the models it needs. Windows and Linux also check transcription speed; a computer that can't transcribe live still records, and its meetings are transcribed right after they end. Where only a small speech model keeps up live, meetings in other languages are transcribed right after they end with a better one. Recording works as soon as setup finishes. The notes model keeps downloading in the background, and notes and questions work offline once it's in. On a Mac, Burun reads your calendar with the system's calendar permission; on Windows and Linux, you connect a private calendar link instead. Speaker names come from the call window of Zoom, Teams or Meet on all three.

@@ -27,6 +27,8 @@ Burun is built on [Yogurt](https://github.com/FrigadeHQ/yogurt) by [Frigade](htt
 - Intel Mac builds (for example a 2017 iMac on macOS 15 with OpenCore Legacy Patcher).
 - A choice of transcription model, an overview at the top of longer summaries, and your own summary instructions.
 
+The iPhone app and the Obsidian, Raycast and Hermes add-ons in this repository are still Yogurt's and haven't moved to Burun yet.
+
 ## Get Burun
 
 There are no ready-made downloads yet. Build it on your computer: [Build and run locally](docs/building.md), or on an Intel Mac, [Burun on an Intel Mac](docs/intel-mac.md).
@@ -37,8 +39,9 @@ If you used an earlier build called Yogurt, Burun moves your meetings, notes, se
 
 - **Live transcripts.** Burun records calls and turns speech into text as you talk.
 - **Meeting summaries.** Burun writes up the conversation and any notes you add.
-- **Private by default.** Your audio, transcripts and AI processing stay on your computer.
-- **Free and open source.** You can use Burun without an account.
+- **Private by default.** Your audio, transcripts and AI processing stay on your computer, unless you choose an AI provider.
+- **Free and open source.** You can use Burun without an account. An AI provider, if you pick one, uses your own account and key.
+- **Any AI provider, if you want one.** OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service can transcribe, or write notes and answers, on a slow computer.
 - **Who said what.** Burun names speakers from Zoom, Teams and Meet on Mac, Windows and Linux.
 - **Languages.** Pick any of 99 languages for meetings held in one, or Auto, which follows each side of the call in its own language and keeps up when someone switches languages mid-meeting.
 - **Recording reminders.** Burun offers to record when a supported call starts.
@@ -51,10 +54,10 @@ If you used an earlier build called Yogurt, Burun moves your meetings, notes, se
 ## How it works
 
 1. **Record.** Start recording your microphone and call audio; you can add your own notes.
-2. **Transcribe.** Burun uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer.
-3. **Summarize and ask.** A local open-weight model runs through llama.cpp.
+2. **Transcribe.** Burun uses whisper.cpp and, on supported Macs, Apple SpeechAnalyzer. Or, if you turn it on, an AI provider transcribes.
+3. **Summarize and ask.** A local open-weight model runs through llama.cpp. Or, if you turn it on, an AI provider writes the notes and answers.
 
-Meeting data stays local; Burun goes online for model downloads and update checks.
+With no AI provider turned on, meeting data stays on your computer, and Burun goes online only for model downloads and update checks. With one turned on, what it needs goes to that provider: the meeting's audio for transcription, or the transcript and notes for notes and answers. See [AI providers](docs/ai-providers.md).
 
 <details><summary>Where your meetings, recordings, settings and models are stored</summary>
 
@@ -70,7 +73,7 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> A Mac with Apple silicon and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Burun transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link.
+> A Mac with macOS 14.4 or newer (Apple silicon, or an Intel Mac with [this guide](docs/intel-mac.md)), a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer. Each needs at least 8 GB of memory. On a computer too slow to transcribe live, Burun transcribes each meeting right after it ends. On Windows and Linux, you connect your calendar with a private calendar link.
 
 </details>
 
@@ -94,7 +97,7 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Yes. Burun is free and open source under the MIT license. No account is needed.
+> Yes. Burun is free and open source under the MIT license. No account is needed. If you choose an AI provider, that provider charges you for what you use.
 
 </details>
 
@@ -102,15 +105,17 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Yes. After a one-time download of the AI models, transcription and summaries run locally on your computer.
+> Yes, by default. After a one-time download of the AI models, transcription and summaries run locally on your computer. If you turn on an AI provider (other than one running on your own computer, like Ollama or LM Studio), that part needs the internet.
 
 </details>
 
-<details><summary><strong>Does Burun train AI on my meetings? Can anyone at Burun read them?</strong></summary>
+<details><summary><strong>Does Burun train AI on my meetings? Who can read them?</strong></summary>
 
 <br>
 
-> No. Your recordings, transcripts and notes stay on your computer, and Burun has no server that receives them, so nobody at Burun can read them. The AI models run on your computer and don't learn from your meetings. Burun only goes online to download its models, check for updates and, if you add one, read your calendar link.
+> Burun has no server, so nobody behind Burun can read your meetings. With the models on your computer (the default), your recordings, transcripts and notes never leave it, and the models don't learn from them. Burun only goes online to download its models, check for updates and, if you add one, read your calendar link.
+>
+> If you turn on an AI provider, it receives what it works on: the meeting's audio for transcription, or the transcript and notes for notes and answers. What it keeps, and whether it trains on it, is up to that provider's terms.
 
 </details>
 
@@ -118,7 +123,15 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Burun keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. You can also turn off saving audio in **Settings**, and Burun is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
+> With no AI provider turned on, Burun keeps everything on your computer: audio, transcripts and notes are never uploaded, and transcription and summaries run offline. That makes it a good fit for client calls, therapy sessions, legal work and board meetings where audio can't go to a cloud service. For those, leave AI providers off (or use one on your own computer, like Ollama). You can also turn off saving audio in **Settings**, and Burun is open source, so anyone can check what it does. Follow your own rules on getting consent to record.
+
+</details>
+
+<details><summary><strong>My computer is slow. Can an AI service do the work?</strong></summary>
+
+<br>
+
+> Yes. In **Settings → Storage & backup → Models**, turn on an AI provider for transcription, for notes and answers, or both, and paste your API key. OpenRouter covers both with one key. The status under each setting says what's in use. Details, costs and what each provider sees: [AI providers](docs/ai-providers.md).
 
 </details>
 
@@ -134,7 +147,7 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Burun transcribes it on your computer and writes notes, the same as for a live meeting.
+> Yes. Use **Upload a file** to add an MP3, M4A or WAV recording. Burun transcribes it and writes notes, the same as for a live meeting.
 
 </details>
 
@@ -142,7 +155,7 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Yes. Use **Ask** to ask about one meeting, a folder, or all your meetings at once, for example "what did we decide about pricing?". Answers point to the meetings they came from, and everything runs on your computer.
+> Yes. Use **Ask** to ask about one meeting, a folder, or all your meetings at once, for example "what did we decide about pricing?". Answers point to the meetings they came from. They're written on your computer, or by your AI provider if you turned one on.
 
 </details>
 
@@ -150,7 +163,7 @@ Meeting data stays local; Burun goes online for model downloads and update check
 
 <br>
 
-> Burun uses NVIDIA's Parakeet for English and 24 other European languages, and Whisper for every other language, so accuracy is close to cloud transcription. Computers too slow for Parakeet get a smaller Whisper model, which makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
+> On your computer, Burun uses NVIDIA's Parakeet for English and 24 other European languages, and Whisper for every other language, so accuracy is close to cloud transcription. You can also have an AI provider transcribe. Computers too slow for Parakeet get a smaller Whisper model, which makes more mistakes, especially outside English. You can add names and words to a custom vocabulary so they're spelled right.
 
 </details>
 
