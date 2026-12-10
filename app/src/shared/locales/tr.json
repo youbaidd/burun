@@ -1066,5 +1066,6 @@
   "Not in use: no model is picked.": "Kullanılmıyor: Model seçilmedi.",
   "Summary instructions": "Özet talimatları",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Bundan sonra her özete eklenir: neyin yer alacağı, istediğiniz bölümler, uzunluk veya ton. Örneğin: “Kararlarla başla ve kişisel hikâyeleri koru.”",
-  "Based on {app} by Frigade, under the MIT License.": "Frigade'in {app} uygulamasına dayanır, MIT Lisansı altındadır."
+  "Based on {app} by Frigade, under the MIT License.": "Frigade'in {app} uygulamasına dayanır, MIT Lisansı altındadır.",
+  "Right {key}": "Sağ {key}"
 }

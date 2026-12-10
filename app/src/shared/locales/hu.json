@@ -1066,5 +1066,6 @@
   "Not in use: no model is picked.": "Nincs használatban: nincs kiválasztott modell.",
   "Summary instructions": "Utasítások az összefoglalóhoz",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Mostantól minden összefoglalóhoz hozzáadódik: mi kerüljön bele, milyen részeket szeretnél, hossz vagy hangnem. Például: „Kezdd a döntésekkel, és hagyd benne a személyes történeteket.”",
-  "Based on {app} by Frigade, under the MIT License.": "A Frigade {app} alkalmazásán alapul, MIT-licenc alatt."
+  "Based on {app} by Frigade, under the MIT License.": "A Frigade {app} alkalmazásán alapul, MIT-licenc alatt.",
+  "Right {key}": "Jobb {key}"
 }

@@ -1096,5 +1096,6 @@
   "Not in use: no model is picked.": "Ei käytössä: mallia ei ole valittu.",
   "Summary instructions": "Yhteenvedon ohjeet",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Lisätään tästä lähtien jokaiseen yhteenvetoon: mitä otetaan mukaan, mitä osioita haluat, pituus tai sävy. Esimerkiksi: ”Aloita päätöksistä ja pidä henkilökohtaiset tarinat mukana.”",
-  "Based on {app} by Frigade, under the MIT License.": "Perustuu Frigaden {app}-sovellukseen, MIT-lisenssillä."
+  "Based on {app} by Frigade, under the MIT License.": "Perustuu Frigaden {app}-sovellukseen, MIT-lisenssillä.",
+  "Right {key}": "Oikea {key}"
 }

@@ -1131,5 +1131,6 @@
   "Not in use: no model is picked.": "Nepoužívá se: není vybrán žádný model.",
   "Summary instructions": "Pokyny pro shrnutí",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Přidají se ke každému dalšímu shrnutí: co zahrnout, jaké oddíly chcete, délka nebo tón. Například: „Začni rozhodnutími a nech v tom osobní příběhy.“",
-  "Based on {app} by Frigade, under the MIT License.": "Vychází z aplikace {app} od Frigade, pod licencí MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Vychází z aplikace {app} od Frigade, pod licencí MIT.",
+  "Right {key}": "Pravý {key}"
 }

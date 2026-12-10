@@ -1136,5 +1136,6 @@
   "Not in use: no model is picked.": "Nieużywany: nie wybrano modelu.",
   "Summary instructions": "Instrukcje do podsumowania",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Dodawane od teraz do każdego podsumowania: co uwzględnić, jakie sekcje chcesz, długość lub ton. Na przykład: „Zacznij od decyzji i zostaw osobiste historie.”",
-  "Based on {app} by Frigade, under the MIT License.": "Oparty na aplikacji {app} od Frigade, na licencji MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Oparty na aplikacji {app} od Frigade, na licencji MIT.",
+  "Right {key}": "Prawy {key}"
 }

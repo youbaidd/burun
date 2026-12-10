@@ -1128,5 +1128,6 @@
   "Not in use: no model is picked.": "Не використовується: модель не вибрано.",
   "Summary instructions": "Інструкції для підсумку",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Додаються до кожного підсумку відтепер: що включати, які розділи потрібні, довжина чи тон. Наприклад: «Почни з рішень і залиш особисті історії».",
-  "Based on {app} by Frigade, under the MIT License.": "Створено на основі {app} від Frigade, за ліцензією MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Створено на основі {app} від Frigade, за ліцензією MIT.",
+  "Right {key}": "Правий {key}"
 }

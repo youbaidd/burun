@@ -1033,5 +1033,6 @@
   "Not in use: no model is picked.": "未使用：未選擇模型。",
   "Summary instructions": "摘要說明",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "從現在起會加到每份摘要中：要包含什麼、想要哪些部分、長度或語氣。例如：「先寫決定，並保留個人故事。」",
-  "Based on {app} by Frigade, under the MIT License.": "以 Frigade 的 {app} 為基礎，採用 MIT 授權。"
+  "Based on {app} by Frigade, under the MIT License.": "以 Frigade 的 {app} 為基礎，採用 MIT 授權。",
+  "Right {key}": "右{key}"
 }

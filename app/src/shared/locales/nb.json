@@ -1090,5 +1090,6 @@
   "Not in use: no model is picked.": "Ikke i bruk: Ingen modell er valgt.",
   "Summary instructions": "Instruksjoner for sammendraget",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Legges til hvert sammendrag fra nå av: hva som skal med, hvilke deler du vil ha, lengde eller tone. For eksempel: «Start med beslutninger, og behold personlige historier.»",
-  "Based on {app} by Frigade, under the MIT License.": "Bygget på {app} fra Frigade, under MIT-lisensen."
+  "Based on {app} by Frigade, under the MIT License.": "Bygget på {app} fra Frigade, under MIT-lisensen.",
+  "Right {key}": "Høyre {key}"
 }

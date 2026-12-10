@@ -1093,5 +1093,6 @@
   "Not in use: no model is picked.": "Εκτός χρήσης: δεν έχει επιλεγεί μοντέλο.",
   "Summary instructions": "Οδηγίες για τη σύνοψη",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Προστίθενται σε κάθε σύνοψη από εδώ και πέρα: τι να περιλαμβάνει, ποιες ενότητες θέλετε, μήκος ή ύφος. Για παράδειγμα: «Ξεκίνα με τις αποφάσεις και κράτα τις προσωπικές ιστορίες.»",
-  "Based on {app} by Frigade, under the MIT License.": "Βασίζεται στο {app} της Frigade, με την άδεια MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Βασίζεται στο {app} της Frigade, με την άδεια MIT.",
+  "Right {key}": "Δεξί {key}"
 }

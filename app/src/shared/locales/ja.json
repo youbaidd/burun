@@ -1033,5 +1033,6 @@
   "Not in use: no model is picked.": "未使用: モデルが選ばれていません。",
   "Summary instructions": "要約の指示",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "今後のすべての要約に追加されます：含める内容、欲しいセクション、長さや口調。例：「決定事項から始めて、個人的な話も残して。」",
-  "Based on {app} by Frigade, under the MIT License.": "Frigade の {app} をもとに作られています（MIT ライセンス）。"
+  "Based on {app} by Frigade, under the MIT License.": "Frigade の {app} をもとに作られています（MIT ライセンス）。",
+  "Right {key}": "右{key}"
 }

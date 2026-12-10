@@ -1033,5 +1033,6 @@
   "Not in use: no model is picked.": "Không dùng: chưa chọn mô hình.",
   "Summary instructions": "Hướng dẫn tóm tắt",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Được thêm vào mọi bản tóm tắt từ bây giờ: cần đưa gì vào, các phần bạn muốn, độ dài hoặc giọng văn. Ví dụ: “Bắt đầu bằng các quyết định, và giữ lại những câu chuyện cá nhân.”",
-  "Based on {app} by Frigade, under the MIT License.": "Dựa trên {app} của Frigade, theo Giấy phép MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Dựa trên {app} của Frigade, theo Giấy phép MIT.",
+  "Right {key}": "{key} phải"
 }

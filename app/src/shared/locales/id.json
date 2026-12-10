@@ -1033,5 +1033,6 @@
   "Not in use: no model is picked.": "Tidak digunakan: belum ada model yang dipilih.",
   "Summary instructions": "Petunjuk ringkasan",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Ditambahkan ke setiap ringkasan mulai sekarang: apa yang dimasukkan, bagian yang Anda inginkan, panjang atau nada. Misalnya: “Mulai dengan keputusan, dan pertahankan cerita pribadi.”",
-  "Based on {app} by Frigade, under the MIT License.": "Berdasarkan {app} dari Frigade, di bawah Lisensi MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Berdasarkan {app} dari Frigade, di bawah Lisensi MIT.",
+  "Right {key}": "{key} kanan"
 }

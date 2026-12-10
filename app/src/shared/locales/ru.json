@@ -1128,5 +1128,6 @@
   "Not in use: no model is picked.": "Не используется: модель не выбрана.",
   "Summary instructions": "Инструкции для сводки",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Добавляются к каждой сводке с этого момента: что включать, какие разделы нужны, длина или тон. Например: «Начни с решений и оставь личные истории».",
-  "Based on {app} by Frigade, under the MIT License.": "Основано на {app} от Frigade, по лицензии MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Основано на {app} от Frigade, по лицензии MIT.",
+  "Right {key}": "Правый {key}"
 }

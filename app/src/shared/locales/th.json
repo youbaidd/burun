@@ -1033,5 +1033,6 @@
   "Not in use: no model is picked.": "ไม่ได้ใช้: ยังไม่ได้เลือกโมเดล",
   "Summary instructions": "คำแนะนำสำหรับสรุป",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "จะเพิ่มลงในทุกสรุปนับจากนี้: สิ่งที่ต้องใส่ ส่วนที่คุณต้องการ ความยาวหรือน้ำเสียง เช่น “เริ่มจากการตัดสินใจ และเก็บเรื่องส่วนตัวไว้ด้วย”",
-  "Based on {app} by Frigade, under the MIT License.": "สร้างจาก {app} ของ Frigade ภายใต้สัญญาอนุญาต MIT"
+  "Based on {app} by Frigade, under the MIT License.": "สร้างจาก {app} ของ Frigade ภายใต้สัญญาอนุญาต MIT",
+  "Right {key}": "{key} ขวา"
 }

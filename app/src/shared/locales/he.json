@@ -1102,5 +1102,6 @@
   "Not in use: no model is picked.": "לא בשימוש: לא נבחר מודל.",
   "Summary instructions": "הנחיות לסיכום",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "יתווספו לכל סיכום מעכשיו: מה לכלול, אילו חלקים אתם רוצים, אורך או סגנון. לדוגמה: „התחל בהחלטות, ושמור על סיפורים אישיים.”",
-  "Based on {app} by Frigade, under the MIT License.": "מבוסס על {app} של Frigade, ברישיון MIT."
+  "Based on {app} by Frigade, under the MIT License.": "מבוסס על {app} של Frigade, ברישיון MIT.",
+  "Right {key}": "{key} ימני"
 }

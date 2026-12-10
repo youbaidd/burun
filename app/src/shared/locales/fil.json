@@ -1081,5 +1081,6 @@
   "Not in use: no model is picked.": "Hindi ginagamit: walang napiling model.",
   "Summary instructions": "Mga tagubilin sa buod",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Idinadagdag sa bawat buod mula ngayon: ano ang isasama, anong mga seksyon ang gusto mo, haba o tono. Halimbawa: “Magsimula sa mga desisyon, at isama ang mga personal na kuwento.”",
-  "Based on {app} by Frigade, under the MIT License.": "Batay sa {app} ng Frigade, sa ilalim ng MIT License."
+  "Based on {app} by Frigade, under the MIT License.": "Batay sa {app} ng Frigade, sa ilalim ng MIT License.",
+  "Right {key}": "Kanang {key}"
 }

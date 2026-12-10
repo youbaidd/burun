@@ -1145,5 +1145,6 @@
   "Not in use: no model is picked.": "غير مستخدَم: لم يُختر نموذج.",
   "Summary instructions": "تعليمات الملخص",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "تُضاف إلى كل ملخص من الآن: ما يجب تضمينه، والأقسام التي تريدها، والطول أو الأسلوب. مثلًا: «ابدأ بالقرارات واحتفظ بالقصص الشخصية.»",
-  "Based on {app} by Frigade, under the MIT License.": "مبني على {app} من Frigade، بموجب رخصة MIT."
+  "Based on {app} by Frigade, under the MIT License.": "مبني على {app} من Frigade، بموجب رخصة MIT.",
+  "Right {key}": "{key} الأيمن"
 }

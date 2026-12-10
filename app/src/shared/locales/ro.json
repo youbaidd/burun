@@ -1109,5 +1109,6 @@
   "Not in use: no model is picked.": "Nefolosit: nu e ales niciun model.",
   "Summary instructions": "Instrucțiuni pentru rezumat",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Adăugate de acum la fiecare rezumat: ce să includă, ce secțiuni vrei, lungimea sau tonul. De exemplu: „Începe cu deciziile și păstrează poveștile personale.”",
-  "Based on {app} by Frigade, under the MIT License.": "Bazat pe {app} de la Frigade, sub licența MIT."
+  "Based on {app} by Frigade, under the MIT License.": "Bazat pe {app} de la Frigade, sub licența MIT.",
+  "Right {key}": "{key} dreapta"
 }

@@ -1090,5 +1090,6 @@
   "Not in use: no model is picked.": "Niet in gebruik: er is geen model gekozen.",
   "Summary instructions": "Instructies voor de samenvatting",
   "Added to every summary from now on: what to include, the sections you want, length or tone. For example: “Start with decisions, and keep personal stories.”": "Vanaf nu aan elke samenvatting toegevoegd: wat erin moet, welke onderdelen je wilt, lengte of toon. Bijvoorbeeld: ‘Begin met de besluiten en houd persoonlijke verhalen erin.’",
-  "Based on {app} by Frigade, under the MIT License.": "Gebaseerd op {app} van Frigade, onder de MIT-licentie."
+  "Based on {app} by Frigade, under the MIT License.": "Gebaseerd op {app} van Frigade, onder de MIT-licentie.",
+  "Right {key}": "Rechter {key}"
 }
