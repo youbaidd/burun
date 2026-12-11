@@ -15,7 +15,9 @@
 
 Burun records your microphone and call audio, then transcribes and summarizes it. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
 
-By default everything happens on your Mac, Windows or Linux computer. If your computer is slow, you can have an AI provider (OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service) transcribe and write the notes instead, with your own API key. See [AI providers](docs/ai-providers.md).
+By default everything happens on your local machine. If your computer is slow, you can have an AI provider (OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service) transcribe and write the notes instead, with your own API key. See [AI providers](docs/ai-providers.md).
+
+I have only tested Burun on a 2017 iMac.
 
 Burun is named after the round bun eaten with chai at breakfast in India. Here it comes with malai.
 
