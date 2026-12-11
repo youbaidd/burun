@@ -1,7 +1,7 @@
 <p align="center"><img src="app/build/icon.png" width="128" alt="" /></p>
 
 <div align="center"><strong>Burun</strong></div>
-<div align="center">AI meeting notes, with no bot in your call.<br />Your computer, or the AI provider you choose.</div>
+<div align="center">AI powered meeting notes without a bot joining your calls.<br />Runs locally or in the cloud, on an AI provider of your choice.</div>
 <br />
 
 ## Introduction
