@@ -3,13 +3,6 @@
 <div align="center"><strong>Burun</strong></div>
 <div align="center">AI meeting notes, with no bot in your call.<br />Your computer, or the AI provider you choose.</div>
 <br />
-<div align="center">
-<a href="https://github.com/youbaidd/yougurt">GitHub</a>
-<span> · </span>
-<a href="docs/ai-providers.md">AI providers</a>
-<span> · </span>
-<a href="docs/intel-mac.md">Intel Macs</a>
-</div>
 
 ## Introduction
 
