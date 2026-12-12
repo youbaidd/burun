@@ -31,7 +31,9 @@ The iPhone app and the Obsidian, Raycast and Hermes add-ons in this repository a
 
 ## Get Burun
 
-There are no ready-made downloads yet. Build it on your computer: [Build and run locally](docs/building.md), or on an Intel Mac, [Burun on an Intel Mac](docs/intel-mac.md).
+**Mac:** download the .dmg for your Mac from [Releases](https://github.com/youbaidd/yougurt/releases): `intel-x64` for Intel Macs, `arm64` for Apple silicon. They aren't notarized by Apple yet, so the first time follow [Opening a Burun download](docs/download.md).
+
+**Windows and Linux**, or to build a Mac copy yourself: [Build and run locally](docs/building.md), or on an Intel Mac, [Burun on an Intel Mac](docs/intel-mac.md).
 
 If you used an earlier build called Yogurt, Burun moves your meetings, notes, settings and models to its own folder the first time it opens. Enter your API keys again, and allow the microphone, call audio and calendar again when the Mac asks.
 
