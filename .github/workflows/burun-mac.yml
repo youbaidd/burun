@@ -2,8 +2,9 @@
 # Release named burun-<version>-<commit>, marked as a pre-release. Run it from the Actions tab (Burun Mac build → Run
 # workflow) or with: gh workflow run burun-mac.yml --ref burun
 #
-# Without a Developer ID the apps are signed ad hoc (electron-builder.mac-intel.cjs, electron-builder.mac-local.cjs):
-# a Mac that downloads one says it can't be checked. docs/download.md says how to open it.
+# With the Developer ID secrets in docs/signing.md the apps are signed and notarized. Without them they are signed ad hoc
+# (electron-builder.mac-intel.cjs, electron-builder.mac-local.cjs): a Mac that downloads one says it can't be checked,
+# and docs/download.md says how to open it.
 name: Burun Mac build
 
 on:
@@ -53,10 +54,26 @@ jobs:
         run: |
           pnpm -C app run native
           pnpm -C app exec electron-vite build
+      # with the repository's Developer ID secrets (docs/signing.md) the app is signed and notarized; without them, ad hoc
       - name: Package
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: cd app && pnpm exec electron-builder --mac ${{ matrix.arch }} --publish never --config ${{ matrix.config }}
+          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -- --mac ${{ matrix.arch }} --publish never --config ${{ matrix.config }}
+          if [ -n "$CSC_LINK" ]; then
+            if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+              set -- "$@" -c.mac.notarize=true; echo "NOTARIZED=true" >> "$GITHUB_ENV"
+            else echo "::warning::Signed with the Developer ID but not notarized: APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD or APPLE_TEAM_ID is missing"; fi
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            unset CSC_LINK CSC_KEY_PASSWORD; export CSC_IDENTITY_AUTO_DISCOVERY=false
+            echo "::notice::No Developer ID secrets: signed ad hoc"
+          fi
+          cd app && pnpm exec electron-builder "$@"
       - name: Check the app
         run: |
           app=$(ls -d app/dist/mac*/Burun.app | head -1)
@@ -64,6 +81,8 @@ jobs:
           node app/scripts/asar-check.mjs "$app/Contents/Resources/app.asar"
           file "$app/Contents/MacOS/Burun" "$app/Contents/Resources/bin/"*
           codesign --verify --deep --strict "$app"
+          codesign -dv "$app" 2>&1 | grep -E "Authority|TeamIdentifier|Signature=" || true
+          if [ "$NOTARIZED" = true ]; then xcrun stapler validate "$app" && spctl -a -vv "$app"; fi
           ls -la app/dist/*.dmg
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -85,16 +104,19 @@ jobs:
       - name: Pre-release
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTARIZED: ${{ secrets.MAC_CERT_P12_BASE64 != '' && secrets.APPLE_ID != '' && secrets.APPLE_APP_SPECIFIC_PASSWORD != '' && secrets.APPLE_TEAM_ID != '' }}
         run: |
           version=$(node -p "require('./app/package.json').version")
           tag="burun-$version-${GITHUB_SHA::7}"
+          if [ "$NOTARIZED" = true ]; then signing="Signed with a Developer ID and notarized by Apple: it opens like any app."
+          else signing="Signed ad hoc, not notarized: see [opening a download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/download.md)."; fi
           cat > notes.md <<EOF
           Burun $version for Mac, built from ${GITHUB_SHA::7} on \`$GITHUB_REF_NAME\`.
 
           - **Burun-mac-intel-x64.dmg**: Intel Macs on macOS 14.4 or newer (including OpenCore Legacy Patcher Macs).
           - **Burun-mac-arm64.dmg**: Apple silicon Macs (M1 and newer).
 
-          Signed ad hoc, not notarized: see [opening a download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/download.md).
+          $signing
           These copies don't update themselves.
           EOF
           ls -la dmg

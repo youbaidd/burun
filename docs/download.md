@@ -9,7 +9,8 @@ The Mac downloads on the [Releases page](https://github.com/youbaidd/burun/relea
 
 Not sure which you have? Apple menu → About This Mac: "Chip: Apple M…" is Apple silicon, "Processor: … Intel" is Intel.
 
-These builds are signed ad hoc, not notarized by Apple, so the first time macOS refuses to open Burun. To open it:
+Releases notarized by Apple open like any app. A release signed ad hoc says so in its notes, and the first time macOS
+refuses to open it. To open it:
 
 1. Open the .dmg and drag **Burun** into **Applications**.
 2. Open Burun. When macOS says it can't check it, click **Done** (not Move to Trash).
