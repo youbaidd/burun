@@ -1,21 +1,16 @@
 <p align="center"><img src="app/build/icon.png" width="128" alt="" /></p>
 
 <div align="center"><strong>Burun</strong></div>
-<div align="center">Private AI meeting notes, with no bot in your call.<br />Your computer, or the AI provider you choose.</div>
+<div align="center">AI powered meeting notes without a bot joining your calls.<br />Runs locally or in the cloud, on an AI provider of your choice.</div>
 <br />
-<div align="center">
-<a href="https://github.com/youbaidd/yougurt">GitHub</a>
-<span> · </span>
-<a href="docs/ai-providers.md">AI providers</a>
-<span> · </span>
-<a href="docs/intel-mac.md">Intel Macs</a>
-</div>
 
 ## Introduction
 
 Burun records your microphone and call audio, then transcribes and summarizes it. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
 
-By default everything happens on your Mac, Windows or Linux computer. If your computer is slow, you can have an AI provider (OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service) transcribe and write the notes instead, with your own API key. See [AI providers](docs/ai-providers.md).
+By default everything happens on your local machine. If your computer is slow, you can have an AI provider (OpenRouter, Anthropic, OpenAI, Groq, Gemini, Ollama, LM Studio or any OpenAI-compatible service) transcribe and write the notes instead, with your own API key. See [AI providers](docs/ai-providers.md).
+
+I have only tested Burun on a 2017 iMac.
 
 Burun is named after the round bun eaten with chai at breakfast in India. Here it comes with malai.
 
