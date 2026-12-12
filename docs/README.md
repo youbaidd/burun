@@ -82,6 +82,6 @@ Removing the app keeps your data. To remove that too, export a backup if you wan
 
 ## Report a problem
 
-[Open a GitHub issue](https://github.com/youbaidd/yougurt/issues) with your operating system, Burun version, what you did, what you expected and what happened. Leave private meeting content out of screenshots and reports.
+[Open a GitHub issue](https://github.com/youbaidd/burun/issues) with your operating system, Burun version, what you did, what you expected and what happened. Leave private meeting content out of screenshots and reports.
 
 Burun keeps a log on your computer, in the `logs` folder inside the Burun data folder listed above: `main.log` is the newest, and `main.old.log` holds what came before it. Attaching both helps a lot.

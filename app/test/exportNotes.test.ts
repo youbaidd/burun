@@ -35,8 +35,8 @@ describe('toClipboard', () => {
     try {
       setLanguage('ja')
       const { text, html } = toClipboard('計画', true)
-      expect(text).toBe('計画\n\nBurun で録音 · github.com/youbaidd/yougurt')
-      expect(html).toContain('>Burun</a> で録音 · github.com/youbaidd/yougurt')
+      expect(text).toBe('計画\n\nBurun で録音 · github.com/youbaidd/burun')
+      expect(html).toContain('>Burun</a> で録音 · github.com/youbaidd/burun')
     } finally {
       setLanguage(previous)
     }
@@ -67,7 +67,7 @@ describe('toMarkdownFile', () => {
     expect(file).toContain('**Them** (1:10)\n\nHm.')
   })
   it('says on the date line that Burun recorded it, with a link', () => {
-    expect(file.split('\n')[2]).toMatch(/^.*2026.* · Recorded with \[Burun\]\(https:\/\/github\.com\/youbaidd\/yougurt\)$/)
+    expect(file.split('\n')[2]).toMatch(/^.*2026.* · Recorded with \[Burun\]\(https:\/\/github\.com\/youbaidd\/burun\)$/)
   })
   it('leaves out the transcript section when nothing was heard', () => expect(toMarkdownFile(meeting, 'x', [])).not.toContain('Transcript'))
 })

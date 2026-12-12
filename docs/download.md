@@ -1,6 +1,6 @@
 # Opening a Burun download on a Mac
 
-The Mac downloads on the [Releases page](https://github.com/youbaidd/yougurt/releases) are:
+The Mac downloads on the [Releases page](https://github.com/youbaidd/burun/releases) are:
 
 | File | For |
 |---|---|

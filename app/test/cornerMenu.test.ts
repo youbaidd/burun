@@ -58,8 +58,8 @@ it('uses the approved six rows and appends the downloaded version nearest the co
   }
   expect(nodes(tree).filter(n => n.type === 'kbd').map(n => n.props.children)).toEqual(['⌘/', '⌘,', '⌘3'])
   expect(links.map(n => n.props.href)).toEqual([
-    'https://github.com/youbaidd/yougurt/releases', 'https://github.com/youbaidd/yougurt',
-    'https://github.com/youbaidd/yougurt/issues/new',
+    'https://github.com/youbaidd/burun/releases', 'https://github.com/youbaidd/burun',
+    'https://github.com/youbaidd/burun/issues/new',
   ])
   expect(props('settings-open')!['aria-current']).toBe('page')
   const focus = vi.fn()

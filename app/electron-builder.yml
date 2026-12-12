@@ -8,7 +8,7 @@ copyright: Copyright © 2026 Frigade and the Burun contributors
 publish:
   provider: github
   owner: youbaidd
-  repo: yougurt
+  repo: burun
   releaseType: release
 extraMetadata:
   name: yogurt

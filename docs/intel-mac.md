@@ -55,7 +55,7 @@ builds everything from source), so use the official installers instead:
 Then build from your fork:
 
 ```sh
-git clone https://github.com/youbaidd/yougurt.git burun
+git clone https://github.com/youbaidd/burun.git burun
 cd burun
 git checkout burun
 pnpm install --frozen-lockfile
